@@ -124,6 +124,33 @@ describe('rounds mode', () => {
     expect(presentersOfFirstTeam(store)).toEqual(['Ben', 'Anna'])
   })
 
+  it('should not send someone who joins later every round', () => {
+    const store = startRoundsGame()
+    for (let game = 0; game < 3; game++) {
+      presentersOfFirstTeam(store)
+      store.startGame(store.teams[0]!.id)
+    }
+    store.endGame()
+    store.addPlayer(store.teams[0]!.id, 'Eva')
+    store.updateSettings({ roundCount: 6 })
+    store.startGame(store.teams[0]!.id)
+    const names = presentersOfFirstTeam(store)
+    expect(names.filter((name) => name === 'Eva')).toHaveLength(2)
+    expect(names.slice(0, 3).sort()).toEqual(['Anna', 'Ben', 'Eva'])
+  })
+
+  it('should count the turn for the one who acted after a repeat was undone', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.endRound()
+    store.repeatTurn()
+    store.setPresenter(store.teams[0]!.playerIds[1]!)
+    store.undoRepeatTurn()
+    expect(store.presenter!.name).toBe('Anna')
+    store.nextTurn()
+    expect(store.players.map((player) => player.turns)).toEqual([1, 0, 0, 0])
+  })
+
   it('should count a repeated turn once', () => {
     const store = startRoundsGame()
     store.startRound()

@@ -35,6 +35,8 @@ export interface Player {
   name: string
   /** Rounds mode: how often this person has presented each way, kept from game to game. */
   presented?: Partial<Record<Presentation, number>>
+  /** Rounds mode: turns presented in this game. */
+  turns?: number
 }
 
 export interface Team {
@@ -94,10 +96,12 @@ export type TurnPhase =
   | { kind: 'roundReady' }
   | {
       kind: 'roundAct'
+      /** Who started the turn; the team can change while it runs. */
+      presenterId: string
       term: TermRef
       guessed: TermRef[]
       skipped: TermRef[]
       endsAt: number | null
       remainingMs: number
     }
-  | { kind: 'roundResult'; guessed: TermRef[]; skipped: TermRef[] }
+  | { kind: 'roundResult'; presenterId: string; guessed: TermRef[]; skipped: TermRef[] }

@@ -34,6 +34,7 @@ const TERM: TermRef = { stack: 3, index: 0, slot: 1 }
 const roundAct = (guessed: number, skipped: number, endsAt: number | null = 1) =>
   ({
     kind: 'roundAct',
+    presenterId: 'p1',
     term: TERM,
     guessed: Array.from({ length: guessed }, () => TERM),
     skipped: Array.from({ length: skipped }, () => TERM),

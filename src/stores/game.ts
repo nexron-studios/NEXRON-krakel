@@ -64,6 +64,7 @@ interface RepeatSnapshot {
   turn: TurnPhase
   positions: Record<string, number>
   scores: Record<string, number>
+  presenterIndex: number
   undo: UndoSnapshot | null
 }
 
@@ -217,7 +218,12 @@ export const useGameStore = defineStore(
       if (!team || !trimmed) return null
       // A fourth person would turn a running three-player game into team rules mid-game.
       if (status.value !== 'setup' && isSolo.value) return null
-      const player = { id: id ?? newId(), name: trimmed }
+      // Joining mid-game starts level with the team, not with every missed turn to catch up on.
+      const turns = Math.min(
+        ...team.playerIds.map((mate) => playerById.value.get(mate)?.turns ?? 0)
+      )
+      const player: Player = { id: id ?? newId(), name: trimmed }
+      if (status.value !== 'setup' && Number.isFinite(turns)) player.turns = turns
       players.value.push(player)
       team.playerIds.push(player.id)
       return player
@@ -317,7 +323,7 @@ export const useGameStore = defineStore(
     const firstPhase = (): TurnPhase =>
       isRounds.value ? { kind: 'roundReady' } : { kind: 'chooseStack' }
 
-    /** Rounds mode: the team on turn sends whoever has done the round's presentation least. */
+    /** Rounds mode: picks who the team on turn sends, see `roundPresenterIndex`. */
     const pickRoundPresenter = () => {
       const team = activeTeam.value
       if (!isRounds.value || !team) return
@@ -332,6 +338,7 @@ export const useGameStore = defineStore(
         team.presenterIndex = 0
         team.score = 0
       }
+      for (const player of players.value) player.turns = 0
       const chosen = teams.value.findIndex((team) => team.id === startTeamId)
       activeTeamIndex.value = chosen >= 0 ? chosen : Math.floor(Math.random() * teams.value.length)
       decks.value = freshDecks()
@@ -478,6 +485,7 @@ export const useGameStore = defineStore(
         turn: phase,
         positions: Object.fromEntries(teams.value.map((t) => [t.id, t.position])),
         scores: Object.fromEntries(teams.value.map((t) => [t.id, t.score])),
+        presenterIndex: activeTeam.value?.presenterIndex ?? 0,
         undo: undoSnapshot.value
       }
       if (phase.kind === 'result' && undoSnapshot.value) restorePositions(undoSnapshot.value)
@@ -496,6 +504,7 @@ export const useGameStore = defineStore(
         t.position = onBoard(snapshot.positions[t.id] ?? t.position)
         t.score = snapshot.scores[t.id] ?? t.score
       }
+      if (activeTeam.value) activeTeam.value.presenterIndex = snapshot.presenterIndex
       undoSnapshot.value = snapshot.undo
       turn.value = snapshot.turn
       fillSlotFromField()
@@ -537,10 +546,14 @@ export const useGameStore = defineStore(
       undoSnapshot.value = null
       repeatSnapshot.value = null
       // Counted only here, so a repeated turn does not count twice.
-      if (isRounds.value && presenter.value) {
+      if (turn.value.kind === 'roundResult') {
+        const player = playerById.value.get(turn.value.presenterId)
         const presentation = roundPresentation(roundIndex.value)
-        const times = presenter.value.presented?.[presentation] ?? 0
-        presenter.value.presented = { ...presenter.value.presented, [presentation]: times + 1 }
+        if (player) {
+          const times = player.presented?.[presentation] ?? 0
+          player.presented = { ...player.presented, [presentation]: times + 1 }
+          player.turns = (player.turns ?? 0) + 1
+        }
       }
       turnCount.value++
       // The last tally stays behind the final ranking, so the turn does not move on to a team.
@@ -558,7 +571,15 @@ export const useGameStore = defineStore(
       turn.value = firstPhase()
     }
 
-    const rounds = createRoundActions({ status, turn, settings, activeTeam, roundIndex, drawCard })
+    const rounds = createRoundActions({
+      status,
+      turn,
+      settings,
+      activeTeam,
+      presenter,
+      roundIndex,
+      drawCard
+    })
 
     /** Back to the setup screen; teams and players stay, the board resets on the next start. */
     const endGame = () => {
