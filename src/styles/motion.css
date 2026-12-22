@@ -38,13 +38,103 @@
   interpolate-size: allow-keywords;
 
   /* duration 0.3 s, bounce 0 */
-  --ease-spring-smooth: linear(0, 0.042, 0.13, 0.239, 0.35, 0.455, 0.549, 0.632, 0.704, 0.762, 0.81, 0.849, 0.881, 0.906, 0.926, 0.943, 0.955, 0.965, 0.973, 0.979, 0.984, 0.987, 0.99, 0.993, 0.994, 0.996, 0.997, 0.997, 1);
+  --ease-spring-smooth: linear(
+    0,
+    0.042,
+    0.13,
+    0.239,
+    0.35,
+    0.455,
+    0.549,
+    0.632,
+    0.704,
+    0.762,
+    0.81,
+    0.849,
+    0.881,
+    0.906,
+    0.926,
+    0.943,
+    0.955,
+    0.965,
+    0.973,
+    0.979,
+    0.984,
+    0.987,
+    0.99,
+    0.993,
+    0.994,
+    0.996,
+    0.997,
+    0.997,
+    1
+  );
   --duration-spring-smooth: 410ms;
   /* duration 0.3 s, bounce 0.15 */
-  --ease-spring-snappy: linear(0, 0.038, 0.122, 0.234, 0.349, 0.462, 0.568, 0.659, 0.737, 0.803, 0.855, 0.896, 0.929, 0.953, 0.971, 0.984, 0.993, 0.999, 1.002, 1.005, 1.006, 1.006, 1.006, 1.005, 1.004, 1.004, 1.003, 1.002, 1);
+  --ease-spring-snappy: linear(
+    0,
+    0.038,
+    0.122,
+    0.234,
+    0.349,
+    0.462,
+    0.568,
+    0.659,
+    0.737,
+    0.803,
+    0.855,
+    0.896,
+    0.929,
+    0.953,
+    0.971,
+    0.984,
+    0.993,
+    0.999,
+    1.002,
+    1.005,
+    1.006,
+    1.006,
+    1.006,
+    1.005,
+    1.004,
+    1.004,
+    1.003,
+    1.002,
+    1
+  );
   --duration-spring-snappy: 390ms;
   /* duration 0.35 s, bounce 0.3 */
-  --ease-spring-bouncy: linear(0, 0.037, 0.127, 0.247, 0.377, 0.507, 0.623, 0.729, 0.818, 0.889, 0.945, 0.985, 1.013, 1.031, 1.041, 1.045, 1.044, 1.041, 1.036, 1.031, 1.025, 1.019, 1.014, 1.01, 1.006, 1.003, 1.001, 1, 1);
+  --ease-spring-bouncy: linear(
+    0,
+    0.037,
+    0.127,
+    0.247,
+    0.377,
+    0.507,
+    0.623,
+    0.729,
+    0.818,
+    0.889,
+    0.945,
+    0.985,
+    1.013,
+    1.031,
+    1.041,
+    1.045,
+    1.044,
+    1.041,
+    1.036,
+    1.031,
+    1.025,
+    1.019,
+    1.014,
+    1.01,
+    1.006,
+    1.003,
+    1.001,
+    1,
+    1
+  );
   --duration-spring-bouncy: 450ms;
 }
 
@@ -59,10 +149,10 @@
    * button's `transition-colors` hover.
    */
   .motion-press {
-    --motion-press-colors: color 150ms ease, background-color 150ms ease,
-      border-color 150ms ease, outline-color 150ms ease,
-      text-decoration-color 150ms ease, fill 150ms ease, stroke 150ms ease,
-      box-shadow 150ms ease;
+    --motion-press-colors:
+      color 150ms ease, background-color 150ms ease, border-color 150ms ease,
+      outline-color 150ms ease, text-decoration-color 150ms ease, fill 150ms ease,
+      stroke 150ms ease, box-shadow 150ms ease;
     transition:
       transform var(--duration-spring-snappy) var(--ease-spring-snappy),
       var(--motion-press-colors);
@@ -107,14 +197,12 @@
 
   /* 3 × ±6 px in 300 ms. */
   .motion-shake {
-    animation: motion-shake 300ms
-      var(--ease-in-out-quart, cubic-bezier(0.77, 0, 0.175, 1));
+    animation: motion-shake 300ms var(--ease-in-out-quart, cubic-bezier(0.77, 0, 0.175, 1));
   }
 
   /* Opacity only: content lands where its skeleton stood, so moving it would read as a jump. */
   .motion-fade-in {
-    animation: motion-fade-in 150ms
-      var(--ease-out-quart, cubic-bezier(0.165, 0.84, 0.44, 1)) both;
+    animation: motion-fade-in 150ms var(--ease-out-quart, cubic-bezier(0.165, 0.84, 0.44, 1)) both;
   }
 
   /*

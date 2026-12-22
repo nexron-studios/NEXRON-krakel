@@ -1,0 +1,120 @@
+<script setup lang="ts">
+import { BookOpen, Flag, Menu, Users, Volume2, VolumeX } from '@lucide/vue'
+import { storeToRefs } from 'pinia'
+import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
+import SetupTeamsEditor from '@/components/setup/SetupTeamsEditor.vue'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle
+} from '@/components/ui/dialog'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu'
+import { useGameStore } from '@/stores/game'
+
+const isTeamsOpen = ref(false)
+const isEndOpen = ref(false)
+
+const { t } = useI18n()
+const store = useGameStore()
+const { settings } = storeToRefs(store)
+
+const setSound = (isSoundOn: boolean) => store.updateSettings({ isSoundOn })
+// GameView sends everyone back to setup as soon as the status says so.
+const endGame = () => store.endGame()
+</script>
+
+<template>
+  <DropdownMenu>
+    <DropdownMenuTrigger as-child>
+      <Button variant="outline" class="motion-press h-11 gap-2 rounded-xl px-4 text-base shadow-sm">
+        <Menu class="size-5" aria-hidden="true" />
+        {{ t('game.menu') }}
+      </Button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="end" class="w-60 p-1.5">
+      <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isTeamsOpen = true">
+        <Users class="size-5" aria-hidden="true" />
+        {{ t('game.edit_teams') }}
+      </DropdownMenuItem>
+      <DropdownMenuItem as-child class="gap-2.5 px-2.5 py-2 text-base">
+        <RouterLink :to="{ name: 'rules' }">
+          <BookOpen class="size-5" aria-hidden="true" />
+          {{ t('game.rules') }}
+        </RouterLink>
+      </DropdownMenuItem>
+      <DropdownMenuCheckboxItem
+        class="gap-2.5 py-2 pl-2.5 text-base"
+        :model-value="settings.isSoundOn"
+        @update:model-value="setSound"
+        @select.prevent
+      >
+        <Volume2 v-if="settings.isSoundOn" class="size-5" aria-hidden="true" />
+        <VolumeX v-else class="size-5" aria-hidden="true" />
+        {{ t('game.sound') }}
+      </DropdownMenuCheckboxItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem
+        variant="destructive"
+        class="gap-2.5 px-2.5 py-2 text-base"
+        @select="isEndOpen = true"
+      >
+        <Flag class="size-5" aria-hidden="true" />
+        {{ t('game.end_game') }}
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+
+  <Dialog v-model:open="isTeamsOpen">
+    <DialogContent class="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
+      <DialogHeader>
+        <DialogTitle class="font-heading text-xl">{{ t('game.edit_teams') }}</DialogTitle>
+        <DialogDescription>{{ t('game.edit_teams_hint') }}</DialogDescription>
+      </DialogHeader>
+      <SetupTeamsEditor />
+    </DialogContent>
+  </Dialog>
+
+  <AlertDialog v-model:open="isEndOpen">
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle class="font-heading text-xl">{{
+          t('game.end_game_title')
+        }}</AlertDialogTitle>
+        <AlertDialogDescription>{{ t('game.end_game_hint') }}</AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel class="motion-press h-10 px-4 text-base">{{
+          t('global.cancel')
+        }}</AlertDialogCancel>
+        <AlertDialogAction
+          class="motion-press h-10 bg-destructive px-4 text-base text-primary-foreground hover:bg-destructive/90"
+          @click="endGame"
+        >
+          {{ t('game.end_game') }}
+        </AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+</template>

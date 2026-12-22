@@ -7,7 +7,7 @@ import {
   Loader2Icon,
   OctagonXIcon,
   TriangleAlertIcon,
-  XIcon,
+  XIcon
 } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from 'cn'
@@ -29,13 +29,15 @@ const delegatedProps = reactiveOmit(props, 'class', 'toastOptions')
       '--gray3': 'var(--border)',
       '--gray4': 'var(--border)',
       '--gray5': 'var(--border)',
-      '--gray12': 'var(--popover-foreground)',
+      '--gray12': 'var(--popover-foreground)'
     }"
-    :toast-options="props.toastOptions ?? {
-      classes: {
-        toast: 'rounded-2xl',
-      },
-    }"
+    :toast-options="
+      props.toastOptions ?? {
+        classes: {
+          toast: 'rounded-2xl'
+        }
+      }
+    "
     v-bind="delegatedProps"
   >
     <template #success-icon>

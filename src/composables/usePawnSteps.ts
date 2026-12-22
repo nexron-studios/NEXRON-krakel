@@ -1,0 +1,57 @@
+import { usePreferredReducedMotion } from '@vueuse/core'
+import { computed, onUnmounted, ref, watch } from 'vue'
+import { useGameStore } from '@/stores/game'
+import { pawnFrames } from '@/utils/game/boardGrid'
+
+/** One field per step: the snappy spring has arrived (200 ms) before the next step starts. */
+const STEP_MS = 280
+
+/**
+ * The positions the board shows. A fresh result replays its events field by field; everything
+ * else (undo, a reload, a new game) shows the store's positions at once.
+ */
+export const usePawnSteps = () => {
+  const store = useGameStore()
+  const reducedMotion = usePreferredReducedMotion()
+
+  const storePositions = (): Record<string, number> =>
+    Object.fromEntries(store.teams.map((team) => [team.id, team.position]))
+
+  const positions = ref<Record<string, number>>(storePositions())
+  const knockedTeamIds = ref<string[]>([])
+  const isMoving = ref(false)
+  let timer: ReturnType<typeof setInterval> | undefined
+
+  const positionKey = computed(() => JSON.stringify(storePositions()))
+
+  const stop = () => {
+    clearInterval(timer)
+    isMoving.value = false
+  }
+
+  const play = (final: Record<string, number>) => {
+    stop()
+    knockedTeamIds.value = []
+    const turn = store.turn
+    if (turn.kind !== 'result' || turn.events.length === 0 || reducedMotion.value === 'reduce') {
+      positions.value = final
+      return
+    }
+    const { start, frames } = pawnFrames(final, turn.events)
+    positions.value = start
+    isMoving.value = true
+    let index = 0
+    timer = setInterval(() => {
+      const frame = frames[index++]
+      if (!frame) return stop()
+      positions.value = frame.positions
+      knockedTeamIds.value = frame.knockedTeamIds
+    }, STEP_MS)
+  }
+
+  watch(positionKey, () => play(storePositions()))
+
+  onUnmounted(stop)
+
+  return { positions, knockedTeamIds, isMoving }
+}

@@ -1,0 +1,21 @@
+export default {
+  board: 'Spielbrett',
+  teams: 'Teams',
+  start: 'Start',
+  goal: 'Ziel',
+  fields_left: 'noch {n} Feld | noch {n} Felder',
+  at_goal: 'im Ziel',
+  presenting: 'stellt dar',
+  menu: 'Menü',
+  edit_teams: 'Teams bearbeiten',
+  edit_teams_hint: 'Holt Leute dazu, benennt sie um oder schiebt sie in ein anderes Team.',
+  rules: 'Regeln',
+  sound: 'Ton',
+  end_game: 'Spiel beenden',
+  end_game_title: 'Spiel beenden?',
+  end_game_hint: 'Die Teams bleiben. Wo die Figuren stehen, geht verloren.',
+  winner_title: '{team} gewinnt!',
+  play_again: 'Nochmal spielen',
+  back_to_setup: 'Zurück zur Aufstellung',
+  undo_hint: 'Falsch getippt?'
+}

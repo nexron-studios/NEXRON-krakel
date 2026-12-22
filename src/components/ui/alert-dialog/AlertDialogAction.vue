@@ -8,15 +8,17 @@ import { AlertDialogAction } from 'reka-ui'
 import { buttonVariants } from '@/components/ui/button'
 
 const props = withDefaults(
-  defineProps<AlertDialogActionProps & {
-    class?: HTMLAttributes['class']
-    variant?: ButtonVariants['variant']
-    size?: ButtonVariants['size']
-  }>(),
+  defineProps<
+    AlertDialogActionProps & {
+      class?: HTMLAttributes['class']
+      variant?: ButtonVariants['variant']
+      size?: ButtonVariants['size']
+    }
+  >(),
   {
     variant: 'default',
-    size: 'default',
-  },
+    size: 'default'
+  }
 )
 
 const delegatedProps = reactiveOmit(props, 'class', 'variant', 'size')

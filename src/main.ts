@@ -10,10 +10,7 @@ import i18n from '@/i18n'
 import { reportUnhandledError } from '@/lib/error'
 import router from '@/router'
 
-const app = createApp(App)
-  .use(createPinia().use(piniaPluginPersistedstate))
-  .use(router)
-  .use(i18n)
+const app = createApp(App).use(createPinia().use(piniaPluginPersistedstate)).use(router).use(i18n)
 
 app.config.errorHandler = (error, _instance, info) => reportUnhandledError(error, info)
 
