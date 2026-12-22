@@ -27,6 +27,14 @@ import {
 import { createRoundActions } from './gameRounds'
 
 export const MIN_TEAMS = 2
+/** Phases a turn can be started over from: a card or the clock is out, or its tally is shown. */
+const REPEATABLE_KINDS: TurnPhase['kind'][] = [
+  'memorize',
+  'act',
+  'result',
+  'roundAct',
+  'roundResult'
+]
 /** Four pawns in the box. */
 export const MAX_TEAMS = 4
 export const MIN_PLAYERS_PER_TEAM = 2
@@ -48,6 +56,14 @@ export const DEFAULT_SETTINGS: Settings = {
 export interface SetupProblem {
   key: string
   params?: Record<string, string | number>
+}
+
+/** Everything a repeated turn threw away, so the toast after it can bring it back. */
+interface RepeatSnapshot {
+  turn: TurnPhase
+  positions: Record<string, number>
+  scores: Record<string, number>
+  undo: UndoSnapshot | null
 }
 
 interface UndoSnapshot {
@@ -95,6 +111,7 @@ export const useGameStore = defineStore(
     const decks = ref<Record<StackValue, number[]>>({ 3: [], 4: [], 5: [] })
     const winnerId = ref<string | null>(null)
     const undoSnapshot = ref<UndoSnapshot | null>(null)
+    const repeatSnapshot = ref<RepeatSnapshot | null>(null)
     const turnCount = ref(0)
 
     const playerById = computed(() => new Map(players.value.map((p) => [p.id, p])))
@@ -307,6 +324,7 @@ export const useGameStore = defineStore(
       decks.value = freshDecks()
       winnerId.value = null
       undoSnapshot.value = null
+      repeatSnapshot.value = null
       turnCount.value = 0
       turn.value = firstPhase()
       status.value = 'playing'
@@ -416,15 +434,57 @@ export const useGameStore = defineStore(
       status.value = 'won'
     }
 
+    const restorePositions = (snapshot: UndoSnapshot) => {
+      for (const t of teams.value) t.position = snapshot.positions[t.id] ?? t.position
+    }
+
     /** Takes back a mis-tapped result; the turn returns to judging with the timer at zero. */
     const undoLastTurn = () => {
       const snapshot = undoSnapshot.value
       if (!snapshot || turn.value.kind !== 'result') return
-      for (const t of teams.value) t.position = snapshot.positions[t.id] ?? t.position
+      restorePositions(snapshot)
       turn.value = snapshot.turn
       winnerId.value = null
       status.value = 'playing'
       undoSnapshot.value = null
+    }
+
+    const canRepeatTurn = computed(
+      () => status.value === 'playing' && REPEATABLE_KINDS.includes(turn.value.kind)
+    )
+
+    /**
+     * Something went wrong: the same team starts the turn over and nothing from it counts. The
+     * presenter stays unless the team picks another; the drawn card stays out of the deck.
+     */
+    const repeatTurn = () => {
+      const phase = turn.value
+      if (!canRepeatTurn.value) return
+      repeatSnapshot.value = {
+        turn: phase,
+        positions: Object.fromEntries(teams.value.map((t) => [t.id, t.position])),
+        scores: Object.fromEntries(teams.value.map((t) => [t.id, t.score])),
+        undo: undoSnapshot.value
+      }
+      if (phase.kind === 'result' && undoSnapshot.value) restorePositions(undoSnapshot.value)
+      if (phase.kind === 'roundResult' && activeTeam.value) {
+        activeTeam.value.score -= phase.guessed.length
+      }
+      undoSnapshot.value = null
+      turn.value = firstPhase()
+    }
+
+    /** The undo in the toast after a repeat, as long as the turn has not been started again. */
+    const undoRepeatTurn = () => {
+      const snapshot = repeatSnapshot.value
+      if (!snapshot || status.value !== 'playing' || turn.value.kind !== firstPhase().kind) return
+      for (const t of teams.value) {
+        t.position = snapshot.positions[t.id] ?? t.position
+        t.score = snapshot.scores[t.id] ?? t.score
+      }
+      undoSnapshot.value = snapshot.undo
+      turn.value = snapshot.turn
+      repeatSnapshot.value = null
     }
 
     const nextTurn = () => {
@@ -432,6 +492,7 @@ export const useGameStore = defineStore(
       const isDone = turn.value.kind === 'result' || turn.value.kind === 'roundResult'
       if (status.value !== 'playing' || !isDone || !team) return
       undoSnapshot.value = null
+      repeatSnapshot.value = null
       turnCount.value++
       // The last tally stays behind the final ranking, so the turn does not move on to a team.
       if (
@@ -509,6 +570,10 @@ export const useGameStore = defineStore(
       isOutcomeAllowed,
       resolveTurn,
       undoLastTurn,
+      repeatSnapshot,
+      canRepeatTurn,
+      repeatTurn,
+      undoRepeatTurn,
       nextTurn,
       endGame,
       ...rounds
