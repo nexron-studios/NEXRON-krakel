@@ -28,7 +28,7 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { seconds, fraction, isPaused, isTimeUp, isFinal } = usePlayTimer(
   () => game.turn,
-  () => game.settings.turnSeconds,
+  () => turn.turnSeconds,
   () => clockOffsetMs
 )
 

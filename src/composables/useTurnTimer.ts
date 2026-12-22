@@ -23,7 +23,7 @@ export const useTurnTimer = () => {
   )
   const seconds = computed(() => secondsLeft(remainingMs.value))
   const fraction = computed(() =>
-    fractionLeft(remainingMs.value, store.settings.turnSeconds * MS_PER_SECOND)
+    fractionLeft(remainingMs.value, store.currentTurnSeconds * MS_PER_SECOND)
   )
   const isPaused = computed(() => timedTurn.value?.endsAt === null)
   const isTimeUp = computed(() => timedTurn.value !== null && remainingMs.value === 0)

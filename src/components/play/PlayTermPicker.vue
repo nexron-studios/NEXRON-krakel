@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { type Card, type Slot, slotList } from '@/types/game.type'
+import type { Card, Slot } from '@/types/game.type'
 import { presentationOf } from '@/utils/game/board'
 import { SLOT_CLASS } from '@/utils/game/colorClass'
 import { presentationIcon } from '@/utils/game/presentationIcon'
 
-defineProps<{ card: Card; selected: Slot | null }>()
+defineProps<{ card: Card; slots: Slot[]; selected: Slot | null }>()
 
 const emit = defineEmits<{
   pick: [slot: Slot]
@@ -14,10 +14,10 @@ const emit = defineEmits<{
 const { t } = useI18n()
 </script>
 
-<!-- The six terms on the start field, tapped on the phone instead of held on the TV. -->
+<!-- The terms the field offers, tapped on the phone instead of held on the TV. -->
 <template>
   <ul class="grid gap-2">
-    <li v-for="(slot, index) in slotList" :key="slot">
+    <li v-for="(slot, index) in slots" :key="slot">
       <button
         type="button"
         class="motion-press motion-stagger flex min-h-14 w-full touch-manipulation items-center gap-3 rounded-xl px-3 py-2 text-left ring-offset-2 ring-offset-background focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:outline-hidden"

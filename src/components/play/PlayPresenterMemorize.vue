@@ -6,10 +6,10 @@ import { useI18n } from 'vue-i18n'
 import TurnOpenBanner from '@/components/game/turn/TurnOpenBanner.vue'
 import TurnPresentationBadge from '@/components/game/turn/TurnPresentationBadge.vue'
 import TurnPresentationRules from '@/components/game/turn/TurnPresentationRules.vue'
-import TurnTermCard from '@/components/game/turn/TurnTermCard.vue'
 import PlayTermPicker from '@/components/play/PlayTermPicker.vue'
 import { Button } from '@/components/ui/button'
 import type { PlayAction } from '@/types/play.type'
+import { fieldSlots } from '@/utils/game/board'
 import type { PlayTurn } from '@/utils/play/turn'
 
 const { turn, memorizeSeconds } = defineProps<{ turn: PlayTurn; memorizeSeconds: number }>()
@@ -21,7 +21,6 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { remaining, start } = useCountdown(() => memorizeSeconds)
 
-const isStartField = computed(() => turn.fieldSlot === null)
 const canStart = computed(() => turn.slot !== null)
 
 onMounted(() => start())
@@ -31,20 +30,15 @@ onMounted(() => start())
 <template>
   <div class="flex flex-col gap-6">
     <h3 class="font-heading text-xl font-semibold">
-      {{ isStartField ? t('play.present.pick_heading') : t('play.present.term_heading') }}
+      {{ t('play.present.pick_heading') }}
     </h3>
 
     <PlayTermPicker
-      v-if="isStartField && turn.card"
+      v-if="turn.card"
       :card="turn.card"
+      :slots="fieldSlots(turn.fieldSlot)"
       :selected="turn.slot"
       @pick="(slot) => emit('act', { kind: 'chooseSlot', slot })"
-    />
-    <TurnTermCard
-      v-else-if="turn.term && turn.slot !== null"
-      :term="turn.term"
-      :slot="turn.slot"
-      :is-open="turn.card?.open === turn.slot"
     />
 
     <TurnOpenBanner v-if="canStart && turn.isOpenRound" :is-solo="turn.isSolo" />

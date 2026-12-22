@@ -23,7 +23,7 @@ const snapshot = (
   players: teams.flatMap((t) => t.playerIds).map((id) => ({ id, name: id })),
   teams,
   settings: {
-    turnSeconds: 60,
+    turnSeconds: { draw: 60, explain: 60, mime: 60 },
     memorizeSeconds: 10,
     valueOffset: 0,
     isSoundOn: true,

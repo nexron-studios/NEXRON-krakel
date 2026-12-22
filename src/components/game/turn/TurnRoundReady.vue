@@ -31,7 +31,7 @@ useTurnKey(['Enter'], () => store.startRound())
     <div class="grid gap-3">
       <p class="flex items-start gap-2.5 text-base text-pretty">
         <Trophy class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
-        {{ t('rounds.ready.instruction', { n: store.settings.turnSeconds }) }}
+        {{ t('rounds.ready.instruction', { n: store.currentTurnSeconds }) }}
       </p>
       <p v-if="!isPresenterOnPhone" class="flex items-start gap-2.5 text-base text-pretty">
         <EyeOff class="mt-0.5 size-5 shrink-0" aria-hidden="true" />

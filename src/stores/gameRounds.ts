@@ -1,13 +1,5 @@
 import type { ComputedRef, Ref } from 'vue'
-import type {
-  GameStatus,
-  Player,
-  Settings,
-  StackValue,
-  Team,
-  TermRef,
-  TurnPhase
-} from '@/types/game.type'
+import type { GameStatus, Player, StackValue, Team, TermRef, TurnPhase } from '@/types/game.type'
 import { ROUND_STACKS, roundPresentation, slotsFor } from '@/utils/game/rounds'
 
 type RoundAct = Extract<TurnPhase, { kind: 'roundAct' }>
@@ -15,7 +7,7 @@ type RoundAct = Extract<TurnPhase, { kind: 'roundAct' }>
 interface RoundContext {
   status: Ref<GameStatus>
   turn: Ref<TurnPhase>
-  settings: Ref<Settings>
+  turnSeconds: ComputedRef<number>
   activeTeam: ComputedRef<Team | null>
   presenter: ComputedRef<Player | null>
   roundIndex: ComputedRef<number>
@@ -33,7 +25,7 @@ const isTimeUp = (phase: RoundAct): boolean => phase.endsAt !== null && Date.now
 export const createRoundActions = ({
   status,
   turn,
-  settings,
+  turnSeconds,
   activeTeam,
   presenter,
   roundIndex,
@@ -48,7 +40,7 @@ export const createRoundActions = ({
   const startRound = () => {
     // The setup screen also sits on roundReady; a late LAN command must not start a turn there.
     if (status.value !== 'playing' || turn.value.kind !== 'roundReady' || !presenter.value) return
-    const durationMs = settings.value.turnSeconds * MS_PER_SECOND
+    const durationMs = turnSeconds.value * MS_PER_SECOND
     turn.value = {
       kind: 'roundAct',
       presenterId: presenter.value.id,

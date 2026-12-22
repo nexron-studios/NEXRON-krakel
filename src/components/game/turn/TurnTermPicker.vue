@@ -1,27 +1,31 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import TurnKbd from '@/components/game/turn/TurnKbd.vue'
-import { type Card, type Slot, slotList } from '@/types/game.type'
+import type { Card, Slot } from '@/types/game.type'
 import { presentationOf } from '@/utils/game/board'
 import { presentationIcon } from '@/utils/game/presentationIcon'
 
-const { card, selected } = defineProps<{ card: Card; selected: Slot | null }>()
+const { card, slots, selected } = defineProps<{
+  card: Card
+  slots: Slot[]
+  selected: Slot | null
+}>()
 
 const { t } = useI18n()
 </script>
 
-<!-- The six terms of a card on the start field. Rows are picked by releasing the hold over them. -->
+<!-- The terms of a card the field offers. Rows are picked by releasing the hold over them. -->
 <template>
   <ul class="grid w-full gap-2 text-left">
     <li
-      v-for="slot in slotList"
+      v-for="(slot, index) in slots"
       :key="slot"
       :data-term-slot="slot"
       class="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 ring-offset-2 ring-offset-card"
       :class="{ 'ring-4 ring-primary': selected === slot }"
       :style="{ backgroundColor: `var(--slot-${slot})`, color: `var(--slot-${slot}-ink)` }"
     >
-      <TurnKbd class="pointer-events-none">{{ slot + 1 }}</TurnKbd>
+      <TurnKbd class="pointer-events-none">{{ index + 1 }}</TurnKbd>
       <component
         :is="presentationIcon[presentationOf(slot)]"
         class="pointer-events-none size-5 shrink-0"

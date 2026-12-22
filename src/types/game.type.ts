@@ -54,7 +54,8 @@ export interface Team {
 }
 
 export interface Settings {
-  turnSeconds: number
+  /** Each presentation has its own clock. */
+  turnSeconds: Record<Presentation, number>
   memorizeSeconds: number
   /** House rule from the rulebook: card values raised or lowered by up to 2. */
   valueOffset: number
