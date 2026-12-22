@@ -52,7 +52,7 @@ const MS_PER_SECOND = 1000
 
 export const DEFAULT_SETTINGS: Settings = {
   turnSeconds: { draw: 60, explain: 60, mime: 60 },
-  memorizeSeconds: 10,
+  memorizeSeconds: 15,
   valueOffset: 0,
   isSoundOn: true,
   isMusicOn: true,
@@ -403,6 +403,19 @@ export const useGameStore = defineStore(
       }
     }
 
+    /**
+     * The memorize time is binding, as with a real card: when it runs out, a term nobody picked is
+     * drawn at random and the clock starts.
+     */
+    const expireMemorize = () => {
+      if (turn.value.kind !== 'memorize') return
+      if (turn.value.slot === null) {
+        const offered = fieldSlots(fieldSlot.value)
+        chooseSlot(offered[Math.floor(Math.random() * offered.length)]!)
+      }
+      startActing()
+    }
+
     const pauseTimer = () => {
       const phase = turn.value
       if (phase.kind !== 'act' && phase.kind !== 'roundAct') return
@@ -652,6 +665,7 @@ export const useGameStore = defineStore(
       chooseStack,
       chooseSlot,
       startActing,
+      expireMemorize,
       pauseTimer,
       resumeTimer,
       isOutcomeAllowed,
