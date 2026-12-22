@@ -15,7 +15,8 @@ const {
 } = defineProps<{
   fraction: number
   seconds: number
-  presentation: Presentation
+  /** Without one (no term picked yet) the ring takes the neutral accent. */
+  presentation?: Presentation | null
   isTimeUp: boolean
   isPaused: boolean
   isFinal: boolean
@@ -24,9 +25,10 @@ const {
 
 const { t } = useI18n()
 
-const ringColor = computed(() =>
-  isTimeUp || isFinal ? 'var(--open)' : `var(--mode-${presentation})`
-)
+const ringColor = computed(() => {
+  if (isTimeUp || isFinal) return 'var(--open)'
+  return presentation ? `var(--mode-${presentation})` : 'var(--primary)'
+})
 </script>
 
 <!-- The sand timer: a ring in the presentation colour that empties as the time runs out. -->

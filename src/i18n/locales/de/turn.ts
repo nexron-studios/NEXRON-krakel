@@ -48,10 +48,11 @@ export default {
     }
   },
   memorize: {
-    countdown: 'Noch {n} Sekunde, dann läuft die Uhr. | Noch {n} Sekunden, dann läuft die Uhr.',
+    pick_title: 'Such dir einen Begriff aus',
     /** Without a pick, a random term of the field is drawn when the memorize time runs out. */
-    pick_first:
-      'Wähl einen Begriff. In {n} Sekunde entscheidet der Zufall. | Wähl einen Begriff. In {n} Sekunden entscheidet der Zufall.',
+    pick_hint: 'Sonst entscheidet der Zufall.',
+    picked_title: 'Merk dir den Begriff',
+    picked_hint: 'Danach läuft die Uhr von selbst.',
     go: 'Los'
   },
   act: {

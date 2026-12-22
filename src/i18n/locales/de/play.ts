@@ -46,7 +46,6 @@ export default {
   present: {
     your_turn: 'Du bist dran',
     choose_hint: 'Wähl einen Stapel. Den Begriff siehst nur du.',
-    pick_heading: 'Such dir einen Begriff aus',
     acting_heading: 'Stell dar!'
   },
   won: {
