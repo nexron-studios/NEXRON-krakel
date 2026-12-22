@@ -354,7 +354,8 @@ export const useGameStore = defineStore(
     const pauseTimer = () => {
       const phase = turn.value
       if (phase.kind !== 'act' && phase.kind !== 'roundAct') return
-      if (phase.endsAt === null) return
+      // A clock already at zero stays running, so the turn can still end on the next answer.
+      if (phase.endsAt === null || phase.endsAt <= Date.now()) return
       turn.value = { ...phase, endsAt: null, remainingMs: Math.max(0, phase.endsAt - Date.now()) }
     }
 
@@ -445,7 +446,7 @@ export const useGameStore = defineStore(
       turn.value = firstPhase()
     }
 
-    const rounds = createRoundActions({ turn, settings, activeTeam, roundIndex, drawCard })
+    const rounds = createRoundActions({ status, turn, settings, activeTeam, roundIndex, drawCard })
 
     /** Back to the setup screen; teams and players stay, the board resets on the next start. */
     const endGame = () => {

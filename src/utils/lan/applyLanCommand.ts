@@ -51,7 +51,8 @@ export const applyLanCommand = (
       game.movePlayer(command.playerId, command.teamId)
       return
     case 'claimPresenter':
-      // The store allows it only while choosing the stack and only within the active team.
+      // The store allows it only before the turn starts (choosing the stack or getting ready for a
+      // rounds turn) and only within the active team.
       game.setPresenter(command.playerId)
       return
     case 'chooseStack':

@@ -14,23 +14,21 @@ const titleId = useId()
 const roundCount = computed(() => store.settings.roundCount)
 // After the last turn the index runs one past the end; the board keeps showing the last round.
 const current = computed(() => Math.min(store.roundIndex, roundCount.value - 1))
+const isOver = computed(() => store.status === 'won')
 const rounds = computed(() =>
   Array.from({ length: roundCount.value }, (_, index) => ({
     index,
     presentation: roundPresentation(index),
-    isDone: index < current.value,
-    isCurrent: index === current.value
+    isDone: isOver.value || index < current.value,
+    isCurrent: !isOver.value && index === current.value
   }))
 )
 const notes = computed(() =>
   Object.fromEntries(
     store.teams.map((team, index) => {
-      const status = roundTurnStatus(
-        index,
-        store.activeTeamIndex,
-        store.teams.length,
-        store.turnCount
-      )
+      const status = isOver.value
+        ? 'done'
+        : roundTurnStatus(index, store.activeTeamIndex, store.teams.length, store.turnCount)
       return [team.id, t(`rounds.team_${status}`)]
     })
   )

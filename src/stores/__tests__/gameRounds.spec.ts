@@ -44,6 +44,22 @@ describe('rounds mode', () => {
     expect(store.teams[0]!.score).toBe(1)
   })
 
+  it('should still end the turn on the next answer after a pause at zero', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    vi.advanceTimersByTime(store.settings.turnSeconds * 1000)
+    store.pauseTimer()
+    store.guessTerm()
+    expect(store.turn.kind).toBe('roundResult')
+  })
+
+  it('should ignore a late start command once the game is back in setup', () => {
+    const store = startRoundsGame()
+    store.endGame()
+    store.startRound()
+    expect(store.turn.kind).toBe('roundReady')
+  })
+
   it('should fix a mis-tap on the tally', () => {
     const store = startRoundsGame()
     store.startRound()
