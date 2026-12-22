@@ -67,7 +67,8 @@ export type NextTurnEvent = Extract<EventKind, 'bottle' | 'flood' | 'ebb'>
 export interface Settings {
   /** Each presentation has its own clock. */
   turnSeconds: Record<Presentation, number>
-  memorizeSeconds: number
+  /** To pick a term and memorize it. Named anew with its longer default, so saved games get it too. */
+  pickSeconds: number
   /** House rule from the rulebook: card values raised or lowered by up to 2. */
   valueOffset: number
   isSoundOn: boolean

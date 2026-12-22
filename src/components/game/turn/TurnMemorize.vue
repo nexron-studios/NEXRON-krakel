@@ -71,7 +71,7 @@ watch(
   <div class="flex flex-col gap-6">
     <TurnPickTimer
       :ends-at
-      :total-seconds="store.settings.memorizeSeconds"
+      :total-seconds="store.settings.pickSeconds"
       :presentation="store.currentPresentation"
     />
     <TurnOpenBanner v-if="canStart && store.isOpenRound" :is-solo="store.isSolo" />

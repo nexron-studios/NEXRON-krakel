@@ -82,7 +82,7 @@ export const TURN_SECTION: RuleSection = {
     'Auf jeder Karte stehen sechs Begriffe, je zwei zum Zeichnen, Erklären und Vorspielen. Jedes Feld zeigt zwei Symbole: Von den vier Begriffen dazu sucht sich einen aus, wer darstellt.',
     'Steht eure Figur noch auf dem Start, habt ihr alle sechs Begriffe zur Wahl. Das Symbol neben dem Begriff sagt, wie er dargestellt wird.',
     'Den Begriff sieht, wer darstellt: Knopf gedrückt halten, alle anderen schauen weg. In einer normalen Runde dürfen die anderen Teams ihn danach auch ansehen, um die Regeln zu prüfen.',
-    '15 Sekunden zum Aussuchen und Einprägen. Danach läuft die Sanduhr von selbst los, und wer nichts gewählt hat, bekommt einen zufälligen Begriff. Wie lange, stellt ihr für Zeichnen, Erklären und Pantomime einzeln ein, auch im Spielmenü.',
+    '25 Sekunden zum Aussuchen und Einprägen. Danach läuft die Sanduhr von selbst los, und wer nichts gewählt hat, bekommt einen zufälligen Begriff. Wie lange, stellt ihr für Zeichnen, Erklären und Pantomime einzeln ein, auch im Spielmenü.',
     'Erraten in der Zeit: Eure Figur zieht so viele Felder, wie die Karte wert ist.',
     'Nicht erraten: Die Figur bleibt stehen.',
     'Regel gebrochen: Die Figur bleibt stehen, auch wenn noch richtig geraten wird.',
