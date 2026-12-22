@@ -16,3 +16,6 @@ a TV. Concept and the rule-to-code map: `docs/CONCEPT.md`. Research: `docs/resea
   localStorage.
 - **One light theme.** Played on a TV in a lit room, where a dark UI washes out.
 - **The card terms are written by us**, never copied from the real game.
+- **Hard offset "sticker" shadows are the theme**, so the design gate ignores
+  `hard-offset-shadow` (`.impeccable/config.json`). The cream ground stays a slop warning on
+  purpose: a light sand reads best on a TV in a lit room.
