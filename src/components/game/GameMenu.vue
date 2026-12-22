@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BookOpen, Flag, Menu, Smartphone, Users, Volume2, VolumeX } from '@lucide/vue'
+import { BookOpen, Flag, Menu, Music, Smartphone, Users, Volume2, VolumeX } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -43,6 +43,7 @@ const store = useGameStore()
 const { settings } = storeToRefs(store)
 
 const setSound = (isSoundOn: boolean) => store.updateSettings({ isSoundOn })
+const setMusic = (isMusicOn: boolean) => store.updateSettings({ isMusicOn })
 // GameView sends everyone back to setup as soon as the status says so.
 const endGame = () => store.endGame()
 </script>
@@ -79,6 +80,15 @@ const endGame = () => store.endGame()
         <Volume2 v-if="settings.isSoundOn" class="size-5" aria-hidden="true" />
         <VolumeX v-else class="size-5" aria-hidden="true" />
         {{ t('game.sound') }}
+      </DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem
+        class="gap-2.5 py-2 pl-2.5 text-base"
+        :model-value="settings.isMusicOn"
+        @update:model-value="setMusic"
+        @select.prevent
+      >
+        <Music class="size-5" aria-hidden="true" />
+        {{ t('game.music') }}
       </DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem

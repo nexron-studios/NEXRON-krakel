@@ -1,7 +1,15 @@
 import { type Ref, watch } from 'vue'
 import { useSound } from '@/composables/useSound'
-import { SOUNDS, soundForOutcome, soundForRoundResult, soundForRoundStep } from '@/data/sounds'
+import {
+  followedBy,
+  SOUNDS,
+  soundForOutcome,
+  soundForRoundResult,
+  soundForRoundStep
+} from '@/data/sounds'
 import { useGameStore } from '@/stores/game'
+import type { Sound } from '@/types/sound.type'
+import { closesRound } from '@/utils/game/rounds'
 
 /**
  * The sounds of a turn, from the store's phase changes. It reacts to what happens, not to clicks,
@@ -12,6 +20,12 @@ export const useGameSounds = (isWinnerShown: Ref<boolean>) => {
   const store = useGameStore()
   const { play } = useSound()
 
+  // The last team of a round adds the round jingle to its tally; a win gets the fanfare instead.
+  const playTally = (sound: Sound) => {
+    const isRoundDone = closesRound(store.turnCount, store.teams.length) && store.status !== 'won'
+    play(isRoundDone ? followedBy(sound, SOUNDS.roundComplete) : sound)
+  }
+
   watch(
     () => store.turn.kind,
     (kind, previous) => {
@@ -21,10 +35,11 @@ export const useGameSounds = (isWinnerShown: Ref<boolean>) => {
       }
       if (kind === 'roundAct' && previous === 'roundReady') return play(SOUNDS.go)
       if (store.turn.kind === 'roundResult' && previous === 'roundAct') {
-        return play(soundForRoundResult(store.turn.guessed.length))
+        return playTally(soundForRoundResult(store.turn.guessed.length))
       }
-      if (store.turn.kind === 'result' && previous === 'act')
-        play(soundForOutcome(store.turn.outcome))
+      if (store.turn.kind === 'result' && previous === 'act') {
+        playTally(soundForOutcome(store.turn.outcome))
+      }
     }
   )
 

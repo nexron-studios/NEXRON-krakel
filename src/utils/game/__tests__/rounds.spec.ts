@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Team } from '@/types/game.type'
 import {
+  closesRound,
   isGameOver,
   placeOf,
   ranking,
@@ -67,5 +68,22 @@ describe('rounds', () => {
       'done'
     ])
     expect([0, 1].map((index) => roundTurnStatus(index, 1, 2, 2))).toEqual(['waiting', 'active'])
+  })
+})
+
+describe('closesRound', () => {
+  it('should close a round only on the last team of three', () => {
+    expect([0, 1, 2, 3, 4, 5].map((turnCount) => closesRound(turnCount, 3))).toEqual([
+      false,
+      false,
+      true,
+      false,
+      false,
+      true
+    ])
+  })
+
+  it('should never close a round without teams', () => {
+    expect(closesRound(0, 0)).toBe(false)
   })
 })

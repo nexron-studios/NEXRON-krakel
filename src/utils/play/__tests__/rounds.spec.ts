@@ -21,6 +21,7 @@ const game = (turnCount: number, teamCount: number, roundCount: number): GameSna
     memorizeSeconds: 10,
     valueOffset: 0,
     isSoundOn: true,
+    isMusicOn: true,
     mode: 'rounds',
     roundCount
   },
