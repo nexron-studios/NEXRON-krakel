@@ -19,4 +19,9 @@ describe('DECKS', () => {
     const repeated = all.filter((term, index) => all.indexOf(term) !== index)
     expect(repeated).toEqual([])
   })
+
+  it('should hold single words only, no sayings', () => {
+    const all = [...DECKS[3], ...DECKS[4], ...DECKS[5]].flatMap((card) => card.terms)
+    expect(all.filter((term) => /\s/.test(term))).toEqual([])
+  })
 })

@@ -28,7 +28,7 @@
       "Schleckermaul",
       "Haifischbecken",
       "Einsicht",
-      "die Hosen anhaben"
+      "Marionettenspieler"
     ],
     "open": 0
   },
@@ -39,7 +39,7 @@
       "Nebenbuhler",
       "Flaschenhals",
       "Bauchgefühl",
-      "in die Röhre gucken"
+      "Gewichtheber"
     ],
     "open": 3
   },
@@ -134,9 +134,9 @@
   {
     "terms": [
       "Pappenstiel",
-      "Lügen haben kurze Beine",
-      "gute Miene zum bösen Spiel machen",
-      "Schnee von gestern",
+      "Hintergedanke",
+      "Speerwerfer",
+      "Ameisenstraße",
       "Scheinheiligkeit",
       "Geistesabwesenheit"
     ],
@@ -144,9 +144,9 @@
   },
   {
     "terms": [
-      "Schwarzes Loch",
+      "Dachlawine",
       "Ehrensache",
-      "eine Leiche im Keller haben",
+      "Bogenschütze",
       "Postkartenidylle",
       "Neinsager",
       "Speichellecker"
@@ -155,9 +155,9 @@
   },
   {
     "terms": [
-      "die Ruhe vor dem Sturm",
+      "Umlaufbahn",
       "Weggefährte",
-      "die Füße stillhalten",
+      "Hellseher",
       "Sonntagsschuss",
       "Fehltritt",
       "Blitzlichtgewitter"
@@ -171,7 +171,7 @@
       "Tagedieb",
       "Goldgrube",
       "Erfahrungsschatz",
-      "kalte Füße bekommen"
+      "Heiratsantrag"
     ],
     "open": 3
   },
@@ -182,7 +182,7 @@
       "Kriegsrat",
       "Beinarbeit",
       "Ehrgefühl",
-      "Rotz und Wasser heulen"
+      "Ehekrach"
     ],
     "open": 2
   },
@@ -195,7 +195,7 @@
       "Spürnase",
       "Glücksritter",
       "Misstrauen",
-      "Tomaten auf den Augen",
+      "Wasserkreislauf",
       "Aha-Erlebnis",
       "Schnorrer"
     ],
@@ -214,12 +214,12 @@
   },
   {
     "terms": [
-      "unter einer Decke stecken",
+      "Tropfsteinhöhle",
       "Wimpernschlag",
-      "sich ins Fäustchen lachen",
+      "Passfoto",
       "Fettnäpfchen",
       "Erbsünde",
-      "Wurzeln schlagen"
+      "Daumenlutscher"
     ],
     "open": 0
   },
@@ -263,7 +263,7 @@
       "Pausenclown",
       "Schafskälte",
       "Friedensangebot",
-      "den Löffel abgeben"
+      "Mückenjagd"
     ],
     "open": 0
   },
@@ -271,7 +271,7 @@
     "terms": [
       "Bullenhitze",
       "Bedenkenträger",
-      "sich zum Affen machen",
+      "Saunaaufguss",
       "Schattengewächs",
       "Ehrgeiz",
       "Bewegungsmuffel"
@@ -293,10 +293,10 @@
     "terms": [
       "Zuckerschlecken",
       "Gedankengang",
-      "den Ball flach halten",
+      "Kontaktlinse",
       "Ellenbogengesellschaft",
       "Holzhammermethode",
-      "jemanden um den Finger wickeln"
+      "Fluglotse"
     ],
     "open": 2
   },
@@ -307,7 +307,7 @@
       "Alleinunterhalter",
       "Schneekönig",
       "Ehrenrunde",
-      "sich den Kopf zerbrechen"
+      "Stechschritt"
     ],
     "open": 5
   },
@@ -375,7 +375,7 @@
       "Schirmherr",
       "Konfrontationskurs",
       "Sonntagsruhe",
-      "auf den Hund gekommen",
+      "Schaltkreis",
       "Taktgefühl",
       "Zeitverschiebung"
     ],
@@ -418,7 +418,7 @@
     "terms": [
       "Handtuchkrieg",
       "Durchhaltevermögen",
-      "sich die Finger verbrennen",
+      "Umzugshelfer",
       "Nasenlänge",
       "Hängepartie",
       "Kleingärtner"
@@ -430,7 +430,7 @@
       "Dünnbrettbohrer",
       "Relativitätstheorie",
       "Kampfgeist",
-      "Schmetterlinge im Bauch",
+      "Rettungsgasse",
       "Befreiungsschlag",
       "Leerlauf"
     ],
@@ -443,7 +443,7 @@
       "Hausverbot",
       "Haaresbreite",
       "Brötchengeber",
-      "auf heißen Kohlen sitzen"
+      "Schulterklopfer"
     ],
     "open": 2
   },
@@ -476,7 +476,7 @@
       "Orientierungssinn",
       "Strohfeuer",
       "Vorschusslorbeeren",
-      "die Zähne zusammenbeißen"
+      "Rückenkratzer"
     ],
     "open": 3
   },
@@ -490,7 +490,7 @@
       "Ruhepol",
       "Stolperfalle",
       "Kostenfalle",
-      "den Teufel an die Wand malen",
+      "Halbwahrheit",
       "Schwarzarbeit"
     ],
     "open": 1
@@ -502,7 +502,7 @@
       "Schönheitsschlaf",
       "Überholspur",
       "Menschenwürde",
-      "aus der Haut fahren"
+      "Lachkrampf"
     ],
     "open": 3
   },
@@ -529,14 +529,7 @@
     "open": 2
   },
   {
-    "terms": [
-      "Wurmloch",
-      "Misswirtschaft",
-      "Lebemann",
-      "Weltfrieden",
-      "Scharfsinn",
-      "mit dem falschen Fuß aufstehen"
-    ],
+    "terms": ["Wurmloch", "Misswirtschaft", "Lebemann", "Weltfrieden", "Scharfsinn", "Wutausbruch"],
     "open": 3
   },
   {
@@ -571,7 +564,7 @@
       "Katzenjammer",
       "Flaschengeist",
       "Rückendeckung",
-      "um den heißen Brei reden",
+      "Zweckoptimismus",
       "Nachtschwärmer"
     ],
     "open": 5
@@ -589,7 +582,7 @@
   },
   {
     "terms": [
-      "mit Kanonen auf Spatzen schießen",
+      "Grundriss",
       "Schwarmintelligenz",
       "Stoßzeit",
       "Höllenlärm",
@@ -605,7 +598,7 @@
       "Habgier",
       "Scheuklappen",
       "Rücksicht",
-      "die Ohren spitzen"
+      "Klammeraffe"
     ],
     "open": 0
   },
@@ -624,7 +617,7 @@
     "terms": [
       "Hundstage",
       "Wahrheitsliebe",
-      "Eulen nach Athen tragen",
+      "Feuerspucker",
       "Elfenbeinturm",
       "Zufallsbekanntschaft",
       "Kampfansage"
@@ -657,7 +650,7 @@
     "terms": [
       "Treppenwitz",
       "Glanzleistung",
-      "den Faden verlieren",
+      "Kitzelattacke",
       "Gerechtigkeit",
       "Seelenverwandtschaft",
       "Wunderheiler"
@@ -668,7 +661,7 @@
     "terms": [
       "Muttersöhnchen",
       "Hinterlist",
-      "jemanden auf den Arm nehmen",
+      "Trotzanfall",
       "Schmetterlingseffekt",
       "Altweibersommer",
       "Steilpass"
@@ -712,7 +705,7 @@
     "terms": [
       "Musterknabe",
       "Machtkampf",
-      "das Gras wachsen hören",
+      "Niesanfall",
       "Fußabtreter",
       "Placeboeffekt",
       "Fluchtinstinkt"
@@ -756,7 +749,7 @@
     "terms": [
       "Zaunpfahl",
       "Schönheitsfehler",
-      "auf großem Fuß leben",
+      "Wespenangriff",
       "Käseblatt",
       "Himmelreich",
       "Schlafentzug"
@@ -767,7 +760,7 @@
     "terms": [
       "Hasenfuß",
       "Sprachgefühl",
-      "die Puppen tanzen lassen",
+      "Hypnotiseur",
       "Datenautobahn",
       "Mitteilungsbedürfnis",
       "Wichtigtuer"
@@ -778,9 +771,9 @@
     "terms": [
       "Daumenschraube",
       "Denkanstoß",
-      "jemandem auf der Nase herumtanzen",
+      "Croupier",
       "Taubenschlag",
-      "jemandem einen Bären aufbinden",
+      "Seitenhieb",
       "Rosinenpicker"
     ],
     "open": 3
@@ -815,7 +808,7 @@
     "terms": [
       "Katzentisch",
       "Konkurrenzdenken",
-      "die Beine in die Hand nehmen",
+      "Barkeeper",
       "Schlussstrich",
       "Ansichtssache",
       "Schleichweg"
@@ -846,12 +839,12 @@
   },
   {
     "terms": [
-      "Haare auf den Zähnen",
+      "Kornkreis",
       "Teufelsaustreibung",
       "Schmierentheater",
       "Himmelfahrtskommando",
       "Gedankensprung",
-      "über den eigenen Schatten springen"
+      "Matador"
     ],
     "open": 0
   },
@@ -867,7 +860,7 @@
     "terms": [
       "Schweinehund",
       "Schuldgefühl",
-      "jemandem die Stirn bieten",
+      "Zeitungsleser",
       "Hoffnungsschimmer",
       "Narrenfreiheit",
       "Gerichtsvollzieher"
@@ -876,7 +869,7 @@
   },
   {
     "terms": [
-      "aus einer Mücke einen Elefanten machen",
+      "Jahresring",
       "Lebensweisheit",
       "Treueschwur",
       "Abstellgleis",
@@ -892,15 +885,15 @@
       "Schreibblockade",
       "Rettungsschirm",
       "Bärendienst",
-      "jemandem auf den Schlips treten"
+      "Wachablösung"
     ],
     "open": 2
   },
   {
     "terms": [
       "Beinfreiheit",
-      "Schwein haben",
-      "mit dem Kopf durch die Wand",
+      "Kompromiss",
+      "Fahnenschwinger",
       "Fingerübung",
       "Wissensdurst",
       "Tanzwut"
@@ -914,7 +907,7 @@
       "Teamgeist",
       "Pulverfass",
       "Interessenkonflikt",
-      "den Gürtel enger schnallen"
+      "Tauchgang"
     ],
     "open": 2
   },
@@ -922,7 +915,7 @@
     "terms": [
       "Topfgucker",
       "Sinneswandel",
-      "auf dem Teppich bleiben",
+      "Zwangsjacke",
       "Windschatten",
       "Vordenker",
       "Langeweile"
@@ -936,7 +929,7 @@
       "Fehlzündung",
       "Hundeleben",
       "Gretchenfrage",
-      "den Kopf in den Sand stecken"
+      "Stoppuhr"
     ],
     "open": 4
   },
@@ -944,7 +937,7 @@
     "terms": [
       "Schuldenberg",
       "Vorurteil",
-      "jemandem die Leviten lesen",
+      "Grimassenschneider",
       "Bürokratie",
       "Schattenseite",
       "Sehnsucht"
@@ -955,10 +948,10 @@
     "terms": [
       "Bauchmensch",
       "Pfennigfuchser",
-      "ein Auge zudrücken",
+      "Rodeoreiter",
       "Dauerbaustelle",
       "Pressefreiheit",
-      "jemandem unter die Arme greifen"
+      "Zauberwürfel"
     ],
     "open": 3
   },
@@ -989,7 +982,7 @@
       "Schlitzohr",
       "Wunschkonzert",
       "Kurpfuscher",
-      "ein Brett vor dem Kopf",
+      "Flaschenzug",
       "Zwickmühle",
       "Däumchendrehen"
     ],
@@ -999,7 +992,7 @@
     "terms": [
       "Wellenlänge",
       "Extrawurst",
-      "sich auf die Zunge beißen",
+      "Kugelstoßer",
       "Wirrkopf",
       "Gratwanderung",
       "Trickbetrüger"
@@ -1021,7 +1014,7 @@
     "terms": [
       "Blechlawine",
       "Dienstweg",
-      "das Herz auf der Zunge tragen",
+      "Zollkontrolle",
       "Saubermann",
       "Gewissensbisse",
       "Starrsinn"
@@ -1043,7 +1036,7 @@
     "terms": [
       "Goldjunge",
       "Generationenkonflikt",
-      "die Fühler ausstrecken",
+      "Blutabnahme",
       "Aushängeschild",
       "Zivilcourage",
       "Zirkusnummer"
@@ -1062,14 +1055,7 @@
     "open": 2
   },
   {
-    "terms": [
-      "Stinkstiefel",
-      "Philosophie",
-      "Feuer und Flamme sein",
-      "Klinkenputzer",
-      "Kipppunkt",
-      "Neugier"
-    ],
+    "terms": ["Stinkstiefel", "Philosophie", "Juckreiz", "Klinkenputzer", "Kipppunkt", "Neugier"],
     "open": 4
   },
   {
@@ -1109,7 +1095,7 @@
     "terms": [
       "Ladehemmung",
       "Luftnummer",
-      "sich aus dem Staub machen",
+      "Nackenstarre",
       "Halsabschneider",
       "Budenzauber",
       "Wachstumsschmerzen"
@@ -1134,7 +1120,7 @@
       "Ruhestörung",
       "Rabeneltern",
       "Zweckgemeinschaft",
-      "das Handtuch werfen"
+      "Kälteschock"
     ],
     "open": 1
   },
@@ -1164,7 +1150,7 @@
     "terms": [
       "Datenleck",
       "Datenschutz",
-      "die Nase voll haben",
+      "Stromschlag",
       "Dickhäuter",
       "Eigensinn",
       "Gedankenleser"
@@ -1175,7 +1161,7 @@
     "terms": [
       "Kielwasser",
       "Seelentröster",
-      "auf der faulen Haut liegen",
+      "Krawattenknoten",
       "Augenweide",
       "Herdentier",
       "Spitzbube"
@@ -1187,7 +1173,7 @@
       "Teekesselchen",
       "Jugendsünde",
       "Dauerstress",
-      "die Kirche im Dorf lassen",
+      "Wasserscheide",
       "Geistesgegenwart",
       "Panikattacke"
     ],
@@ -1284,7 +1270,7 @@
   {
     "terms": [
       "Kopfmensch",
-      "jemandem Honig ums Maul schmieren",
+      "Schadensersatz",
       "Funkstille",
       "Kirchenmaus",
       "Hochgefühl",
@@ -1301,7 +1287,7 @@
       "Drahtzieher",
       "Schönfärberei",
       "Heinzelmännchen",
-      "das fünfte Rad am Wagen",
+      "Schallwelle",
       "Wendepunkt",
       "Reue"
     ],
@@ -1322,10 +1308,10 @@
     "terms": [
       "Kopf-an-Kopf-Rennen",
       "Standpunkt",
-      "die Katze aus dem Sack lassen",
+      "Eiskunstläufer",
       "Holzweg",
       "Ordnungsliebe",
-      "jemandem die kalte Schulter zeigen"
+      "Breakdance"
     ],
     "open": 1
   },
@@ -1333,7 +1319,7 @@
     "terms": [
       "Schlüsselkind",
       "Gutgläubigkeit",
-      "auf den Busch klopfen",
+      "Moonwalk",
       "Gesellenstück",
       "Gewissensfrage",
       "Gedankenkarussell"
@@ -1347,7 +1333,7 @@
       "Sammelwut",
       "Bauernopfer",
       "Schulterschluss",
-      "jemandem einen Korb geben"
+      "Polonaise"
     ],
     "open": 0
   },
@@ -1366,7 +1352,7 @@
     "terms": [
       "Stallgeruch",
       "Lebenszeichen",
-      "jemandem Sand in die Augen streuen",
+      "Nassrasur",
       "Straßenfeger",
       "Fehlschlag",
       "Selbstzweifel"
@@ -1374,14 +1360,7 @@
     "open": 0
   },
   {
-    "terms": [
-      "Dampfwalze",
-      "Hörensagen",
-      "Mundraub",
-      "Hopfen und Malz verloren",
-      "Grundstein",
-      "Zechpreller"
-    ],
+    "terms": ["Dampfwalze", "Hörensagen", "Mundraub", "Windrose", "Grundstein", "Zechpreller"],
     "open": 0
   },
   {
@@ -1410,7 +1389,7 @@
     "terms": [
       "Pferdestärke",
       "Belastungsgrenze",
-      "auf dem Schlauch stehen",
+      "Geheimagent",
       "Gipfelstürmer",
       "Nacht-und-Nebel-Aktion",
       "Leichtsinn"
@@ -1430,7 +1409,7 @@
   },
   {
     "terms": [
-      "Perlen vor die Säue",
+      "Doppelhelix",
       "Mitgefühl",
       "Erbsenzähler",
       "Montagsauto",
@@ -1444,7 +1423,7 @@
       "Blutsbruder",
       "Vertrauensfrage",
       "Eigenlob",
-      "die Nadel im Heuhaufen",
+      "Höhlenmalerei",
       "Männerfreundschaft",
       "Heulkrampf"
     ],
@@ -1452,12 +1431,12 @@
   },
   {
     "terms": [
-      "ein Haar in der Suppe",
+      "Erdkern",
       "Quereinsteiger",
       "Schaumschläger",
       "Hochburg",
       "Schandtat",
-      "die Kurve kriegen"
+      "Leibwächter"
     ],
     "open": 0
   },
@@ -1499,7 +1478,7 @@
       "Zeitbombe",
       "Kurzsichtigkeit",
       "Strippenzieher",
-      "auf Wolke sieben",
+      "Periskop",
       "Weltschmerz",
       "Beziehungsdrama"
     ],
@@ -1545,7 +1524,7 @@
       "Erleichterung",
       "Nebelkerze",
       "Fehlerteufel",
-      "Öl ins Feuer gießen"
+      "Sturzflug"
     ],
     "open": 1
   },
@@ -1587,9 +1566,9 @@
       "Treibhauseffekt",
       "Spielraum",
       "Hochmut",
-      "da steppt der Bär",
+      "Strichcode",
       "Schubladendenken",
-      "Hummeln im Hintern haben"
+      "Hundedressur"
     ],
     "open": 1
   }

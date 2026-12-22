@@ -513,7 +513,14 @@
     "open": 2
   },
   {
-    "terms": ["Lederhose", "Blind Date", "Hufschmied", "Fuchsbau", "Lehrerzimmer", "Schwarzfahrer"],
+    "terms": [
+      "Lederhose",
+      "Kennenlernen",
+      "Hufschmied",
+      "Fuchsbau",
+      "Lehrerzimmer",
+      "Schwarzfahrer"
+    ],
     "open": 5
   },
   {
@@ -1131,7 +1138,7 @@
   {
     "terms": [
       "Gummiband",
-      "Stille Post",
+      "Flüsterpost",
       "Fassadenkletterer",
       "Gummibaum",
       "Elternabend",
