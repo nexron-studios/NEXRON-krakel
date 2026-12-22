@@ -76,9 +76,12 @@ const activePosition = computed(() =>
   activeTeam.value ? (positions[activeTeam.value.id] ?? activeTeam.value.position) : null
 )
 
-/** The symbols sit in the middle of a field; a pawn standing there sends them to the corners. */
+/** The symbols sit in the middle of a field; a pawn or an event there sends them to the corners. */
+const isCornered = (position: number): boolean =>
+  occupied.value.has(position) || eventAt(position) !== null
+
 const iconsClass = (position: number, hasLabel: boolean): string => {
-  if (occupied.value.has(position)) return 'top-[7%] justify-between px-[9%]'
+  if (isCornered(position)) return 'top-[7%] justify-between px-[9%]'
   return cn('justify-center gap-[10%] -translate-y-1/2', hasLabel ? 'top-[42%]' : 'top-1/2')
 }
 
@@ -148,13 +151,13 @@ const cellClass = (slot: Slot | null, position: number): string => {
                 v-for="(icon, index) in cell.icons"
                 :key="index"
                 class="aspect-square h-auto"
-                :class="occupied.has(cell.position) ? 'w-[24%]' : 'w-[32%]'"
+                :class="isCornered(cell.position) ? 'w-[24%]' : 'w-[32%]'"
                 :stroke-width="2.5"
               />
             </span>
             <span
-              v-if="cell.event"
-              class="absolute right-[8%] bottom-[8%] grid size-[46%] place-items-center rounded-full bg-card text-foreground shadow-sm"
+              v-if="cell.event && !occupied.has(cell.position)"
+              class="absolute bottom-[9%] left-1/2 grid size-[50%] -translate-x-1/2 place-items-center rounded-full bg-card text-foreground shadow-sm"
             >
               <component :is="eventIcon[cell.event]" class="size-[62%]" :stroke-width="2.5" />
             </span>
