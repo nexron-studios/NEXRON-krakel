@@ -3,7 +3,17 @@
 export const drawToolList = ['pen', 'eraser'] as const
 export type DrawTool = (typeof drawToolList)[number]
 
-export const drawColorList = ['ink', 'red', 'blue', 'green', 'orange'] as const
+export const drawColorList = [
+  'ink',
+  'red',
+  'orange',
+  'yellow',
+  'green',
+  'blue',
+  'purple',
+  'pink',
+  'brown'
+] as const
 export type DrawColor = (typeof drawColorList)[number]
 
 export const drawWidthList = ['s', 'm', 'l'] as const
@@ -15,7 +25,11 @@ export const DRAW_COLOR_TOKENS: Record<DrawColor, string> = {
   red: '--team-1',
   blue: '--team-2',
   green: '--team-3',
-  orange: '--team-5'
+  orange: '--team-5',
+  yellow: '--pad-yellow',
+  purple: '--team-6',
+  pink: '--team-4',
+  brown: '--pad-brown'
 }
 
 /** Line width as a share of the pad's shorter side, so a phone draws no thicker than the TV. */
