@@ -86,4 +86,36 @@ describe('useGameStore', () => {
     expect(store.teams.map((team) => team.name)).toEqual(['Anna', 'Ben', 'Cem'])
     expect(store.canStart).toBe(true)
   })
+
+  it('should keep the same presenter when someone before them leaves mid-game', () => {
+    const store = setUpTwoTeams()
+    const team = store.teams[0]!
+    store.addPlayer(team.id, 'Cleo')
+    store.setPresenter(team.playerIds[1]!)
+    store.removePlayer(team.playerIds[0]!)
+    expect(store.presenter!.name).toBe('Ben')
+  })
+
+  it('should give a restored team a free colour when its old one is taken', () => {
+    const store = useGameStore()
+    store.ensureDefaultTeams()
+    const removed = { ...store.teams[1]!, playerIds: [] }
+    store.removeTeam(removed.id)
+    store.addTeam()
+    store.restoreTeam(removed, [], 1)
+    const colors = store.teams.map((team) => team.color)
+    expect(new Set(colors).size).toBe(colors.length)
+  })
+
+  it('should not let a fourth person join a running three-player game', () => {
+    const store = useGameStore()
+    store.ensureDefaultTeams()
+    store.addPlayer(store.teams[0]!.id, 'Anna')
+    store.addPlayer(store.teams[0]!.id, 'Ben')
+    store.addPlayer(store.teams[1]!.id, 'Cem')
+    store.arrangeSolo()
+    store.startGame()
+    expect(store.addPlayer(store.teams[0]!.id, 'Eva')).toBeNull()
+    expect(store.isSolo).toBe(true)
+  })
 })

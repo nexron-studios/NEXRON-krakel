@@ -36,8 +36,13 @@ const canGoOn = computed(() => store.status === 'playing')
 
 useTurnKey(['Enter'], () => store.nextTurn())
 
+// Once per result: coming back from the rules page or a reload must not replay it.
+const JINGLE_KEY = 'krake:last-jingle'
 onMounted(() => {
-  if (verdict.value === 'guessed') playSuccess()
+  const resultKey = `${store.turnCount}:${result.value?.card.stack}:${result.value?.card.index}`
+  if (verdict.value !== 'guessed' || sessionStorage.getItem(JINGLE_KEY) === resultKey) return
+  sessionStorage.setItem(JINGLE_KEY, resultKey)
+  playSuccess()
 })
 </script>
 

@@ -24,7 +24,8 @@ const isHeld = defineModel<boolean>('held', { default: false })
 
 const { t } = useI18n()
 
-const HOLD_KEYS = [' ', 'Enter']
+// Space only: Enter belongs to the phase's primary action.
+const HOLD_KEYS = [' ']
 
 const handlePointerDown = (event: PointerEvent) => {
   // A second finger must not start a second hold.

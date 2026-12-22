@@ -171,6 +171,8 @@ export const useGameStore = defineStore(
       const team = teamById.value.get(teamId)
       const trimmed = name.trim()
       if (!team || !trimmed) return null
+      // A fourth person would turn a running three-player game into team rules mid-game.
+      if (status.value !== 'setup' && isSolo.value) return null
       const player = { id: newId(), name: trimmed }
       players.value.push(player)
       team.playerIds.push(player.id)
@@ -189,7 +191,9 @@ export const useGameStore = defineStore(
     const restoreTeam = (team: Team, members: Player[], index: number) => {
       if (status.value !== 'setup' || teams.value.length >= MAX_TEAMS) return
       if (teamById.value.has(team.id)) return
-      teams.value.splice(index, 0, team)
+      const isColorTaken = teams.value.some((t) => t.color === team.color)
+      const restored = isColorTaken ? { ...team, color: freeColor(teams.value) } : team
+      teams.value.splice(index, 0, restored)
       players.value.push(...members)
     }
 
@@ -209,10 +213,18 @@ export const useGameStore = defineStore(
       return status.value === 'setup' || team.playerIds.length > 1
     }
 
+    /** Keeps the same person presenting when someone before them in the rotation leaves. */
+    const dropFromTeam = (team: Team, playerId: string) => {
+      const index = team.playerIds.indexOf(playerId)
+      team.playerIds = team.playerIds.filter((id) => id !== playerId)
+      if (index < team.presenterIndex) team.presenterIndex--
+      team.presenterIndex = team.playerIds.length ? team.presenterIndex % team.playerIds.length : 0
+    }
+
     const removePlayer = (playerId: string): boolean => {
       const team = teamOf(playerId)
       if (!team || !canLeaveTeam(playerId)) return false
-      team.playerIds = team.playerIds.filter((id) => id !== playerId)
+      dropFromTeam(team, playerId)
       players.value = players.value.filter((player) => player.id !== playerId)
       return true
     }
@@ -221,7 +233,7 @@ export const useGameStore = defineStore(
       const from = teamOf(playerId)
       const to = teamById.value.get(targetTeamId)
       if (!from || !to || from === to || !canLeaveTeam(playerId)) return false
-      from.playerIds = from.playerIds.filter((id) => id !== playerId)
+      dropFromTeam(from, playerId)
       to.playerIds.push(playerId)
       return true
     }

@@ -26,8 +26,9 @@ export const useTurnTimer = () => {
   const isFinal = computed(() => !isTimeUp.value && seconds.value <= FINAL_SECONDS)
 
   // Only a change seen while running sounds, so a reload after the time ran out stays silent.
+  // The leaving act screen stays mounted during its exit, so a judged turn must not count as time up.
   watch(seconds, (current, previous) => {
-    if (isPaused.value || current >= previous) return
+    if (store.turn.kind !== 'act' || isPaused.value || current >= previous) return
     if (current === 0) return playTimeUp()
     if (current <= FINAL_SECONDS) playTick()
   })
