@@ -35,6 +35,7 @@ export default {
   value_offset_hint:
     'Hausregel aus der Anleitung: Höhere Werte machen das Spiel kürzer, niedrigere länger.',
   sound: 'Ton',
+  music: 'Musik',
 
   who_starts: 'Wer fängt an?',
   random: 'Zufall',

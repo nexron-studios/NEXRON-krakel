@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Eye, Gamepad2, Layers, Repeat, Settings2, Timer, Volume2 } from '@lucide/vue'
+import { Eye, Gamepad2, Layers, Music, Repeat, Settings2, Timer, Volume2 } from '@lucide/vue'
 import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SetupSegmented from '@/components/setup/SetupSegmented.vue'
@@ -17,6 +17,7 @@ const store = useGameStore()
 const { t } = useI18n()
 const titleId = useId()
 const soundId = useId()
+const musicId = useId()
 
 const secondOptions = (values: number[]) =>
   values.map((value) => ({ value, label: t('setup.seconds', { n: value }) }))
@@ -152,6 +153,19 @@ const valueOffset = computed({
         :model-value="store.settings.isSoundOn"
         class="mr-2 origin-right scale-125"
         @update:model-value="store.updateSettings({ isSoundOn: $event })"
+      />
+    </div>
+
+    <div class="flex items-center justify-between gap-4">
+      <Label :for="musicId" class="flex items-center gap-2 text-lg font-semibold">
+        <Music class="size-5 text-muted-foreground" aria-hidden="true" />
+        {{ t('setup.music') }}
+      </Label>
+      <Switch
+        :id="musicId"
+        :model-value="store.settings.isMusicOn"
+        class="mr-2 origin-right scale-125"
+        @update:model-value="store.updateSettings({ isMusicOn: $event })"
       />
     </div>
   </section>

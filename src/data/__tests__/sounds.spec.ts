@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { TermRef, TurnPhase } from '@/types/game.type'
 import {
+  followedBy,
   hopSound,
+  lengthOf,
   SOUNDS,
   soundForOutcome,
   soundForRoundResult,
@@ -40,8 +42,8 @@ const roundAct = (guessed: number, skipped: number, endsAt: number | null = 1) =
   }) satisfies TurnPhase
 
 describe('soundForRoundStep', () => {
-  it('should ding for a guessed term and swish for a skipped one', () => {
-    expect(soundForRoundStep(roundAct(1, 0), roundAct(2, 0))).toBe(SOUNDS.ding)
+  it('should click done for a guessed term and swish for a skipped one', () => {
+    expect(soundForRoundStep(roundAct(1, 0), roundAct(2, 0))).toBe(SOUNDS.done)
     expect(soundForRoundStep(roundAct(1, 0), roundAct(1, 1))).toBe(SOUNDS.swish)
   })
 
@@ -54,5 +56,16 @@ describe('soundForRoundResult', () => {
   it('should cheer for any guessed term and play the trombone for none', () => {
     expect(soundForRoundResult(3)).toBe(SOUNDS.yay)
     expect(soundForRoundResult(0)).toBe(SOUNDS.missed)
+  })
+})
+
+describe('followedBy', () => {
+  it('should start the second sound after the first has faded', () => {
+    const first = [{ wave: 'sine' as const, frequency: 440, start: 0.2, duration: 0.3 }]
+    const second = [{ wave: 'sine' as const, frequency: 880, start: 0, duration: 0.1 }]
+    const sequence = followedBy(first, second)
+    expect(sequence).toHaveLength(2)
+    expect(sequence[1]!.start).toBeCloseTo(0.6)
+    expect(lengthOf(sequence)).toBeCloseTo(0.7)
   })
 })

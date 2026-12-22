@@ -18,7 +18,7 @@ interface AudioOut {
 // game state, so it does not belong in the store.
 let audio: AudioOut | null = null
 
-const audioOut = (): AudioOut => {
+export const audioOut = (): AudioOut => {
   if (!audio) {
     const ctx = new AudioContext()
     // Several voices at once would clip; the compressor keeps the sum clean.
@@ -66,20 +66,26 @@ const sourceOf = ({ ctx, noise }: AudioOut, voice: SoundVoice, at: number, end: 
   return { source, node: filter as AudioNode }
 }
 
-const playSound = (sound: Sound) => {
+/** Plays a sound at `startAt` on the context clock, into `destination`. */
+export const scheduleSound = (sound: Sound, startAt: number, destination: AudioNode) => {
   const output = audioOut()
   for (const voice of sound) {
-    const at = output.ctx.currentTime + voice.start
+    const at = startAt + voice.start
     const end = at + voice.duration
     const gain = output.ctx.createGain()
     gain.gain.setValueAtTime(FADE_OUT_FLOOR, at)
     gain.gain.exponentialRampToValueAtTime(voice.volume ?? DEFAULT_VOLUME, at + ATTACK_S)
     gain.gain.exponentialRampToValueAtTime(FADE_OUT_FLOOR, end)
     const { source, node } = sourceOf(output, voice, at, end)
-    node.connect(gain).connect(output.out)
+    node.connect(gain).connect(destination)
     source.start(at)
     source.stop(end)
   }
+}
+
+const playSound = (sound: Sound) => {
+  const { ctx, out } = audioOut()
+  scheduleSound(sound, ctx.currentTime, out)
 }
 
 /** Plays the toy-box sounds from `@/data/sounds`; silent while the sound setting is off. */
