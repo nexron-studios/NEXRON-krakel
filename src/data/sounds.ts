@@ -36,6 +36,45 @@ const kazoo = (frequency: number, start: number, duration: number, isLast = fals
   vibrato: isLast ? { rate: 6, depth: 9 } : undefined
 })
 
+/** Shifts a whole sound later, so two can be laid end to end. */
+export const delayed = (sound: Sound, seconds: number): Sound =>
+  sound.map((voice) => ({ ...voice, start: voice.start + seconds }))
+
+/** Seconds until the last voice of a sound has faded. */
+export const lengthOf = (sound: Sound): number =>
+  Math.max(0, ...sound.map((voice) => voice.start + voice.duration))
+
+const SEQUENCE_GAP_S = 0.1
+
+/** Plays `second` once `first` has finished. */
+export const followedBy = (first: Sound, second: Sound): Sound => [
+  ...first,
+  ...delayed(second, lengthOf(first) + SEQUENCE_GAP_S)
+]
+
+/** The click of something done: a soft whoosh up, a bright two-note pluck, a shimmer on top. */
+const DONE: Sound = [
+  { wave: 'noise', frequency: 700, to: 4500, start: 0, duration: 0.11, volume: 0.16 },
+  ...mallet(G6, 0.09, 0.2),
+  ...mallet(C7, 0.15, 0.18),
+  {
+    wave: 'sine',
+    frequency: 3136,
+    start: 0.18,
+    duration: 0.3,
+    volume: 0.04,
+    vibrato: { rate: 12, depth: 20 }
+  },
+  {
+    wave: 'sine',
+    frequency: 4186,
+    start: 0.22,
+    duration: 0.35,
+    volume: 0.035,
+    vibrato: { rate: 14, depth: 25 }
+  }
+]
+
 const DRUMROLL_HITS = 30
 const DRUMROLL_GAP_S = 0.03
 const FANFARE_AT = DRUMROLL_HITS * DRUMROLL_GAP_S + 0.05
@@ -143,16 +182,34 @@ export const SOUNDS = {
       lowpass: 900
     }
   ],
-  /** Guessed: xylophone up and a sparkle. */
+  /** Guessed: xylophone up, landing on the done click, and a sparkle. */
   yay: [
     ...mallet(C6, 0),
     ...mallet(E6, 0.08),
     ...mallet(G6, 0.16),
-    ...mallet(C7, 0.24),
-    ...sparkle(0.42)
+    ...delayed(DONE, 0.2),
+    ...sparkle(0.5)
   ],
-  /** Rounds mode, a term guessed: two quick mallet notes up. Short, it comes every few seconds. */
-  ding: [...mallet(E6, 0, 0.18), ...mallet(C7, 0.07, 0.16)],
+  /** Rounds mode, a term guessed. Short, it comes every few seconds. */
+  done: DONE,
+  /** Every team has had its turn: whoosh, a run up, a full chord with a boom, sparkles. */
+  roundComplete: [
+    { wave: 'noise', frequency: 400, to: 6000, start: 0, duration: 0.35, volume: 0.2 },
+    ...[C6, E6, G6, C7].flatMap((frequency, index) => mallet(frequency, 0.3 + index * 0.07, 0.2)),
+    { wave: 'sine', frequency: 150, to: 50, start: 0.62, duration: 0.3, volume: 0.3 },
+    ...[C6, E6, G6].flatMap((frequency) => mallet(frequency, 0.62, 0.14)),
+    ...[C5, E5, G5].map((frequency) => ({
+      wave: 'square' as const,
+      frequency,
+      start: 0.62,
+      duration: 0.9,
+      volume: 0.045,
+      lowpass: 2000,
+      vibrato: { rate: 5, depth: 4 }
+    })),
+    ...sparkle(0.8),
+    ...sparkle(1.1)
+  ],
   /** Rounds mode, a term skipped: a quick swish of air, falling. */
   swish: [{ wave: 'noise', frequency: 3200, to: 700, start: 0, duration: 0.16, volume: 0.45 }],
   /** Not guessed: the sad trombone, wah wah wah waaah. */
@@ -236,9 +293,9 @@ export const soundForOutcome = (outcome: TurnOutcome): Sound => {
 
 type RoundAct = Extract<TurnPhase, { kind: 'roundAct' }>
 
-/** Rounds mode: a ding for each guessed term, a swish for each skipped one, else silence. */
+/** Rounds mode: the done click for each guessed term, a swish for each skipped one, else silence. */
 export const soundForRoundStep = (previous: RoundAct, next: RoundAct): Sound | null => {
-  if (next.guessed.length > previous.guessed.length) return SOUNDS.ding
+  if (next.guessed.length > previous.guessed.length) return SOUNDS.done
   if (next.skipped.length > previous.skipped.length) return SOUNDS.swish
   return null
 }

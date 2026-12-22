@@ -17,7 +17,7 @@ const SEND_THROTTLE_MS = 100
 const RETRY_BASE_MS = 1000
 const RETRY_MAX_MS = 30_000
 /** The phone page connects as a player; it must never act as the TV. */
-const PLAYER_PATH_PREFIX = '/play'
+export const PLAYER_PATH_PREFIX = '/play'
 const TURN_START_KINDS: TurnPhase['kind'][] = ['chooseStack', 'roundReady']
 
 /**

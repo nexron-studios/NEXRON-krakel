@@ -12,6 +12,7 @@ export default {
   edit_teams_hint: 'Holt Leute dazu, benennt sie um oder schiebt sie in ein anderes Team.',
   rules: 'Regeln',
   sound: 'Ton',
+  music: 'Musik',
   end_game: 'Spiel beenden',
   end_game_title: 'Spiel beenden?',
   end_game_hint: 'Die Teams bleiben. Wo die Figuren stehen, geht verloren.',

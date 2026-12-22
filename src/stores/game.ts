@@ -48,6 +48,7 @@ export const DEFAULT_SETTINGS: Settings = {
   memorizeSeconds: 10,
   valueOffset: 0,
   isSoundOn: true,
+  isMusicOn: true,
   mode: 'board',
   roundCount: DEFAULT_ROUND_COUNT
 }

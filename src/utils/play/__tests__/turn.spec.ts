@@ -27,6 +27,7 @@ const snapshot = (
     memorizeSeconds: 10,
     valueOffset: 0,
     isSoundOn: true,
+    isMusicOn: true,
     mode,
     roundCount: 3
   },
