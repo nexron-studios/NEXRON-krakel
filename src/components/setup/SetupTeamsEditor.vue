@@ -5,6 +5,8 @@ import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 import SetupTeamCard from '@/components/setup/SetupTeamCard.vue'
 import { Button } from '@/components/ui/button'
+import { useSound } from '@/composables/useSound'
+import { SOUNDS } from '@/data/sounds'
 import { MAX_TEAMS, SOLO_PLAYER_COUNT, useGameStore } from '@/stores/game'
 import type { Team } from '@/types/game.type'
 
@@ -12,6 +14,7 @@ const movingPlayerId = ref<string | null>(null)
 
 const store = useGameStore()
 const { t } = useI18n()
+const { play } = useSound()
 const titleId = useId()
 
 const isSetup = computed(() => store.status === 'setup')
@@ -21,6 +24,15 @@ const canOfferSolo = computed(
 
 // The player travels to the other team as a shared element (View Transitions). Meanwhile the
 // TransitionGroups stand still, so the chip exists once and the browser can pair old and new.
+const addTeam = () => {
+  if (store.addTeam()) play(SOUNDS.pop)
+}
+
+const shuffle = () => {
+  store.shuffleTeams()
+  play(SOUNDS.shuffle)
+}
+
 const movePlayer = async (playerId: string, teamId: string) => {
   if (!document.startViewTransition) {
     store.movePlayer(playerId, teamId)
@@ -61,7 +73,7 @@ const removeTeam = (team: Team) => {
           variant="outline"
           class="motion-press h-11 touch-manipulation rounded-xl px-4 text-base"
           :disabled="store.players.length < 2"
-          @click="store.shuffleTeams()"
+          @click="shuffle"
         >
           <Shuffle class="size-5" aria-hidden="true" />
           {{ t('setup.shuffle') }}
@@ -70,7 +82,7 @@ const removeTeam = (team: Team) => {
           variant="outline"
           class="motion-press h-11 touch-manipulation rounded-xl px-4 text-base"
           :disabled="store.teams.length >= MAX_TEAMS"
-          @click="store.addTeam()"
+          @click="addTeam"
         >
           <Plus class="size-5" aria-hidden="true" />
           {{ t('setup.add_team') }}

@@ -5,6 +5,8 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import SetupSegmented from '@/components/setup/SetupSegmented.vue'
 import { Button } from '@/components/ui/button'
+import { useSound } from '@/composables/useSound'
+import { SOUNDS } from '@/data/sounds'
 import { useGameStore } from '@/stores/game'
 
 const RANDOM_START = 'random'
@@ -14,6 +16,7 @@ const startTeamId = ref<string>(RANDOM_START)
 const store = useGameStore()
 const router = useRouter()
 const { t } = useI18n()
+const { play } = useSound()
 const titleId = useId()
 
 const startOptions = computed(() => [
@@ -23,6 +26,7 @@ const startOptions = computed(() => [
 
 const startGame = () => {
   store.startGame(store.teamById.has(startTeamId.value) ? startTeamId.value : undefined)
+  play(SOUNDS.start)
   if (store.status === 'playing') void router.push({ name: 'game' })
 }
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BookOpen } from '@lucide/vue'
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import LanJoinPanel from '@/components/lan/LanJoinPanel.vue'
 import SetupRunningGame from '@/components/setup/SetupRunningGame.vue'
@@ -8,10 +8,19 @@ import SetupSettings from '@/components/setup/SetupSettings.vue'
 import SetupStartPanel from '@/components/setup/SetupStartPanel.vue'
 import SetupTeamsEditor from '@/components/setup/SetupTeamsEditor.vue'
 import { Button } from '@/components/ui/button'
+import { useSound } from '@/composables/useSound'
+import { SOUNDS } from '@/data/sounds'
 import { useGameStore } from '@/stores/game'
 
 const store = useGameStore()
 const { t } = useI18n()
+const { play } = useSound()
+
+// Phones joining show up here too, so every new name pops.
+watch(
+  () => store.players.length,
+  (count, previous) => play(count > previous ? SOUNDS.pop : SOUNDS.bloop)
+)
 
 onMounted(() => store.ensureDefaultTeams())
 </script>

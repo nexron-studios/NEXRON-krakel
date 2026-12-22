@@ -1,5 +1,7 @@
 import { usePreferredReducedMotion } from '@vueuse/core'
 import { computed, onUnmounted, ref, watch } from 'vue'
+import { useSound } from '@/composables/useSound'
+import { hopSound, SOUNDS } from '@/data/sounds'
 import { useGameStore } from '@/stores/game'
 import { pawnFrames } from '@/utils/game/boardGrid'
 
@@ -13,6 +15,7 @@ const STEP_MS = 280
 export const usePawnSteps = () => {
   const store = useGameStore()
   const reducedMotion = usePreferredReducedMotion()
+  const { play: playSound } = useSound()
 
   const storePositions = (): Record<string, number> =>
     Object.fromEntries(store.teams.map((team) => [team.id, team.position]))
@@ -46,6 +49,7 @@ export const usePawnSteps = () => {
       if (!frame) return stop()
       positions.value = frame.positions
       knockedTeamIds.value = frame.knockedTeamIds
+      playSound(frame.knockedTeamIds.length > 0 ? SOUNDS.knock : hopSound(index))
     }, STEP_MS)
   }
 
