@@ -78,6 +78,39 @@ describe('useGameStore', () => {
     expect(store.presenter!.name).toBe('Anna')
   })
 
+  it('should keep a field penalty when the turn is taken back or repeated', () => {
+    const store = setUpTwoTeams()
+    const [a, b] = store.teams
+    store.adjustTeam(a!.id, 1)
+    store.adjustTeam(a!.id, 1)
+    playTurn(store, 'guessed')
+    store.adjustTeam(a!.id, -1)
+    store.undoLastTurn()
+    expect(a!.position).toBe(1)
+    store.repeatTurn()
+    store.adjustTeam(a!.id, -1)
+    store.undoRepeatTurn()
+    expect(a!.position).toBe(0)
+    store.adjustTeam(b!.id, -1)
+    expect(b!.position).toBe(0)
+  })
+
+  it('should never carry a pawn into the goal by hand', () => {
+    const store = setUpTwoTeams()
+    store.adjustTeam(store.teams[0]!.id, 100)
+    expect(store.teams[0]!.position).toBe(48)
+    expect(store.status).toBe('playing')
+  })
+
+  it('should give the open card a term when a pawn is moved off the start field', () => {
+    const store = setUpTwoTeams()
+    store.chooseStack(3)
+    store.adjustTeam(store.teams[0]!.id, 1)
+    expect(store.currentSlot).toBe(store.fieldSlot)
+    store.startActing()
+    expect(store.turn.kind).toBe('act')
+  })
+
   it('should keep the last player of a team during a game', () => {
     const store = setUpTwoTeams()
     const [annaId, benId] = store.teams[0]!.playerIds

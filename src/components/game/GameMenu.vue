@@ -5,8 +5,8 @@ import {
   Menu,
   Music,
   RotateCcw,
+  ShieldCheck,
   Smartphone,
-  Users,
   Volume2,
   VolumeX
 } from '@lucide/vue'
@@ -45,7 +45,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useGameStore } from '@/stores/game'
 
-const isTeamsOpen = ref(false)
+const isAdminOpen = ref(false)
 const isJoinOpen = ref(false)
 const isEndOpen = ref(false)
 
@@ -83,9 +83,9 @@ const endGame = () => store.endGame()
         {{ t('game.repeat_turn') }}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
-      <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isTeamsOpen = true">
-        <Users class="size-5" aria-hidden="true" />
-        {{ t('game.edit_teams') }}
+      <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isAdminOpen = true">
+        <ShieldCheck class="size-5" aria-hidden="true" />
+        {{ t('game.admin') }}
       </DropdownMenuItem>
       <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isJoinOpen = true">
         <Smartphone class="size-5" aria-hidden="true" />
@@ -128,11 +128,11 @@ const endGame = () => store.endGame()
     </DropdownMenuContent>
   </DropdownMenu>
 
-  <Dialog v-model:open="isTeamsOpen">
+  <Dialog v-model:open="isAdminOpen">
     <DialogContent class="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
       <DialogHeader>
-        <DialogTitle class="font-heading text-xl">{{ t('game.edit_teams') }}</DialogTitle>
-        <DialogDescription>{{ t('game.edit_teams_hint') }}</DialogDescription>
+        <DialogTitle class="font-heading text-xl">{{ t('game.admin') }}</DialogTitle>
+        <DialogDescription>{{ t('game.admin_hint') }}</DialogDescription>
       </DialogHeader>
       <SetupTeamsEditor />
     </DialogContent>

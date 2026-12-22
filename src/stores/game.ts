@@ -13,7 +13,7 @@ import type {
   TurnOutcome,
   TurnPhase
 } from '@/types/game.type'
-import { presentationOf, slotAt, START_POSITION } from '@/utils/game/board'
+import { GOAL_POSITION, presentationOf, slotAt, START_POSITION } from '@/utils/game/board'
 import { shuffledIndices } from '@/utils/game/deck'
 import { applyMoves, cardValue, movesFor } from '@/utils/game/moves'
 import {
@@ -487,6 +487,31 @@ export const useGameStore = defineStore(
       repeatSnapshot.value = null
     }
 
+    /**
+     * The TV takes points (rounds) or fields (board) from a team, or gives them back. What undo and
+     * repeat would restore shifts along, or they would cancel the penalty. Points may go below zero;
+     * a pawn never reaches the goal this way.
+     */
+    const adjustTeam = (teamId: string, delta: number) => {
+      const team = teamById.value.get(teamId)
+      if (status.value !== 'playing' || !team) return
+      if (isRounds.value) {
+        team.score += delta
+        if (repeatSnapshot.value) repeatSnapshot.value.scores[teamId]! += delta
+        return
+      }
+      const shifted = (position: number) =>
+        Math.min(GOAL_POSITION - 1, Math.max(START_POSITION, position + delta))
+      team.position = shifted(team.position)
+      for (const saved of [undoSnapshot.value, repeatSnapshot.value, repeatSnapshot.value?.undo]) {
+        if (saved) saved.positions[teamId] = shifted(saved.positions[teamId]!)
+      }
+      // Off the start field nobody picks a term any more, so the open card takes the field's slot.
+      if (turn.value.kind === 'memorize' && turn.value.slot === null) {
+        turn.value = { ...turn.value, slot: fieldSlot.value }
+      }
+    }
+
     const nextTurn = () => {
       const team = activeTeam.value
       const isDone = turn.value.kind === 'result' || turn.value.kind === 'roundResult'
@@ -574,6 +599,7 @@ export const useGameStore = defineStore(
       canRepeatTurn,
       repeatTurn,
       undoRepeatTurn,
+      adjustTeam,
       nextTurn,
       endGame,
       ...rounds
