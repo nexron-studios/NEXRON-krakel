@@ -1,8 +1,7 @@
 /*
  * Krake token layer: system "Lagune". A light sea-blue ground, white cards, deep navy ink, and
  * the reef colours coral, lagoon and sun as the game's voice. Cool and bright on purpose: friendly
- * on a TV, no sand or brown. One light theme only: the game is played on a TV in a lit room, where
- * a dark UI washes out.
+ * on a TV, no sand or brown. `.dark` below swaps the same names for the night (useDarkMode).
  *
  * Each presentation type owns one colour (sun = draw, lagoon = explain, coral = mime) for its icon
  * badge and the timer ring. The six slot colours mark which term of a card a board field asks for,
@@ -78,6 +77,52 @@
   --shadow-direct-lg: 0 6px 0 oklch(0.27 0.08 262 / 0.14);
 
   --radius: 1rem;
+}
+
+/*
+ * "Lagune" at night: deep sea instead of light water. Fills turn light with dark ink on them, so
+ * the same tokens still work as text. Terms, board and presentation types keep their colours.
+ */
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.2 0.045 252);
+  --foreground: oklch(0.95 0.015 230);
+  --card: oklch(0.265 0.05 252);
+  --card-foreground: oklch(0.95 0.015 230);
+  --popover: oklch(0.285 0.05 252);
+  --popover-foreground: oklch(0.95 0.015 230);
+  --primary: oklch(0.76 0.125 278);
+  --primary-foreground: oklch(0.2 0.06 275);
+  --secondary: oklch(0.345 0.055 250);
+  --secondary-foreground: oklch(0.95 0.015 230);
+  --muted: oklch(0.325 0.05 250);
+  --muted-foreground: oklch(0.79 0.04 238);
+  --accent: oklch(0.37 0.09 280);
+  --accent-foreground: oklch(0.93 0.04 285);
+  --destructive: oklch(0.74 0.15 25);
+  --success: oklch(0.78 0.14 155);
+  --warning: oklch(0.79 0.14 60);
+  --border: oklch(0.4 0.05 248);
+  --input: oklch(0.46 0.055 248);
+  --ring: oklch(0.76 0.125 278);
+
+  --open: oklch(0.57 0.21 27);
+
+  --team-4: oklch(0.66 0.19 330);
+  --team-6: oklch(0.67 0.16 290);
+
+  /* Still paper: strokes travel to other screens in their final colour and need the same ground. */
+  --pad: oklch(0.98 0.005 232);
+
+  --edge-shadow: oklch(0.1 0.03 255 / 0.5);
+  --scrollbar-thumb: oklch(0.95 0.015 230 / 0.22);
+  --scrollbar-thumb-hover: oklch(0.95 0.015 230 / 0.38);
+  --skeleton: oklch(0.34 0.05 250);
+
+  --shadow-ambient: 0 1px 2px oklch(0.1 0.03 255 / 0.4);
+  --shadow-direct-sm: 0 3px 0 oklch(0.1 0.03 255 / 0.5);
+  --shadow-direct-lg: 0 6px 0 oklch(0.1 0.03 255 / 0.5);
 }
 
 @theme inline {
