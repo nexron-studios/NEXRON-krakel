@@ -66,6 +66,9 @@
   /* Drawing pad */
   --pad: oklch(1 0 0);
   --pad-ink: oklch(0.2 0.03 262);
+  /* Pen colours no team uses; deep enough to read on the white pad. */
+  --pad-yellow: oklch(0.82 0.17 90);
+  --pad-brown: oklch(0.47 0.09 55);
 
   --edge-shadow: oklch(0.27 0.08 262 / 0.12);
   --scrollbar-thumb: oklch(0.27 0.08 262 / 0.2);
@@ -177,6 +180,8 @@
   --color-team-6: var(--team-6);
   --color-pad: var(--pad);
   --color-pad-ink: var(--pad-ink);
+  --color-pad-yellow: var(--pad-yellow);
+  --color-pad-brown: var(--pad-brown);
 
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
