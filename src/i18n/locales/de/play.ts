@@ -1,7 +1,7 @@
 export default {
   connecting: {
     title: 'Verbinde mit dem Fernseher…',
-    hint: 'Am Fernseher muss Krake offen sein, und dein Handy muss im selben WLAN sein.',
+    hint: 'Am Fernseher muss Krakel offen sein, und dein Handy muss im selben WLAN sein.',
     retry: 'Nochmal versuchen'
   },
   offline: 'Verbindung zum Fernseher unterbrochen. Verbinde neu…',
