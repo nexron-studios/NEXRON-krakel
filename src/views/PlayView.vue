@@ -153,10 +153,13 @@ usePlayAttention(isPresenter)
         :inert="!isConnected"
         :style="{ '--tab-direction': direction }"
       >
+        <!-- Only the watching screens fill the height to centre. A stretched presenter screen gives the
+             term card all of it and squeezes the drawing sheet onto the buttons below. -->
         <Transition name="tab-slide" mode="out-in">
           <PlayRoundPresenter
             v-if="turn.isRounds && turn.role === 'presenter'"
             :key="step"
+            class="self-start"
             :game
             :turn
             :clock-offset-ms="clockOffsetMs"
@@ -173,6 +176,7 @@ usePlayAttention(isPresenter)
           <PlayPresenter
             v-else-if="turn.role === 'presenter'"
             :key="step"
+            class="self-start"
             :game
             :turn
             :clock-offset-ms="clockOffsetMs"
