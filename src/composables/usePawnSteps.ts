@@ -25,7 +25,10 @@ export const usePawnSteps = () => {
   const isMoving = ref(false)
   let timer: ReturnType<typeof setInterval> | undefined
   const resultEvents = () => (store.turn.kind === 'result' ? store.turn.events : null)
-  let playedEvents = resultEvents()
+  // Undoing a repeated turn brings its old events back; they have been walked already.
+  const playedEvents = new WeakSet<object>()
+  const initialEvents = resultEvents()
+  if (initialEvents) playedEvents.add(initialEvents)
 
   const positionKey = computed(() => JSON.stringify(storePositions()))
 
@@ -38,9 +41,9 @@ export const usePawnSteps = () => {
     stop()
     knockedTeamIds.value = []
     const events = resultEvents()
-    const isReplayed = events === playedEvents
-    playedEvents = events
-    if (!events?.length || isReplayed || reducedMotion.value === 'reduce') {
+    const isFresh = events !== null && events.length > 0 && !playedEvents.has(events)
+    if (events) playedEvents.add(events)
+    if (!isFresh || reducedMotion.value === 'reduce') {
       positions.value = final
       return
     }

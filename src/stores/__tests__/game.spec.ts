@@ -95,6 +95,25 @@ describe('useGameStore', () => {
     expect(b!.position).toBe(0)
   })
 
+  it('should undo to the start field after a mis-tapped penalty was given back', () => {
+    const store = setUpTwoTeams()
+    playTurn(store, 'guessed')
+    store.adjustTeam(store.teams[0]!.id, -1)
+    store.adjustTeam(store.teams[0]!.id, 1)
+    store.undoLastTurn()
+    expect(store.teams[0]!.position).toBe(0)
+  })
+
+  it('should bring back a repeated turn that can go on after the pawn left the start field', () => {
+    const store = setUpTwoTeams()
+    store.chooseStack(3)
+    store.repeatTurn()
+    store.adjustTeam(store.teams[0]!.id, 1)
+    store.undoRepeatTurn()
+    store.startActing()
+    expect(store.turn.kind).toBe('act')
+  })
+
   it('should never carry a pawn into the goal by hand', () => {
     const store = setUpTwoTeams()
     store.adjustTeam(store.teams[0]!.id, 100)

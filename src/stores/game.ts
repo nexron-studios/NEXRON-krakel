@@ -73,6 +73,10 @@ interface UndoSnapshot {
 
 const newId = (): string => crypto.randomUUID()
 
+/** Keeps a pawn moved by hand on the board: never behind the start, never in the goal. */
+const onBoard = (position: number): number =>
+  Math.min(GOAL_POSITION - 1, Math.max(START_POSITION, position))
+
 const freeColor = (teams: Team[]): number => {
   const used = new Set(teams.map((team) => team.color))
   return Array.from({ length: TEAM_COLOR_COUNT }, (_, index) => index + 1).find(
@@ -435,7 +439,7 @@ export const useGameStore = defineStore(
     }
 
     const restorePositions = (snapshot: UndoSnapshot) => {
-      for (const t of teams.value) t.position = snapshot.positions[t.id] ?? t.position
+      for (const t of teams.value) t.position = onBoard(snapshot.positions[t.id] ?? t.position)
     }
 
     /** Takes back a mis-tapped result; the turn returns to judging with the timer at zero. */
@@ -479,12 +483,19 @@ export const useGameStore = defineStore(
       const snapshot = repeatSnapshot.value
       if (!snapshot || status.value !== 'playing' || turn.value.kind !== firstPhase().kind) return
       for (const t of teams.value) {
-        t.position = snapshot.positions[t.id] ?? t.position
+        t.position = onBoard(snapshot.positions[t.id] ?? t.position)
         t.score = snapshot.scores[t.id] ?? t.score
       }
       undoSnapshot.value = snapshot.undo
       turn.value = snapshot.turn
+      fillSlotFromField()
       repeatSnapshot.value = null
+    }
+
+    /** Off the start field nobody picks a term, so a card still without one takes the field's slot. */
+    const fillSlotFromField = () => {
+      if (turn.value.kind !== 'memorize' || turn.value.slot !== null) return
+      turn.value = { ...turn.value, slot: fieldSlot.value }
     }
 
     /**
@@ -500,16 +511,13 @@ export const useGameStore = defineStore(
         if (repeatSnapshot.value) repeatSnapshot.value.scores[teamId]! += delta
         return
       }
-      const shifted = (position: number) =>
-        Math.min(GOAL_POSITION - 1, Math.max(START_POSITION, position + delta))
-      team.position = shifted(team.position)
+      const moved = onBoard(team.position + delta) - team.position
+      team.position += moved
+      // Saved positions may leave the board here and are clamped on restore, so -1 then +1 cancels out.
       for (const saved of [undoSnapshot.value, repeatSnapshot.value, repeatSnapshot.value?.undo]) {
-        if (saved) saved.positions[teamId] = shifted(saved.positions[teamId]!)
+        if (saved) saved.positions[teamId]! += moved
       }
-      // Off the start field nobody picks a term any more, so the open card takes the field's slot.
-      if (turn.value.kind === 'memorize' && turn.value.slot === null) {
-        turn.value = { ...turn.value, slot: fieldSlot.value }
-      }
+      fillSlotFromField()
     }
 
     const nextTurn = () => {
