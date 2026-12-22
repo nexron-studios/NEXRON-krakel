@@ -9,13 +9,13 @@ import TurnOpenBanner from '@/components/game/turn/TurnOpenBanner.vue'
 import TurnPhoneNotice from '@/components/game/turn/TurnPhoneNotice.vue'
 import TurnPresentationBadge from '@/components/game/turn/TurnPresentationBadge.vue'
 import TurnPresentationRules from '@/components/game/turn/TurnPresentationRules.vue'
-import TurnTermCard from '@/components/game/turn/TurnTermCard.vue'
 import TurnTermPicker from '@/components/game/turn/TurnTermPicker.vue'
 import { Button } from '@/components/ui/button'
 import { useLanHost } from '@/composables/useLanHost'
 import { useTurnKey } from '@/composables/useTurnKey'
 import { useGameStore } from '@/stores/game'
 import { type Slot, slotList } from '@/types/game.type'
+import { fieldSlots } from '@/utils/game/board'
 
 const isHeld = ref(false)
 
@@ -24,25 +24,27 @@ const { t } = useI18n()
 const { remaining, start } = useCountdown(() => store.settings.memorizeSeconds)
 const { isPresenterOnPhone } = useLanHost()
 
-const isStartField = computed(() => store.fieldSlot === null)
+const slots = computed(() => fieldSlots(store.fieldSlot))
 const canStart = computed(() => store.currentSlot !== null)
 const hint = computed(() => {
-  if (!canStart.value) return t('turn.hold.pick_hint')
+  if (!canStart.value) return t('turn.hold.pick_hint', { n: slots.value.length })
   const name = store.presenter?.name ?? ''
   return store.isOpenRound
     ? t('turn.hold.look_away_open', { name })
     : t('turn.hold.look_away', { name })
 })
 
-const pickAt = (target: Element | null) => {
+// Holding again only to re-read the picked term must not swap it for the row under the finger.
+const pickAt = (target: Element | null, hasDragged: boolean) => {
+  if (store.currentSlot !== null && !hasDragged) return
   const row = target?.closest<HTMLElement>('[data-term-slot]')
-  if (!row || !isStartField.value) return
+  if (!row) return
   store.chooseSlot(Number(row.dataset.termSlot) as Slot)
 }
 
 const pickByKey = (event: KeyboardEvent) => {
-  if (!isHeld.value || !isStartField.value) return
-  store.chooseSlot((Number(event.key) - 1) as Slot)
+  const slot = slots.value[Number(event.key) - 1]
+  if (isHeld.value && slot !== undefined) store.chooseSlot(slot)
 }
 
 // Not useTurnKey: while the card is held by keyboard, the focused hold button owns the keys.
@@ -73,15 +75,10 @@ onMounted(() => start())
       @release="pickAt"
     >
       <TurnTermPicker
-        v-if="isStartField && store.currentCard"
+        v-if="store.currentCard"
         :card="store.currentCard"
+        :slots
         :selected="store.currentSlot"
-      />
-      <TurnTermCard
-        v-else-if="store.currentTerm && store.currentSlot !== null"
-        :term="store.currentTerm"
-        :slot="store.currentSlot"
-        :is-open="store.currentCard?.open === store.currentSlot"
       />
     </TurnHoldReveal>
 

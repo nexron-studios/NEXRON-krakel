@@ -1,30 +1,30 @@
 # Krake: concept
 
 A party guessing game for one screen: a PC mirrored to the TV, played by teams in the room. The
-rules follow **Activity Original (Piatnik, rulebook no. 602825, © 2002, 2015)** one to one. The
+rules follow **Activity Original (Piatnik, rulebook no. 602825, © 2002, 2015)** with one house rule (four terms per field). The
 terms are our own, written in the style of the original. Research: `docs/research-*.md`.
 
 ## Rules as implemented
 
-| Rule (2015 rulebook)                                                                                                                                           | Where                                                                                                 |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 2 to 4 teams, at least 2 people each                                                                                                                           | `stores/game.ts` `setupProblems`, `MAX_TEAMS`                                                         |
-| Exactly 3 people: everyone for themselves, every round is open, presenter and guesser both move by the card value, no knocking                                 | `isSolo`, `movesFor` `soloGuessed`, `applyMoves(…, canKnock=false)`                                   |
-| Board of 48 fields, each a colour (which of the six terms) and a symbol (how to present)                                                                       | `utils/game/board.ts` `BOARD`. Slot 0/3 draw, 1/4 explain, 2/5 mime, as on the rulebook's sample card |
-| Opening team picks its first presenter, then presenters rotate inside each team, teams play in order                                                           | `setPresenter`, `nextTurn`                                                                            |
-| Presenter picks stack 3, 4 or 5 and draws the top card unseen by the others                                                                                    | `chooseStack`                                                                                         |
-| On the start field the presenter picks any of the six terms, in that term's presentation                                                                       | `fieldSlot === null`, `chooseSlot`                                                                    |
-| About 10 s to memorize, then the sand timer runs (60 s by default, the rulebook names no number)                                                               | `settings.memorizeSeconds`, `settings.turnSeconds`, `startActing`                                     |
-| Guessed in time: move by the card value. Not guessed: stay. Rule broken: stay, next team                                                                       | `resolveTurn` with `guessed`, `missed`, `foul`                                                        |
-| Landing on an occupied field knocks that pawn one field back; only when moving forward                                                                         | `applyMoves`                                                                                          |
-| Red term = open round, everyone guesses. Own team +6; another team +4 and the presenter's team +2, these two never knock each other. Card value does not count | `isOpenRound`, `openOwn`, `openOther`                                                                 |
-| First team to reach or pass the goal wins                                                                                                                      | `applyMoves` `winnerId`, `status = 'won'`                                                             |
-| House rule from the rulebook: card values up or down by 1 or 2                                                                                                 | `settings.valueOffset`                                                                                |
-| Agree before the game how exact a guess must be                                                                                                                | shown on the setup screen as a hint, nothing to enforce                                               |
+| Rule (2015 rulebook)                                                                                                                                             | Where                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 2 to 4 teams, at least 2 people each                                                                                                                             | `stores/game.ts` `setupProblems`, `MAX_TEAMS`                                                         |
+| Exactly 3 people: everyone for themselves, every round is open, presenter and guesser both move by the card value, no knocking                                   | `isSolo`, `movesFor` `soloGuessed`, `applyMoves(…, canKnock=false)`                                   |
+| Board of 48 fields, each a colour (which of the six terms) and a symbol (how to present)                                                                         | `utils/game/board.ts` `BOARD`. Slot 0/3 draw, 1/4 explain, 2/5 mime, as on the rulebook's sample card |
+| Opening team picks its first presenter, then presenters rotate inside each team, teams play in order                                                             | `setPresenter`, `nextTurn`                                                                            |
+| Presenter picks stack 3, 4 or 5 and draws the top card unseen by the others                                                                                      | `chooseStack`                                                                                         |
+| House rule: every field offers two presentations (its own and the next one) and their four terms; the start field all six. The rulebook gives one term per field | `fieldPresentations`, `fieldSlots`, `chooseSlot`                                                      |
+| About 10 s to memorize, then the sand timer runs, set per presentation (60 s by default, the rulebook names no number)                                           | `settings.memorizeSeconds`, `settings.turnSeconds`, `startActing`                                     |
+| Guessed in time: move by the card value. Not guessed: stay. Rule broken: stay, next team                                                                         | `resolveTurn` with `guessed`, `missed`, `foul`                                                        |
+| Landing on an occupied field knocks that pawn one field back; only when moving forward                                                                           | `applyMoves`                                                                                          |
+| Red term = open round, everyone guesses. Own team +6; another team +4 and the presenter's team +2, these two never knock each other. Card value does not count   | `isOpenRound`, `openOwn`, `openOther`                                                                 |
+| First team to reach or pass the goal wins                                                                                                                        | `applyMoves` `winnerId`, `status = 'won'`                                                             |
+| House rule from the rulebook: card values up or down by 1 or 2                                                                                                   | `settings.valueOffset`                                                                                |
+| Agree before the game how exact a guess must be                                                                                                                  | shown on the setup screen as a hint, nothing to enforce                                               |
 
 Open points the rulebook leaves open, and what we do: tie at the goal in one turn goes to the team
-that guessed (it moves first); who starts is random unless chosen; the red term on the start field
-is an open round.
+that guessed (it moves first); who starts is random unless chosen; picking the red term makes
+it an open round.
 
 ## Rounds mode
 

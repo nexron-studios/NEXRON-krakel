@@ -8,7 +8,7 @@ import GamePawn from '@/components/game/GamePawn.vue'
 import { cn } from '@/lib/utils'
 import { useGameStore } from '@/stores/game'
 import type { Slot } from '@/types/game.type'
-import { GOAL_POSITION, presentationOf, slotAt } from '@/utils/game/board'
+import { fieldPresentations, GOAL_POSITION, slotAt } from '@/utils/game/board'
 import { CELL_COUNT, cellOf, rowCount } from '@/utils/game/boardGrid'
 import { SLOT_CLASS, TEAM_RING_CLASS } from '@/utils/game/colorClass'
 import { presentationIcon } from '@/utils/game/presentationIcon'
@@ -40,7 +40,10 @@ const cells = computed(() =>
     return {
       position,
       slot,
-      icon: slot !== null ? presentationIcon[presentationOf(slot)] : isGoal ? Trophy : Flag,
+      icons:
+        slot !== null
+          ? fieldPresentations(slot).map((each) => presentationIcon[each])
+          : [isGoal ? Trophy : Flag],
       labelKey: slot !== null ? null : isGoal ? 'game.goal' : 'game.start',
       ...cellOf(position, columns.value)
     }
@@ -136,8 +139,11 @@ const cellClass = (slot: Slot | null, position: number): string => {
         >
           <template v-if="!isCompact">
             <component
-              :is="cell.icon"
-              class="absolute top-[10%] left-[10%] size-[28%]"
+              :is="icon"
+              v-for="(icon, index) in cell.icons"
+              :key="index"
+              class="absolute top-[10%] size-[28%]"
+              :class="index === 0 ? 'left-[10%]' : 'right-[10%]'"
               :stroke-width="2.5"
             />
             <span

@@ -10,6 +10,7 @@ export default {
   admin: 'Admin',
   admin_hint:
     'Zieht einem Team etwas ab, nehmt Leute raus oder schiebt sie in ein anderes Team. Geht nur an diesem Bildschirm.',
+  times_hint: 'Gilt, sobald die Uhr das nächste Mal startet.',
   repeat_turn: 'Zug wiederholen',
   turn_repeated: 'Der Zug fängt von vorn an. Nichts davon zählt.',
   rules: 'Regeln',

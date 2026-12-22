@@ -3,6 +3,7 @@ import { Eye, Gamepad2, Layers, Moon, Music, Repeat, Settings2, Timer, Volume2 }
 import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SetupSegmented from '@/components/setup/SetupSegmented.vue'
+import SetupTurnTimes from '@/components/setup/SetupTurnTimes.vue'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { useDarkMode } from '@/composables/useDarkMode'
@@ -10,7 +11,6 @@ import { useGameStore } from '@/stores/game'
 import type { GameMode } from '@/types/game.type'
 import { ROUND_COUNT_OPTIONS } from '@/utils/game/rounds'
 
-const TURN_SECONDS = [30, 45, 60, 90, 120]
 const MEMORIZE_SECONDS = [5, 10, 15, 20]
 const VALUE_OFFSETS = [-2, -1, 0, 1, 2]
 
@@ -21,9 +21,6 @@ const soundId = useId()
 const musicId = useId()
 const darkId = useId()
 const isDark = useDarkMode()
-
-const secondOptions = (values: number[]) =>
-  values.map((value) => ({ value, label: t('setup.seconds', { n: value }) }))
 
 // A real minus sign, so −2 and +2 are the same width.
 const offsetLabel = (offset: number): string => {
@@ -37,8 +34,9 @@ const modeOptions = computed(() => [
   { value: 'rounds' as const, label: t('rounds.mode_rounds') }
 ])
 const roundCountOptions = ROUND_COUNT_OPTIONS.map((value) => ({ value, label: String(value) }))
-const turnOptions = computed(() => secondOptions(TURN_SECONDS))
-const memorizeOptions = computed(() => secondOptions(MEMORIZE_SECONDS))
+const memorizeOptions = computed(() =>
+  MEMORIZE_SECONDS.map((value) => ({ value, label: t('setup.seconds', { n: value }) }))
+)
 const offsetOptions = computed(() =>
   VALUE_OFFSETS.map((value) => ({ value, label: offsetLabel(value) }))
 )
@@ -54,10 +52,6 @@ const mode = computed({
 const roundCount = computed({
   get: () => store.settings.roundCount,
   set: (roundCount: number) => store.updateSettings({ roundCount })
-})
-const turnSeconds = computed({
-  get: () => store.settings.turnSeconds,
-  set: (turnSeconds: number) => store.updateSettings({ turnSeconds })
 })
 const memorizeSeconds = computed({
   get: () => store.settings.memorizeSeconds,
@@ -114,11 +108,7 @@ const valueOffset = computed({
         <Timer class="size-5 text-muted-foreground" aria-hidden="true" />
         {{ t('setup.turn_seconds') }}
       </p>
-      <SetupSegmented
-        v-model="turnSeconds"
-        :options="turnOptions"
-        :label="t('setup.turn_seconds')"
-      />
+      <SetupTurnTimes />
     </div>
 
     <div v-if="!isRounds" class="flex flex-col gap-2">
