@@ -21,14 +21,15 @@ board of 48 fields, card stacks worth 3, 4 and 5 fields, open rounds where every
 knocking pawns back, and a variant for exactly three players. The terms are our own: 450 cards
 with six terms each. Activity is a trademark of Piatnik; Krake is not affiliated with it.
 
-|                                        |                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------- |
-| 👥 **Teams**                           | 2 to 4 teams with names. Add, rename and move players, even mid-game.     |
-| 🎴 **Cards**                           | 2,700 terms in three difficulty stacks, one red open-round term per card. |
-| 🙈 **Secret terms on a shared screen** | The term shows only while the presenter holds the button.                 |
-| ✏️ **Drawing pad**                     | Draw with mouse or touch, with eraser and undo.                           |
-| ⏳ **Sand timer**                      | 60 seconds by default, with sound, pause and a 10-second memorize phase.  |
-| 💾 **Saved**                           | The game survives a reload; a mis-tapped result can be undone.            |
+|                                        |                                                                                         |
+| -------------------------------------- | --------------------------------------------------------------------------------------- |
+| 👥 **Teams**                           | 2 to 4 teams with names. Add, rename and move players, even mid-game.                   |
+| 🎴 **Cards**                           | 2,700 terms in three difficulty stacks, one red open-round term per card.               |
+| 🙈 **Secret terms on a shared screen** | The term shows only while the presenter holds the button.                               |
+| ✏️ **Drawing pad**                     | Draw with mouse or touch, with eraser and undo.                                         |
+| ⏳ **Sand timer**                      | 60 seconds by default, with sound, pause and a 10-second memorize phase.                |
+| 💾 **Saved**                           | The game survives a reload; a mis-tapped result can be undone.                          |
+| 📱 **Phones**                          | Players join over the home Wi-Fi; the presenter sees the term and draws on their phone. |
 
 ## Play
 
@@ -37,7 +38,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5190 and press F11 for full screen. The rules are inside the app under
+Open http://localhost:5190 and press F11 for full screen. Phones on the same Wi-Fi scan the QR code
+on the start screen (or open `http://<pc-ip>:5190/play`); allow Node.js through the Windows
+firewall for private networks the first time. The rules are inside the app under
 "Regeln", and `docs/CONCEPT.md` maps every rule to the code.
 
 ## Develop
@@ -55,5 +58,7 @@ the terms are German.
 
 - `src/utils/game/`: the rules as pure functions (board, moves, knocking, open rounds)
 - `src/stores/game.ts`: the game state and turn flow
+- `server/`: a small WebSocket relay inside the Vite server; the TV is the host and checks every
+  command a phone sends
 - `src/data/terms/`: the three card stacks as JSON
 - `docs/`: concept and the research on the original rules
