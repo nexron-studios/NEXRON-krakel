@@ -3,7 +3,7 @@ import { useSound } from '@/composables/useSound'
 import {
   followedBy,
   SOUNDS,
-  soundForOutcome,
+  soundForTurnResult,
   soundForRoundResult,
   soundForRoundStep
 } from '@/data/sounds'
@@ -43,7 +43,7 @@ export const useGameSounds = (isWinnerShown: Ref<boolean>) => {
         return playTally(soundForRoundResult(store.turn.guessed.length))
       }
       if (store.turn.kind === 'result' && previous === 'act') {
-        playTally(soundForOutcome(store.turn.outcome))
+        playTally(soundForTurnResult(store.turn.outcome, store.turn.landed ?? null))
       }
     }
   )

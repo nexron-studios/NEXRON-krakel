@@ -23,6 +23,9 @@ export interface PawnFrame {
   knockedTeamIds: string[]
 }
 
+/** Event moves this short walk field by field; longer ones jump. */
+const MAX_EVENT_WALK = 3
+
 /**
  * Replays the events of a result field by field, so pawns walk instead of jumping. `start` is
  * where the pawns stood before the turn; each frame moves one pawn one field, and the pawns a
@@ -47,7 +50,15 @@ export const pawnFrames = (
       frames.push({ positions: { ...positions }, knockedTeamIds })
       continue
     }
-    for (let field = event.from + 1; field <= event.to; field++) {
+    // A swap with the shark crosses half the board: it jumps in one frame instead of walking.
+    if (event.kind === 'event' && Math.abs(event.to - event.from) > MAX_EVENT_WALK) {
+      positions[event.teamId] = event.to
+      frames.push({ positions: { ...positions }, knockedTeamIds: [] })
+      continue
+    }
+    const direction = Math.sign(event.to - event.from)
+    if (direction === 0) continue
+    for (let field = event.from + direction; field !== event.to + direction; field += direction) {
       positions[event.teamId] = field
       frames.push({ positions: { ...positions }, knockedTeamIds: [] })
     }

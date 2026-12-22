@@ -1,6 +1,7 @@
 // The rules page text, after Activity Original (Piatnik, rulebook 2015), see docs/CONCEPT.md.
 // German only, like the cards: another language would not make the game playable.
 import {
+  Anchor,
   Footprints,
   Layers,
   ListChecks,
@@ -143,6 +144,22 @@ export const MORE_SECTIONS: RuleSection[] = [
     points: [
       'Landet eure Figur auf einem Feld, auf dem schon eine andere steht, muss die andere ein Feld zurück.',
       'Das gilt nur beim Vorwärtsziehen. Eine Figur, die zurück muss, schlägt niemanden. Dann stehen eben zwei Figuren auf einem Feld.'
+    ]
+  },
+  {
+    id: 'events',
+    title: 'Ereignisfelder',
+    icon: Anchor,
+    intro:
+      'Die gibt es bei Activity nicht, sie sind eine Erfindung von Krake. Acht Felder tragen ein Ereignis. Es wirkt, wenn eure Figur in eurem Zug dort stehen bleibt.',
+    points: [
+      'Strömung: Ihr treibt zwei Felder vor.',
+      'Strudel: Ihr müsst zwei Felder zurück.',
+      'Flaschenpost: Euer nächster Begriff ist eine offene Runde.',
+      'Flut: Beim nächsten Zug zählt euer Kartenwert doppelt.',
+      'Ebbe: Beim nächsten Zug habt ihr nur die halbe Zeit.',
+      'Hai: Ihr tauscht den Platz mit dem Team, das vorn liegt. Liegt ihr selbst vorn, passiert nichts.',
+      'Wer geschlagen wird und dabei auf einem Ereignisfeld landet, löst nichts aus. Ein Ereignis löst kein zweites aus, und ins Ziel trägt euch keins.'
     ]
   },
   {

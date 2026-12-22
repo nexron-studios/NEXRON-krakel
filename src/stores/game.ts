@@ -21,6 +21,13 @@ import {
   START_POSITION
 } from '@/utils/game/board'
 import { shuffledIndices } from '@/utils/game/deck'
+import {
+  isNextTurnEvent,
+  landOnEvent,
+  timeFactorOf,
+  turnEventOf,
+  valueFactorOf
+} from '@/utils/game/events'
 import { applyMoves, cardValue, movesFor } from '@/utils/game/moves'
 import {
   DEFAULT_ROUND_COUNT,
@@ -165,18 +172,23 @@ export const useGameStore = defineStore(
       if (isRounds.value) return roundPresentation(roundIndex.value)
       return currentSlot.value === null ? null : presentationOf(currentSlot.value)
     })
+    /** The event the active team landed on last time: open round, double value or half time. */
+    const turnEvent = computed(() => turnEventOf(activeTeam.value, isRounds.value))
     const currentTurnSeconds = computed(() =>
       currentPresentation.value === null ? 0 : settings.value.turnSeconds[currentPresentation.value]
     )
-    /** Three-player games play every term as an open round. */
+    /** Three-player games and the message in a bottle play every term as an open round. */
     const isOpenRound = computed(
       () =>
         !isRounds.value &&
         (isSolo.value ||
+          turnEvent.value === 'bottle' ||
           (currentCard.value !== null && currentSlot.value === currentCard.value.open))
     )
     const currentValue = computed(() =>
-      currentStack.value === null ? 0 : cardValue(currentStack.value, settings.value.valueOffset)
+      currentStack.value === null
+        ? 0
+        : cardValue(currentStack.value, settings.value.valueOffset) * valueFactorOf(turnEvent.value)
     )
 
     const setupProblems = computed<SetupProblem[]>(() => {
@@ -348,6 +360,7 @@ export const useGameStore = defineStore(
         team.position = START_POSITION
         team.presenterIndex = 0
         team.score = 0
+        team.nextTurnEvent = null
       }
       for (const player of players.value) player.turns = 0
       const chosen = teams.value.findIndex((team) => team.id === startTeamId)
@@ -392,7 +405,7 @@ export const useGameStore = defineStore(
 
     const startActing = () => {
       if (turn.value.kind !== 'memorize' || turn.value.slot === null) return
-      const durationMs = currentTurnSeconds.value * MS_PER_SECOND
+      const durationMs = currentTurnSeconds.value * MS_PER_SECOND * timeFactorOf(turnEvent.value)
       turn.value = {
         kind: 'act',
         card: turn.value.card,
@@ -467,13 +480,15 @@ export const useGameStore = defineStore(
         movesFor(outcome, team.id, currentValue.value),
         !isSolo.value
       )
-      for (const t of teams.value) t.position = result.positions[t.id]!
+      const landing = landOnEvent(result.positions, result.events, team.id)
+      for (const t of teams.value) t.position = landing.positions[t.id]!
       turn.value = {
         kind: 'result',
         card: turn.value.card,
         slot: turn.value.slot,
         outcome,
-        events: result.events
+        events: [...result.events, ...landing.events],
+        landed: landing.landed
       }
       if (!result.winnerId) return
       winnerId.value = result.winnerId
@@ -573,6 +588,11 @@ export const useGameStore = defineStore(
       if (status.value !== 'playing' || !isDone || !team) return
       undoSnapshot.value = null
       repeatSnapshot.value = null
+      // The event this turn used is spent; a fresh landing carries into the team's next turn.
+      if (turn.value.kind === 'result') {
+        const landed = turn.value.landed ?? null
+        team.nextTurnEvent = landed !== null && isNextTurnEvent(landed) ? landed : null
+      }
       // Counted only here, so a repeated turn does not count twice.
       if (turn.value.kind === 'roundResult') {
         const player = playerById.value.get(turn.value.presenterId)
@@ -641,6 +661,7 @@ export const useGameStore = defineStore(
       fieldSlot,
       currentTerm,
       currentPresentation,
+      turnEvent,
       currentTurnSeconds,
       isOpenRound,
       currentValue,

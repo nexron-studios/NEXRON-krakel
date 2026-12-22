@@ -79,6 +79,26 @@ describe('playTurnOf', () => {
     expect(playTurnOf(game, 'ann').isOpenRound).toBe(true)
   })
 
+  it('should open the round for a message in a bottle and double the value for a flood', () => {
+    const bottle = snapshot(acting(normalSlot), [
+      { ...team('red', ['ann', 'ben']), nextTurnEvent: 'bottle' },
+      team('blue', ['cem', 'dua'])
+    ])
+    const flood = snapshot(acting(normalSlot), [
+      { ...team('red', ['ann', 'ben']), nextTurnEvent: 'flood' },
+      team('blue', ['cem', 'dua'])
+    ])
+
+    expect([playTurnOf(bottle, 'cem').role, playTurnOf(bottle, 'cem').isOpenRound]).toEqual([
+      'openGuesser',
+      true
+    ])
+    expect([playTurnOf(flood, 'ann').value, playTurnOf(flood, 'ann').turnEvent]).toEqual([
+      8,
+      'flood'
+    ])
+  })
+
   it('should pick the presenter from the team rotation', () => {
     const game = snapshot({ kind: 'chooseStack' }, [
       team('red', ['ann', 'ben'], 3),

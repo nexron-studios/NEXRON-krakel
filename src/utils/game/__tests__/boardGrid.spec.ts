@@ -53,4 +53,16 @@ describe('pawnFrames', () => {
       [2, 4]
     ])
   })
+
+  it('should walk an event move backwards and jump a long one', () => {
+    const { frames } = pawnFrames({ a: 13, b: 7 }, [
+      { teamId: 'a', from: 15, to: 13, kind: 'event' },
+      { teamId: 'b', from: 20, to: 7, kind: 'event' }
+    ])
+    expect(frames.map((f) => [f.positions.a, f.positions.b])).toEqual([
+      [14, 20],
+      [13, 20],
+      [13, 7]
+    ])
+  })
 })

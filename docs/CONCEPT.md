@@ -26,6 +26,18 @@ Open points the rulebook leaves open, and what we do: tie at the goal in one tur
 that guessed (it moves first); who starts is random unless chosen; picking the red term makes
 it an open round.
 
+## Event fields
+
+Our addition to the board (Jonas, 22.12.2026), not in the rulebook. Eight fields carry an event
+(`utils/game/events.ts` `EVENT_FIELDS`: 5, 10, 15, 20, 25, 30, 36, 42), never start or goal. It
+fires when the active team's pawn moved this turn and stops on the field (`landOnEvent`, called in
+`resolveTurn`): current +2, whirlpool -2, shark swaps with the team furthest ahead (nothing if the
+team leads). Bottle, flood and ebb act on the team's next turn (`Team.nextTurnEvent`, set and used
+up in `nextTurn`): open round, card value x2 (fixed open-round steps stay), half the turn time
+(`totalMs` on the act phase). Knocked pawns trigger nothing, events never chain, event moves never
+knock, never reach the goal and never pass start. The landing lives on the result phase
+(`landed`), so undo and repeat need no extra state.
+
 ## Rounds mode
 
 A second way to play next to the board, chosen on the setup screen (`settings.mode`). It is not in

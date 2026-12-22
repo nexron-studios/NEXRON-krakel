@@ -7,7 +7,8 @@ import {
   SOUNDS,
   soundForOutcome,
   soundForRoundResult,
-  soundForRoundStep
+  soundForRoundStep,
+  soundForTurnResult
 } from '../sounds'
 
 describe('soundForOutcome', () => {
@@ -20,6 +21,20 @@ describe('soundForOutcome', () => {
   it('should play the sad trombone for a miss and the buzzer for a foul', () => {
     expect(soundForOutcome({ kind: 'missed' })).toBe(SOUNDS.missed)
     expect(soundForOutcome({ kind: 'foul' })).toBe(SOUNDS.foul)
+  })
+})
+
+describe('soundForTurnResult', () => {
+  it('should play the outcome alone when no event field was hit', () => {
+    expect(soundForTurnResult({ kind: 'guessed' }, null)).toBe(SOUNDS.yay)
+  })
+
+  it('should add the splash once the cheer has finished', () => {
+    const sound = soundForTurnResult({ kind: 'guessed' }, 'flood')
+    const splash = sound.slice(SOUNDS.yay.length)
+
+    expect(splash).toHaveLength(6)
+    expect(splash[0]!.start).toBeCloseTo(lengthOf(SOUNDS.yay) + 0.1)
   })
 })
 

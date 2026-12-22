@@ -51,7 +51,18 @@ export interface Team {
   presenterIndex: number
   /** Points in the rounds mode. */
   score: number
+  /** Board mode: an event from the last landing that changes this team's next turn. */
+  nextTurnEvent?: NextTurnEvent | null
 }
+
+/**
+ * Event fields on the board (our addition, not in the Activity rules): Strömung, Strudel,
+ * Flaschenpost, Flut, Ebbe, Hai.
+ */
+export const eventKindList = ['current', 'whirlpool', 'bottle', 'flood', 'ebb', 'shark'] as const
+export type EventKind = (typeof eventKindList)[number]
+/** Events that change the team's next turn: open round for all, double value, half the time. */
+export type NextTurnEvent = Extract<EventKind, 'bottle' | 'flood' | 'ebb'>
 
 export interface Settings {
   /** Each presentation has its own clock. */
@@ -82,8 +93,8 @@ export interface MoveEvent {
   teamId: string
   from: number
   to: number
-  /** `knocked` = sent one field back by a team landing on its field. */
-  kind: 'move' | 'knocked'
+  /** `knocked` = sent one field back by a team landing on its field; `event` = moved by an event field. */
+  kind: 'move' | 'knocked' | 'event'
 }
 
 export type TurnPhase =
@@ -100,7 +111,15 @@ export type TurnPhase =
       /** The full time this turn started with; the setting may change while it runs. */
       durationMs: number
     }
-  | { kind: 'result'; card: CardRef; slot: Slot; outcome: TurnOutcome; events: MoveEvent[] }
+  | {
+      kind: 'result'
+      card: CardRef
+      slot: Slot
+      outcome: TurnOutcome
+      events: MoveEvent[]
+      /** The event field the active team landed on this turn. */
+      landed?: EventKind | null
+    }
   // Rounds mode: get ready, then as many terms as possible in the time, then the tally.
   | { kind: 'roundReady' }
   | {

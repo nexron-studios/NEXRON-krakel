@@ -4,6 +4,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import TurnEventChip from '@/components/game/turn/TurnEventChip.vue'
 import LanPhoneMark from '@/components/lan/LanPhoneMark.vue'
 import { useLanHost } from '@/composables/useLanHost'
 import { cn } from '@/lib/utils'
@@ -90,27 +91,30 @@ const fieldsLeftOf = (team: Team): number => fieldsLeft(team.id, team.position)
           <h2 class="truncate font-heading text-lg font-bold lg:text-2xl">{{ team.name }}</h2>
         </div>
 
-        <ul v-if="!isSolo" class="flex flex-wrap gap-1.5">
-          <li
-            v-for="playerId in team.playerIds"
-            :key="playerId"
-            :class="
-              cn(
-                'flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm lg:text-base',
-                isPresenting(team.id, playerId)
-                  ? 'bg-foreground font-bold text-background shadow-sm'
-                  : 'bg-muted text-muted-foreground'
-              )
-            "
-          >
-            <Megaphone v-if="isPresenting(team.id, playerId)" class="size-4" aria-hidden="true" />
-            <span class="truncate">{{ playerById.get(playerId)?.name }}</span>
-            <LanPhoneMark v-if="connectedPlayerIds.includes(playerId)" />
-            <span v-if="isPresenting(team.id, playerId)" class="sr-only">
-              {{ t('game.presenting') }}
-            </span>
-          </li>
-        </ul>
+        <div v-if="!isSolo || team.nextTurnEvent" class="flex flex-wrap items-center gap-1.5">
+          <ul v-if="!isSolo" class="flex flex-wrap gap-1.5">
+            <li
+              v-for="playerId in team.playerIds"
+              :key="playerId"
+              :class="
+                cn(
+                  'flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm lg:text-base',
+                  isPresenting(team.id, playerId)
+                    ? 'bg-foreground font-bold text-background shadow-sm'
+                    : 'bg-muted text-muted-foreground'
+                )
+              "
+            >
+              <Megaphone v-if="isPresenting(team.id, playerId)" class="size-4" aria-hidden="true" />
+              <span class="truncate">{{ playerById.get(playerId)?.name }}</span>
+              <LanPhoneMark v-if="connectedPlayerIds.includes(playerId)" />
+              <span v-if="isPresenting(team.id, playerId)" class="sr-only">
+                {{ t('game.presenting') }}
+              </span>
+            </li>
+          </ul>
+          <TurnEventChip v-if="!isRounds && team.nextTurnEvent" :event="team.nextTurnEvent" />
+        </div>
       </div>
 
       <p
