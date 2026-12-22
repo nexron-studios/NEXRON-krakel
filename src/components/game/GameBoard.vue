@@ -45,7 +45,7 @@ const cells = computed(() =>
       slot,
       icon: slot !== null ? presentationIcon[presentationOf(slot)] : isGoal ? Trophy : Flag,
       labelKey: slot !== null ? null : isGoal ? 'game.goal' : 'game.start',
-      eventIcon: event === null ? null : eventIcon[event],
+      event,
       ...cellOf(position, columns.value)
     }
   })
@@ -145,10 +145,10 @@ const cellClass = (slot: Slot | null, position: number): string => {
               :stroke-width="2.5"
             />
             <span
-              v-if="cell.eventIcon"
+              v-if="cell.event"
               class="absolute right-[8%] bottom-[8%] grid size-[46%] place-items-center rounded-full bg-card text-foreground shadow-sm"
             >
-              <component :is="cell.eventIcon" class="size-[62%]" :stroke-width="2.5" />
+              <component :is="eventIcon[cell.event]" class="size-[62%]" :stroke-width="2.5" />
             </span>
             <span
               v-if="cell.labelKey"

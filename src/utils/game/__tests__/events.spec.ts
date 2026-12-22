@@ -24,6 +24,15 @@ describe('landOnEvent', () => {
     expect(landing.positions).toEqual({ a: 31, b: 25, c: 28 })
   })
 
+  it('should not land once another team has reached the goal in an open round', () => {
+    const moves: MoveEvent[] = [
+      { teamId: 'b', from: 45, to: 49, kind: 'move' },
+      { teamId: 'a', from: 23, to: 25, kind: 'move' }
+    ]
+    const landing = landOnEvent({ a: 25, b: 49 }, moves, 'a')
+    expect(landing).toEqual({ positions: { a: 25, b: 49 }, events: [], landed: null })
+  })
+
   it('should do nothing on the shark when the team already leads', () => {
     const landing = landOnEvent({ a: 25, b: 3 }, moved('a', 20, 25), 'a')
     expect(landing).toEqual({ positions: { a: 25, b: 3 }, events: [], landed: 'shark' })

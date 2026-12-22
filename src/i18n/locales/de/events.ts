@@ -26,6 +26,5 @@ export default {
     bottle: 'Dieser Begriff ist eine offene Runde. Alle raten mit.',
     flood: 'Der Kartenwert zählt diesmal doppelt.',
     ebb: 'Diesmal habt ihr nur die halbe Zeit.'
-  },
-  board_aria: 'Ereignisfeld: {name}'
+  }
 }

@@ -68,6 +68,8 @@ const leaderAhead = (positions: Record<string, number>, teamId: string): string 
 /**
  * What happens when the active team ends its move on an event field. Only a pawn that moved this
  * turn lands; standing still or being knocked onto a field triggers nothing, and events never chain.
+ * Once a pawn is in the goal the game is over, so nothing lands (in an open round the guesser can
+ * win before the active team moves).
  */
 export const landOnEvent = (
   positions: Record<string, number>,
@@ -76,7 +78,8 @@ export const landOnEvent = (
 ): Landing => {
   const next = { ...positions }
   const hasMoved = moves.some((move) => move.teamId === teamId && move.kind === 'move')
-  const landed = hasMoved ? eventAt(next[teamId]!) : null
+  const isOver = Object.values(next).some((position) => position >= GOAL_POSITION)
+  const landed = hasMoved && !isOver ? eventAt(next[teamId]!) : null
   if (landed === null) return { positions: next, events: [], landed }
   const own = next[teamId]!
   switch (landed) {

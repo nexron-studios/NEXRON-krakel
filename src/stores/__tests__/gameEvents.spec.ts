@@ -59,8 +59,9 @@ describe('useGameStore event fields', () => {
     expect([store.turnEvent, store.currentValue]).toEqual(['flood', 0])
     store.chooseStack(3)
     expect(store.currentValue).toBe(6)
-    store.repeatTurn()
-    passTeamB(store)
+    store.startActing()
+    store.resolveTurn({ kind: 'missed' })
+    store.nextTurn()
     expect(store.teams[0]!.nextTurnEvent).toBeNull()
   })
 
