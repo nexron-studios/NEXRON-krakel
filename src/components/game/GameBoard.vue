@@ -70,9 +70,19 @@ const pawns = computed(() =>
   })
 )
 
+const occupied = computed(
+  () => new Set(teams.value.map((team) => positions[team.id] ?? team.position))
+)
+
 const activePosition = computed(() =>
   activeTeam.value ? (positions[activeTeam.value.id] ?? activeTeam.value.position) : null
 )
+
+/** The symbols sit in the middle of a field; a pawn standing there sends them to the corners. */
+const iconsClass = (position: number, hasLabel: boolean): string => {
+  if (occupied.value.has(position)) return 'top-[7%] justify-between px-[9%]'
+  return cn('justify-center gap-[10%] -translate-y-1/2', hasLabel ? 'top-[42%]' : 'top-1/2')
+}
 
 const cellClass = (slot: Slot | null, position: number): string => {
   if (position === GOAL_POSITION) return 'bg-primary text-primary-foreground'
@@ -137,18 +147,24 @@ const cellClass = (slot: Slot | null, position: number): string => {
             )
           "
         >
-          <template v-if="!isCompact">
-            <component
-              :is="icon"
-              v-for="(icon, index) in cell.icons"
-              :key="index"
-              class="absolute top-[10%] size-[28%]"
-              :class="index === 0 ? 'left-[10%]' : 'right-[10%]'"
-              :stroke-width="2.5"
-            />
+          <!-- Start and goal have one symbol and a name, which a pawn would half cover. -->
+          <template v-if="!isCompact && !(cell.labelKey && occupied.has(cell.position))">
+            <span
+              class="absolute inset-x-0 flex"
+              :class="iconsClass(cell.position, cell.labelKey !== null)"
+            >
+              <component
+                :is="icon"
+                v-for="(icon, index) in cell.icons"
+                :key="index"
+                class="aspect-square h-auto"
+                :class="occupied.has(cell.position) ? 'w-[24%]' : 'w-[32%]'"
+                :stroke-width="2.5"
+              />
+            </span>
             <span
               v-if="cell.labelKey"
-              class="absolute inset-x-0 bottom-[8%] text-center font-heading text-xs font-bold lg:text-base"
+              class="absolute inset-x-0 bottom-[6%] text-center font-heading text-xs font-bold lg:text-base"
             >
               {{ t(cell.labelKey) }}
             </span>
