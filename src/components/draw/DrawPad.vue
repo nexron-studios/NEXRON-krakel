@@ -54,18 +54,22 @@ watch(drawing.strokes, (next) => emit('change', [...next]))
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-3">
     <DrawToolbar v-if="!readonly" :mod-key />
-    <!-- Shared: the largest 4:3 sheet that fits, measured with container units. -->
+    <!-- A 4:3 sheet on the phone as wide as the screen; on the TV the largest that fits, measured
+         with container units. The pad's own sheet fills its container. -->
     <div
-      class="relative min-h-64 flex-1"
-      :class="{ 'place-items-[start_center] [container-type:size] grid': isShared || readonly }"
+      class="relative"
+      :class="{
+        'min-h-64 flex-1': !isShared,
+        'place-items-[start_center] [container-type:size] grid': readonly
+      }"
     >
       <div
         class="overflow-hidden rounded-2xl border border-border bg-pad shadow-sm"
-        :class="
-          isShared || readonly
-            ? 'relative aspect-4/3 w-[min(100cqw,calc(100cqh*4/3))]'
-            : 'absolute inset-0'
-        "
+        :class="[
+          { 'relative aspect-4/3': isShared || readonly },
+          { 'mx-auto max-w-[80svh]': isShared, 'w-[min(100cqw,calc(100cqh*4/3))]': readonly },
+          { 'absolute inset-0': !isShared && !readonly }
+        ]"
       >
         <DrawCanvas :strokes :readonly />
       </div>
