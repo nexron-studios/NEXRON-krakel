@@ -22,7 +22,7 @@ export default {
     look_away_open: 'Offene Runde: nur {name} schaut hin.',
     check: 'Begriff prüfen',
     check_hint: 'Die Gegner dürfen nachsehen. {team} schaut weg.',
-    pick_hint: 'Halten, auf einen Begriff ziehen und loslassen. Oder beim Halten 1 bis 6 drücken.'
+    pick_hint: 'Halten, auf einen Begriff ziehen und loslassen. Oder beim Halten 1 bis {n} drücken.'
   },
   open: {
     title: 'Offene Runde: alle raten mit',

@@ -4,6 +4,7 @@ import {
   Anchor,
   Footprints,
   Layers,
+  ListChecks,
   Megaphone,
   Scale,
   SlidersHorizontal,
@@ -43,7 +44,7 @@ export const GOAL_SECTION: RuleSection = {
   intro:
     'Eine Person stellt einen Begriff dar, das eigene Team rät. Wer richtig rät, zieht die Figur weiter. Das erste Team im Ziel gewinnt.',
   points: [
-    'Dargestellt wird durch Zeichnen, Erklären oder Pantomime. Das Feld, auf dem eure Figur steht, sagt, wie.',
+    'Dargestellt wird durch Zeichnen, Erklären oder Pantomime. Das Feld, auf dem eure Figur steht, lässt euch zwei davon zur Wahl.',
     'Zwischen Start und Ziel liegen 48 Felder.'
   ]
 }
@@ -78,10 +79,10 @@ export const TURN_SECTION: RuleSection = {
   steps: [
     'Das Team am Zug bestimmt beim ersten Mal, wer darstellt. Danach wechselt ihr im Team reihum.',
     'Wer darstellt, wählt einen Stapel: 3, 4 oder 5. Die Zahl ist der Wert der Karte.',
-    'Auf jeder Karte stehen sechs Begriffe. Die Farbe des Feldes, auf dem eure Figur steht, bestimmt den Begriff. Das Symbol des Feldes bestimmt, ob gezeichnet, erklärt oder vorgespielt wird.',
-    'Steht eure Figur noch auf dem Start, sucht ihr euch einen der sechs Begriffe aus. Er wird so dargestellt, wie es neben ihm auf der Karte steht.',
+    'Auf jeder Karte stehen sechs Begriffe, je zwei zum Zeichnen, Erklären und Vorspielen. Jedes Feld zeigt zwei Symbole: Von den vier Begriffen dazu sucht sich einen aus, wer darstellt.',
+    'Steht eure Figur noch auf dem Start, habt ihr alle sechs Begriffe zur Wahl. Das Symbol neben dem Begriff sagt, wie er dargestellt wird.',
     'Den Begriff sieht, wer darstellt: Knopf gedrückt halten, alle anderen schauen weg. In einer normalen Runde dürfen die anderen Teams ihn danach auch ansehen, um die Regeln zu prüfen.',
-    'Etwa 10 Sekunden zum Einprägen. Dann läuft die Sanduhr, normalerweise 60 Sekunden.',
+    'Etwa 10 Sekunden zum Einprägen. Dann läuft die Sanduhr. Wie lange, stellt ihr für Zeichnen, Erklären und Pantomime einzeln ein, auch im Spielmenü.',
     'Erraten in der Zeit: Eure Figur zieht so viele Felder, wie die Karte wert ist.',
     'Nicht erraten: Die Figur bleibt stehen.',
     'Regel gebrochen: Die Figur bleibt stehen, auch wenn noch richtig geraten wird.',
@@ -187,6 +188,13 @@ export const MORE_SECTIONS: RuleSection[] = [
       'Die Anleitung schlägt vor, alle Kartenwerte um 1 oder 2 zu erhöhen oder zu senken. Höhere Werte machen das Spiel kürzer, niedrigere länger. Das stellt ihr vor dem Spiel unter Einstellungen ein.'
   },
   {
+    id: 'choice',
+    title: 'Hausregel: Auswahl auf jedem Feld',
+    icon: ListChecks,
+    intro:
+      'In der Anleitung gibt das Feld genau einen Begriff vor. Bei Krake habt ihr auf jedem Feld vier zur Wahl, damit niemand an einem unbekannten Wort hängen bleibt.'
+  },
+  {
     id: 'decided',
     title: 'Was die Anleitung offen lässt',
     icon: Scale,
@@ -194,7 +202,7 @@ export const MORE_SECTIONS: RuleSection[] = [
     points: [
       'Erreichen in einer offenen Runde zwei Teams gleichzeitig das Ziel, gewinnt das Team, das geraten hat. Es zieht zuerst.',
       'Wählt niemand ein Startteam, entscheidet der Zufall.',
-      'Wird auf dem Startfeld der rote Begriff gewählt, ist es eine offene Runde.',
+      'Wer den roten Begriff wählt, spielt eine offene Runde.',
       'Wird in einer offenen Runde eine Regel gebrochen, zieht niemand.'
     ]
   }

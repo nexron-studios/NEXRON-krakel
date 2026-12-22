@@ -38,7 +38,7 @@ describe('rounds mode', () => {
   it('should count the last answer after the time ran out and then end the turn', () => {
     const store = startRoundsGame()
     store.startRound()
-    vi.advanceTimersByTime(store.settings.turnSeconds * 1000)
+    vi.advanceTimersByTime(store.currentTurnSeconds * 1000)
     store.guessTerm()
     expect(store.turn.kind).toBe('roundResult')
     expect(store.teams[0]!.score).toBe(1)
@@ -47,7 +47,7 @@ describe('rounds mode', () => {
   it('should still end the turn on the next answer after a pause at zero', () => {
     const store = startRoundsGame()
     store.startRound()
-    vi.advanceTimersByTime(store.settings.turnSeconds * 1000)
+    vi.advanceTimersByTime(store.currentTurnSeconds * 1000)
     store.pauseTimer()
     store.guessTerm()
     expect(store.turn.kind).toBe('roundResult')
@@ -228,8 +228,8 @@ describe('rounds mode', () => {
 
   it('should keep the mode while a game runs', () => {
     const store = startRoundsGame()
-    store.updateSettings({ mode: 'board', turnSeconds: 90 })
+    store.updateSettings({ mode: 'board', turnSeconds: { draw: 90, explain: 30, mime: 60 } })
     expect(store.settings.mode).toBe('rounds')
-    expect(store.settings.turnSeconds).toBe(90)
+    expect(store.settings.turnSeconds.draw).toBe(90)
   })
 })

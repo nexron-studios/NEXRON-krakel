@@ -3,7 +3,7 @@ import { computed, watch } from 'vue'
 import { useSound } from '@/composables/useSound'
 import { SOUNDS } from '@/data/sounds'
 import { useGameStore } from '@/stores/game'
-import { fractionLeft, remainingMsAt, secondsLeft, totalMsOf } from '@/utils/game/turnTimer'
+import { fractionLeft, remainingMsAt, secondsLeft } from '@/utils/game/turnTimer'
 
 /** The last seconds tick audibly and turn the timer red. */
 export const FINAL_SECONDS = 10
@@ -21,11 +21,7 @@ export const useTurnTimer = () => {
     timedTurn.value ? remainingMsAt(timedTurn.value, now.value.getTime()) : 0
   )
   const seconds = computed(() => secondsLeft(remainingMs.value))
-  const fraction = computed(() =>
-    timedTurn.value
-      ? fractionLeft(remainingMs.value, totalMsOf(timedTurn.value, store.settings.turnSeconds))
-      : 0
-  )
+  const fraction = computed(() => fractionLeft(remainingMs.value, timedTurn.value?.durationMs ?? 0))
   const isPaused = computed(() => timedTurn.value?.endsAt === null)
   const isTimeUp = computed(() => timedTurn.value !== null && remainingMs.value === 0)
   const isFinal = computed(() => !isTimeUp.value && seconds.value <= FINAL_SECONDS)

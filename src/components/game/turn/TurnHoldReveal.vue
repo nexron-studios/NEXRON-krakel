@@ -17,7 +17,7 @@ const {
 
 const emit = defineEmits<{
   /** The element under the pointer when it let go, so a held list can be picked from. */
-  release: [target: Element | null]
+  release: [target: Element | null, hasDragged: boolean]
 }>()
 
 const isHeld = defineModel<boolean>('held', { default: false })
@@ -26,11 +26,16 @@ const { t } = useI18n()
 
 // Space only: Enter belongs to the phase's primary action.
 const HOLD_KEYS = [' ']
+/** Less than half a row: a finger resting on the card drifts this far without meaning to. */
+const DRAG_PX = 20
+
+let pressedAt = { x: 0, y: 0 }
 
 const handlePointerDown = (event: PointerEvent) => {
   // A second finger must not start a second hold.
   if (isHeld.value || event.button !== 0) return
   ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+  pressedAt = { x: event.clientX, y: event.clientY }
   isHeld.value = true
 }
 
@@ -38,7 +43,8 @@ const handlePointerUp = (event: PointerEvent) => {
   if (!isHeld.value) return
   const target = document.elementFromPoint(event.clientX, event.clientY)
   isHeld.value = false
-  emit('release', target)
+  const distance = Math.hypot(event.clientX - pressedAt.x, event.clientY - pressedAt.y)
+  emit('release', target, distance > DRAG_PX)
 }
 
 const cover = () => {

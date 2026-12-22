@@ -70,7 +70,7 @@ describe('useGameStore event fields', () => {
     landTeamAOn(store, 30)
     passTeamB(store)
     actOnClosedCard(store)
-    expect(store.turn.kind === 'act' && store.turn.totalMs).toBe(30_000)
+    expect(store.turn.kind === 'act' && store.turn.durationMs).toBe(30_000)
   })
 
   it('should make the turn after a message in a bottle an open round', () => {

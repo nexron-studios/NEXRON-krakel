@@ -65,7 +65,8 @@ export type EventKind = (typeof eventKindList)[number]
 export type NextTurnEvent = Extract<EventKind, 'bottle' | 'flood' | 'ebb'>
 
 export interface Settings {
-  turnSeconds: number
+  /** Each presentation has its own clock. */
+  turnSeconds: Record<Presentation, number>
   memorizeSeconds: number
   /** House rule from the rulebook: card values raised or lowered by up to 2. */
   valueOffset: number
@@ -100,17 +101,15 @@ export type TurnPhase =
   | { kind: 'chooseStack' }
   /** `slot` is null while the team stands on the start field and has not picked a term yet. */
   | { kind: 'memorize'; card: CardRef; slot: Slot | null }
-  /**
-   * `endsAt` is null while paused; `remainingMs` then holds the time left. `totalMs` is the
-   * length of this turn when an event changed it (games saved before events lack it).
-   */
+  /** `endsAt` is null while paused; `remainingMs` then holds the time left. */
   | {
       kind: 'act'
       card: CardRef
       slot: Slot
       endsAt: number | null
       remainingMs: number
-      totalMs?: number
+      /** The full time this turn started with; the setting may change while it runs. */
+      durationMs: number
     }
   | {
       kind: 'result'
@@ -132,5 +131,6 @@ export type TurnPhase =
       skipped: TermRef[]
       endsAt: number | null
       remainingMs: number
+      durationMs: number
     }
   | { kind: 'roundResult'; presenterId: string; guessed: TermRef[]; skipped: TermRef[] }

@@ -13,7 +13,13 @@ import type {
   TurnOutcome,
   TurnPhase
 } from '@/types/game.type'
-import { GOAL_POSITION, presentationOf, slotAt, START_POSITION } from '@/utils/game/board'
+import {
+  fieldSlots,
+  GOAL_POSITION,
+  presentationOf,
+  slotAt,
+  START_POSITION
+} from '@/utils/game/board'
 import { shuffledIndices } from '@/utils/game/deck'
 import {
   isNextTurnEvent,
@@ -52,7 +58,7 @@ const TEAM_COLOR_COUNT = 6
 const MS_PER_SECOND = 1000
 
 export const DEFAULT_SETTINGS: Settings = {
-  turnSeconds: 60,
+  turnSeconds: { draw: 60, explain: 60, mime: 60 },
   memorizeSeconds: 10,
   valueOffset: 0,
   isSoundOn: true,
@@ -153,7 +159,7 @@ export const useGameStore = defineStore(
       'card' in turn.value ? turn.value.card.stack : null
     )
     const currentSlot = computed<Slot | null>(() => ('slot' in turn.value ? turn.value.slot : null))
-    /** The slot the board asks for; null on the start field, where the presenter picks freely. */
+    /** The colour of the field the team stands on, null on the start; `fieldSlots` has its terms. */
     const fieldSlot = computed<Slot | null>(() =>
       activeTeam.value ? slotAt(activeTeam.value.position) : null
     )
@@ -168,6 +174,9 @@ export const useGameStore = defineStore(
     })
     /** The event the active team landed on last time: open round, double value or half time. */
     const turnEvent = computed(() => turnEventOf(activeTeam.value, isRounds.value))
+    const currentTurnSeconds = computed(() =>
+      currentPresentation.value === null ? 0 : settings.value.turnSeconds[currentPresentation.value]
+    )
     /** Three-player games and the message in a bottle play every term as an open round. */
     const isOpenRound = computed(
       () =>
@@ -384,26 +393,26 @@ export const useGameStore = defineStore(
       turn.value = {
         kind: 'memorize',
         card: { stack, index: drawCard(stack) },
-        slot: fieldSlot.value
+        slot: null
       }
     }
 
-    /** Only on the start field: the presenter picks one of the six terms. */
+    /** The presenter picks one of the terms their field offers. */
     const chooseSlot = (slot: Slot) => {
-      if (turn.value.kind !== 'memorize' || fieldSlot.value !== null) return
+      if (turn.value.kind !== 'memorize' || !fieldSlots(fieldSlot.value).includes(slot)) return
       turn.value = { ...turn.value, slot }
     }
 
     const startActing = () => {
       if (turn.value.kind !== 'memorize' || turn.value.slot === null) return
-      const durationMs = settings.value.turnSeconds * MS_PER_SECOND * timeFactorOf(turnEvent.value)
+      const durationMs = currentTurnSeconds.value * MS_PER_SECOND * timeFactorOf(turnEvent.value)
       turn.value = {
         kind: 'act',
         card: turn.value.card,
         slot: turn.value.slot,
         endsAt: Date.now() + durationMs,
         remainingMs: durationMs,
-        totalMs: durationMs
+        durationMs
       }
     }
 
@@ -527,14 +536,15 @@ export const useGameStore = defineStore(
       if (activeTeam.value && presenterIndex >= 0) activeTeam.value.presenterIndex = presenterIndex
       undoSnapshot.value = snapshot.undo
       turn.value = snapshot.turn
-      fillSlotFromField()
+      dropUnofferedTerm()
       repeatSnapshot.value = null
     }
 
-    /** Off the start field nobody picks a term, so a card still without one takes the field's slot. */
-    const fillSlotFromField = () => {
-      if (turn.value.kind !== 'memorize' || turn.value.slot !== null) return
-      turn.value = { ...turn.value, slot: fieldSlot.value }
+    /** A pawn moved by hand may stand on a field without the picked term; then it is picked anew. */
+    const dropUnofferedTerm = () => {
+      const phase = turn.value
+      if (phase.kind !== 'memorize' || phase.slot === null) return
+      if (!fieldSlots(fieldSlot.value).includes(phase.slot)) turn.value = { ...phase, slot: null }
     }
 
     /**
@@ -556,7 +566,7 @@ export const useGameStore = defineStore(
       for (const saved of [undoSnapshot.value, repeatSnapshot.value, repeatSnapshot.value?.undo]) {
         if (saved) saved.positions[teamId]! += moved
       }
-      fillSlotFromField()
+      dropUnofferedTerm()
     }
 
     const nextTurn = () => {
@@ -599,7 +609,7 @@ export const useGameStore = defineStore(
     const rounds = createRoundActions({
       status,
       turn,
-      settings,
+      turnSeconds: currentTurnSeconds,
       activeTeam,
       presenter,
       roundIndex,
@@ -639,6 +649,7 @@ export const useGameStore = defineStore(
       currentTerm,
       currentPresentation,
       turnEvent,
+      currentTurnSeconds,
       isOpenRound,
       currentValue,
       setupProblems,
@@ -682,6 +693,14 @@ export const useGameStore = defineStore(
       // Games saved before the rounds mode lack its settings and the team scores.
       afterHydrate: ({ store }) => {
         store.settings = { ...DEFAULT_SETTINGS, ...store.settings }
+        // Until 22.12.2026 one number held for all three presentations.
+        const seconds: unknown = store.settings.turnSeconds
+        if (typeof seconds === 'number') {
+          store.settings.turnSeconds = { draw: seconds, explain: seconds, mime: seconds }
+        }
+        for (const phase of [store.turn, store.undoSnapshot?.turn]) {
+          if (phase && 'endsAt' in phase) phase.durationMs ??= phase.remainingMs
+        }
         for (const team of store.teams) team.score ??= 0
       },
       pick: [

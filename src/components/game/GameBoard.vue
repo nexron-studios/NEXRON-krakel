@@ -8,7 +8,7 @@ import GamePawn from '@/components/game/GamePawn.vue'
 import { cn } from '@/lib/utils'
 import { useGameStore } from '@/stores/game'
 import type { Slot } from '@/types/game.type'
-import { GOAL_POSITION, presentationOf, slotAt } from '@/utils/game/board'
+import { fieldPresentations, GOAL_POSITION, slotAt } from '@/utils/game/board'
 import { CELL_COUNT, cellOf, rowCount } from '@/utils/game/boardGrid'
 import { eventIcon } from '@/utils/game/eventIcon'
 import { eventAt } from '@/utils/game/events'
@@ -37,7 +37,10 @@ const cells = computed(() =>
     return {
       position,
       slot,
-      icon: slot !== null ? presentationIcon[presentationOf(slot)] : isGoal ? Trophy : Flag,
+      icons:
+        slot !== null
+          ? fieldPresentations(slot).map((each) => presentationIcon[each])
+          : [isGoal ? Trophy : Flag],
       labelKey: slot !== null ? null : isGoal ? 'game.goal' : 'game.start',
       event,
       ...cellOf(position, columns.value)
@@ -65,9 +68,19 @@ const pawns = computed(() =>
   })
 )
 
+const occupied = computed(
+  () => new Set(teams.value.map((team) => positions[team.id] ?? team.position))
+)
+
 const activePosition = computed(() =>
   activeTeam.value ? (positions[activeTeam.value.id] ?? activeTeam.value.position) : null
 )
+
+/** The symbols sit in the middle of a field; a pawn standing there sends them to the corners. */
+const iconsClass = (position: number, hasLabel: boolean): string => {
+  if (occupied.value.has(position)) return 'top-[7%] justify-between px-[9%]'
+  return cn('justify-center gap-[10%] -translate-y-1/2', hasLabel ? 'top-[42%]' : 'top-1/2')
+}
 
 const cellClass = (slot: Slot | null, position: number): string => {
   if (position === GOAL_POSITION) return 'bg-primary text-primary-foreground'
@@ -124,23 +137,34 @@ const cellClass = (slot: Slot | null, position: number): string => {
             )
           "
         >
-          <component
-            :is="cell.icon"
-            class="absolute top-[10%] left-[10%] size-[28%]"
-            :stroke-width="2.5"
-          />
-          <span
-            v-if="cell.event"
-            class="absolute right-[8%] bottom-[8%] grid size-[46%] place-items-center rounded-full bg-card text-foreground shadow-sm"
-          >
-            <component :is="eventIcon[cell.event]" class="size-[62%]" :stroke-width="2.5" />
-          </span>
-          <span
-            v-if="cell.labelKey"
-            class="absolute inset-x-0 bottom-[8%] text-center font-heading text-xs font-bold lg:text-base"
-          >
-            {{ t(cell.labelKey) }}
-          </span>
+          <!-- Start and goal have one symbol and a name, which a pawn would half cover. -->
+          <template v-if="!(cell.labelKey && occupied.has(cell.position))">
+            <span
+              class="absolute inset-x-0 flex"
+              :class="iconsClass(cell.position, cell.labelKey !== null)"
+            >
+              <component
+                :is="icon"
+                v-for="(icon, index) in cell.icons"
+                :key="index"
+                class="aspect-square h-auto"
+                :class="occupied.has(cell.position) ? 'w-[24%]' : 'w-[32%]'"
+                :stroke-width="2.5"
+              />
+            </span>
+            <span
+              v-if="cell.event"
+              class="absolute right-[8%] bottom-[8%] grid size-[46%] place-items-center rounded-full bg-card text-foreground shadow-sm"
+            >
+              <component :is="eventIcon[cell.event]" class="size-[62%]" :stroke-width="2.5" />
+            </span>
+            <span
+              v-if="cell.labelKey"
+              class="absolute inset-x-0 bottom-[6%] text-center font-heading text-xs font-bold lg:text-base"
+            >
+              {{ t(cell.labelKey) }}
+            </span>
+          </template>
         </div>
       </div>
 

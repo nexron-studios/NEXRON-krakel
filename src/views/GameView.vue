@@ -28,7 +28,7 @@ const isDrawing = computed(
 )
 const layoutClass = computed(() => {
   if (!isDrawing.value) {
-    return 'lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-rows-[minmax(0,1fr)]'
+    return 'lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)]'
   }
   // The team bar already shows the points, so drawing in the rounds mode needs no scoreboard.
   return isRounds.value ? 'grid-rows-[minmax(0,1fr)]' : 'grid-rows-[auto_minmax(0,1fr)]'

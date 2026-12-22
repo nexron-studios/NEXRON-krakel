@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOARD, GOAL_POSITION, presentationOf } from '../board'
+import { BOARD, fieldSlots, GOAL_POSITION, presentationOf } from '../board'
 import { applyMoves, cardValue, movesFor } from '../moves'
 
 describe('movesFor and applyMoves', () => {
@@ -78,5 +78,13 @@ describe('BOARD', () => {
       (slot, i) => i > 0 && presentationOf(slot) === presentationOf(BOARD[i - 1]!)
     )
     expect(clashes).toEqual([])
+  })
+})
+
+describe('fieldSlots', () => {
+  it('should offer all six terms on the start field and two presentations elsewhere', () => {
+    expect(fieldSlots(null)).toEqual([0, 3, 1, 4, 2, 5])
+    expect(fieldSlots(0)).toEqual([0, 3, 1, 4])
+    expect(fieldSlots(5)).toEqual([2, 5, 0, 3])
   })
 })

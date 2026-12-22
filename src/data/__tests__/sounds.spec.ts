@@ -54,7 +54,8 @@ const roundAct = (guessed: number, skipped: number, endsAt: number | null = 1) =
     guessed: Array.from({ length: guessed }, () => TERM),
     skipped: Array.from({ length: skipped }, () => TERM),
     endsAt,
-    remainingMs: 0
+    remainingMs: 0,
+    durationMs: 0
   }) satisfies TurnPhase
 
 describe('soundForRoundStep', () => {
