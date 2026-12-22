@@ -4,6 +4,8 @@
     "target": "es2023",
     "lib": ["ES2023"],
     "types": ["node"],
+    /* server/ imports src/types; nodenext wants the extension the app code leaves out. */
+    "paths": { "@/*": ["./src/*.ts"] },
     "skipLibCheck": true,
 
     /* Bundler mode */
@@ -19,5 +21,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "server/**/*.ts"]
 }

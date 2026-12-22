@@ -9,18 +9,30 @@ import {
   DRAW_COLOR_TOKENS,
   DRAW_WIDTH_PX,
   eraserRadiusOf,
+  toPixelStroke,
+  toSharedStroke,
   type Point,
   type Stroke
 } from '@/utils/draw/strokes'
 
 // The pad's canvas, ported from Bull's markup canvas. Pointer events cover mouse, pen and touch
-// alike; one pointer draws at a time, so a resting palm does not add a stroke. The strokes stay
-// vectors in CSS pixels, so a resize or a new pixel ratio repaints them sharp from the model.
+// alike; one pointer draws at a time, so a resting palm does not add a stroke. The model holds
+// shared strokes (relative to the pad); a gesture runs in CSS pixels and is shared on release, so
+// a resize, a new pixel ratio or another screen repaints them sharp at its own size.
+const { strokes: shownStrokes, readonly = false } = defineProps<{
+  /** Painted instead of the pad's own drawing, e.g. strokes from a phone. */
+  strokes?: readonly Stroke[]
+  /** Only paints: no pointer input. */
+  readonly?: boolean
+}>()
+
 const canvas = ref<HTMLCanvasElement | null>(null)
 const activePointer = ref<number | null>(null)
 // Live state of the gesture; painted by hand on every move instead of through reactivity.
 const draft = shallowRef<Stroke | null>(null)
 const remaining = shallowRef<readonly Stroke[] | null>(null)
+/** The pixel strokes the eraser drag started from, to tell whether it cut anything. */
+const eraseStart = shallowRef<readonly Stroke[] | null>(null)
 /** Where the eraser was at the last event, so a fast drag erases the whole stretch between. */
 const eraserFrom = shallowRef<Point | null>(null)
 /** The pointer over the pad, for the eraser's outline. */
@@ -32,6 +44,10 @@ const { width, height } = useElementSize(canvas)
 const { pixelRatio } = useDevicePixelRatio()
 
 const isErasing = computed(() => drawing.tool.value === 'eraser')
+const size = computed(() => ({ width: width.value, height: height.value }))
+const pixelStrokes = computed(() =>
+  (shownStrokes ?? drawing.strokes.value).map((stroke) => toPixelStroke(stroke, size.value))
+)
 
 const eraserCursor = computed(() => {
   if (!isErasing.value || !hover.value) return null
@@ -49,7 +65,7 @@ const redraw = () => {
   if (!ctx) return
   ctx.setTransform(pixelRatio.value, 0, 0, pixelRatio.value, 0, 0)
   ctx.clearRect(0, 0, width.value, height.value)
-  paintStrokes(ctx, remaining.value ?? drawing.strokes.value)
+  paintStrokes(ctx, remaining.value ?? pixelStrokes.value)
   if (draft.value) paintStrokes(ctx, [draft.value])
 }
 
@@ -90,18 +106,20 @@ const endGesture = () => {
   activePointer.value = null
   draft.value = null
   remaining.value = null
+  eraseStart.value = null
   eraserFrom.value = null
 }
 
 const handleDown = (event: PointerEvent) => {
-  if (activePointer.value !== null || !event.isPrimary || event.button !== 0) return
+  if (readonly || activePointer.value !== null || !event.isPrimary || event.button !== 0) return
   event.preventDefault()
   canvas.value?.setPointerCapture(event.pointerId)
   activePointer.value = event.pointerId
   const point = pointOf(event)
   hover.value = point
   if (isErasing.value) {
-    remaining.value = drawing.strokes.value
+    remaining.value = pixelStrokes.value
+    eraseStart.value = pixelStrokes.value
     eraseTo(point)
   } else {
     draft.value = {
@@ -114,6 +132,7 @@ const handleDown = (event: PointerEvent) => {
 }
 
 const handleMove = (event: PointerEvent) => {
+  if (readonly) return
   if (event.isPrimary) hover.value = pointOf(event)
   if (event.pointerId !== activePointer.value) return
   if (draft.value) draft.value.points.push(...samplesOf(event).map(pointOf))
@@ -125,10 +144,11 @@ const handleUp = (event: PointerEvent) => {
   if (event.pointerId !== activePointer.value) return
   const stroke = draft.value
   const left = remaining.value
+  const isCut = left !== eraseStart.value
   endGesture()
-  if (stroke) drawing.commit([...drawing.strokes.value, stroke])
+  if (stroke) drawing.commit([...drawing.strokes.value, toSharedStroke(stroke, size.value)])
   // One drag is one undo step, however many strokes it cut.
-  if (left && left !== drawing.strokes.value) drawing.commit([...left])
+  if (left && isCut) drawing.commit(left.map((piece) => toSharedStroke(piece, size.value)))
   redraw()
 }
 
@@ -141,8 +161,8 @@ const handleCancel = (event: PointerEvent) => {
 }
 
 watch([width, height, pixelRatio], resize)
-watch(drawing.strokes, () => {
-  // Undo or redo during a drag: the eraser's copy is stale, so this drag erases nothing more.
+watch(pixelStrokes, () => {
+  // Undo, redo or a resize during a drag: the eraser's copy is stale, so it erases nothing more.
   if (activePointer.value !== null) remaining.value = null
   redraw()
 })
@@ -158,8 +178,8 @@ useEventListener(window, 'blur', () => {
     ref="canvas"
     role="img"
     :aria-label="t('draw.pad')"
-    class="absolute inset-0 size-full touch-none select-none"
-    :class="isErasing ? 'cursor-none' : 'cursor-crosshair'"
+    class="absolute inset-0 size-full select-none"
+    :class="readonly ? '' : ['touch-none', isErasing ? 'cursor-none' : 'cursor-crosshair']"
     @pointerdown="handleDown"
     @pointermove="handleMove"
     @pointerup="handleUp"

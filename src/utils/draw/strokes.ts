@@ -31,12 +31,46 @@ export interface Point {
   y: number
 }
 
-/** One freehand line in CSS pixels of the pad. `color` is resolved, so it never repaints. */
+/**
+ * One freehand line. `color` is resolved, so it never repaints. The pad's model and the LAN hold
+ * it shared: points from 0 to 1 across the pad, width relative to the pad's shorter side, so any
+ * screen draws it at its own size. Only a gesture in progress is in CSS pixels.
+ */
 export interface Stroke {
   color: string
   width: number
   points: Point[]
 }
+
+export interface PadSize {
+  width: number
+  height: number
+}
+
+/** Four decimals stay below a pixel on a 4K screen and keep the LAN messages short. */
+const SHARED_PRECISION = 10_000
+
+const rounded = (value: number) => Math.round(value * SHARED_PRECISION) / SHARED_PRECISION
+
+// A drag may leave the pad while the pointer is captured; the sheet ends at its edge anyway.
+const onPad = (value: number) => rounded(Math.min(1, Math.max(0, value)))
+
+/** A stroke drawn in CSS pixels on a pad of `size`, made independent of that size. */
+export const toSharedStroke = (stroke: Stroke, size: PadSize): Stroke => ({
+  color: stroke.color,
+  width: rounded(stroke.width / Math.min(size.width, size.height)),
+  points: stroke.points.map((point) => ({
+    x: onPad(point.x / size.width),
+    y: onPad(point.y / size.height)
+  }))
+})
+
+/** A shared stroke in CSS pixels of a pad of `size`. */
+export const toPixelStroke = (stroke: Stroke, size: PadSize): Stroke => ({
+  color: stroke.color,
+  width: stroke.width * Math.min(size.width, size.height),
+  points: stroke.points.map((point) => ({ x: point.x * size.width, y: point.y * size.height }))
+})
 
 export interface DrawHistory {
   past: Stroke[][]

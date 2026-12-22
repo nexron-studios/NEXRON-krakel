@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { BookOpen, Flag, Menu, Users, Volume2, VolumeX } from '@lucide/vue'
+import { BookOpen, Flag, Menu, Smartphone, Users, Volume2, VolumeX } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import LanJoinCode from '@/components/lan/LanJoinCode.vue'
 import SetupTeamsEditor from '@/components/setup/SetupTeamsEditor.vue'
 import {
   AlertDialog,
@@ -34,6 +35,7 @@ import {
 import { useGameStore } from '@/stores/game'
 
 const isTeamsOpen = ref(false)
+const isJoinOpen = ref(false)
 const isEndOpen = ref(false)
 
 const { t } = useI18n()
@@ -53,10 +55,14 @@ const endGame = () => store.endGame()
         {{ t('game.menu') }}
       </Button>
     </DropdownMenuTrigger>
-    <DropdownMenuContent align="end" class="w-60 p-1.5">
+    <DropdownMenuContent align="end" class="w-64 p-1.5">
       <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isTeamsOpen = true">
         <Users class="size-5" aria-hidden="true" />
         {{ t('game.edit_teams') }}
+      </DropdownMenuItem>
+      <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isJoinOpen = true">
+        <Smartphone class="size-5" aria-hidden="true" />
+        {{ t('lan.join_title') }}
       </DropdownMenuItem>
       <DropdownMenuItem as-child class="gap-2.5 px-2.5 py-2 text-base">
         <RouterLink :to="{ name: 'rules' }">
@@ -93,6 +99,16 @@ const endGame = () => store.endGame()
         <DialogDescription>{{ t('game.edit_teams_hint') }}</DialogDescription>
       </DialogHeader>
       <SetupTeamsEditor />
+    </DialogContent>
+  </Dialog>
+
+  <Dialog v-model:open="isJoinOpen">
+    <DialogContent class="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+      <DialogHeader>
+        <DialogTitle class="font-heading text-xl">{{ t('lan.join_title') }}</DialogTitle>
+        <DialogDescription class="sr-only">{{ t('lan.join_hint') }}</DialogDescription>
+      </DialogHeader>
+      <LanJoinCode />
     </DialogContent>
   </Dialog>
 

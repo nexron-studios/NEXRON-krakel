@@ -167,13 +167,16 @@ export const useGameStore = defineStore(
       if (team && trimmed) team.name = trimmed
     }
 
-    const addPlayer = (teamId: string, name: string): Player | null => {
+    /** A phone brings its own `id`; joining twice keeps the first entry. */
+    const addPlayer = (teamId: string, name: string, id?: string): Player | null => {
+      const existing = id ? playerById.value.get(id) : undefined
+      if (existing) return existing
       const team = teamById.value.get(teamId)
       const trimmed = name.trim()
       if (!team || !trimmed) return null
       // A fourth person would turn a running three-player game into team rules mid-game.
       if (status.value !== 'setup' && isSolo.value) return null
-      const player = { id: newId(), name: trimmed }
+      const player = { id: id ?? newId(), name: trimmed }
       players.value.push(player)
       team.playerIds.push(player.id)
       return player
@@ -338,9 +341,32 @@ export const useGameStore = defineStore(
       turn.value = { ...turn.value, endsAt: Date.now() + turn.value.remainingMs }
     }
 
+    /** The outcomes the judge offers: solo, open round or a normal turn each have their own. */
+    const isOutcomeAllowed = (outcome: TurnOutcome): boolean => {
+      const isOtherTeam = (teamId: string) =>
+        teamById.value.has(teamId) && teamId !== activeTeam.value?.id
+      switch (outcome.kind) {
+        case 'missed':
+        case 'foul':
+          return true
+        case 'soloGuessed':
+          return isSolo.value && isOtherTeam(outcome.guesserTeamId)
+        case 'guessed':
+          return !isOpenRound.value
+        case 'openOwn':
+          return isOpenRound.value && !isSolo.value
+        case 'openOther':
+          return isOpenRound.value && !isSolo.value && isOtherTeam(outcome.teamId)
+        default: {
+          const unhandled: never = outcome
+          throw new Error(`Unhandled outcome: ${JSON.stringify(unhandled)}`)
+        }
+      }
+    }
+
     const resolveTurn = (outcome: TurnOutcome) => {
       const team = activeTeam.value
-      if (turn.value.kind !== 'act' || !team) return
+      if (turn.value.kind !== 'act' || !team || !isOutcomeAllowed(outcome)) return
       const positions = Object.fromEntries(teams.value.map((t) => [t.id, t.position]))
       undoSnapshot.value = {
         positions,
@@ -440,6 +466,7 @@ export const useGameStore = defineStore(
       startActing,
       pauseTimer,
       resumeTimer,
+      isOutcomeAllowed,
       resolveTurn,
       undoLastTurn,
       nextTurn,

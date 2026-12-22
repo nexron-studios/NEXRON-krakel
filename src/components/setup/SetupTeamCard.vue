@@ -4,10 +4,12 @@ import { computed, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 import KrkEmpty from '@/components/common/KrkEmpty.vue'
+import LanPhoneMark from '@/components/lan/LanPhoneMark.vue'
 import SetupIconButton from '@/components/setup/SetupIconButton.vue'
 import SetupNameInput from '@/components/setup/SetupNameInput.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useLanHost } from '@/composables/useLanHost'
 import { MIN_TEAMS, useGameStore } from '@/stores/game'
 import type { Player, Team } from '@/types/game.type'
 
@@ -23,6 +25,7 @@ const form = useTemplateRef<HTMLFormElement>('form')
 
 const store = useGameStore()
 const { t } = useI18n()
+const { connectedPlayerIds } = useLanHost()
 
 const players = computed(() => team.playerIds.flatMap((id) => store.playerById.get(id) ?? []))
 const otherTeams = computed(() => store.teams.filter((other) => other.id !== team.id))
@@ -95,6 +98,10 @@ const removePlayer = (player: Player) => {
           :label="t('setup.player_name_label', { player: player.name })"
           class="flex-1 text-lg md:text-xl"
           @rename="store.renamePlayer(player.id, $event)"
+        />
+        <LanPhoneMark
+          v-if="connectedPlayerIds.includes(player.id)"
+          class="px-1 text-muted-foreground"
         />
         <SetupIconButton
           v-for="other in otherTeams"
