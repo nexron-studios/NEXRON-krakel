@@ -1,5 +1,5 @@
 import { DECKS } from '@/data/terms'
-import type { Presentation, Slot, StackValue, Team, TermRef } from '@/types/game.type'
+import type { Player, Presentation, Slot, StackValue, Team, TermRef } from '@/types/game.type'
 import { slotList } from '@/types/game.type'
 import { presentationOf } from '@/utils/game/board'
 
@@ -22,6 +22,32 @@ export const roundPresentation = (roundIndex: number): Presentation =>
 
 export const slotsFor = (presentation: Presentation): Slot[] =>
   slotList.filter((slot) => presentationOf(slot) === presentation)
+
+/** How much more often than their other presentations someone did this one; new people start even. */
+const surplusOf = (player: Player | undefined, presentation: Presentation): number => {
+  const presented = player?.presented ?? {}
+  const total = ROUND_PRESENTATIONS.reduce((sum, each) => sum + (presented[each] ?? 0), 0)
+  return (presented[presentation] ?? 0) - total / ROUND_PRESENTATIONS.length
+}
+
+/**
+ * Who of the team presents next: fewest turns this game, then whoever had this presentation least,
+ * then rotation order from `presenterIndex`. Plain rotation is not enough: three people and three
+ * presentations move in step, so the same person would explain every time.
+ */
+export const roundPresenterIndex = (
+  team: Team,
+  playerById: Map<string, Player>,
+  presentation: Presentation
+): number => {
+  const count = team.playerIds.length
+  const candidates = team.playerIds.map((_, step) => {
+    const index = (team.presenterIndex + step) % count
+    const player = playerById.get(team.playerIds[index]!)
+    return { index, turns: player?.turns ?? 0, surplus: surplusOf(player, presentation) }
+  })
+  return candidates.sort((a, b) => a.turns - b.turns || a.surplus - b.surplus)[0]!.index
+}
 
 /** The game ends once every team has presented in every round. */
 export const isGameOver = (turnsDone: number, teamCount: number, roundCount: number): boolean =>

@@ -21,6 +21,7 @@ import {
   isGameOver,
   roundIndexOf,
   roundPresentation,
+  roundPresenterIndex,
   roundWinnerId,
   termOf
 } from '@/utils/game/rounds'
@@ -63,6 +64,7 @@ interface RepeatSnapshot {
   turn: TurnPhase
   positions: Record<string, number>
   scores: Record<string, number>
+  presenterId: string | null
   undo: UndoSnapshot | null
 }
 
@@ -207,6 +209,12 @@ export const useGameStore = defineStore(
       if (team && trimmed) team.name = trimmed
     }
 
+    /** Whoever joins a team starts level with it, not with every missed turn to catch up on. */
+    const fewestTurnsOf = (team: Team): number =>
+      team.playerIds.length === 0
+        ? 0
+        : Math.min(...team.playerIds.map((id) => playerById.value.get(id)?.turns ?? 0))
+
     /** A phone brings its own `id`; joining twice keeps the first entry. */
     const addPlayer = (teamId: string, name: string, id?: string): Player | null => {
       const existing = id ? playerById.value.get(id) : undefined
@@ -216,7 +224,7 @@ export const useGameStore = defineStore(
       if (!team || !trimmed) return null
       // A fourth person would turn a running three-player game into team rules mid-game.
       if (status.value !== 'setup' && isSolo.value) return null
-      const player = { id: id ?? newId(), name: trimmed }
+      const player: Player = { id: id ?? newId(), name: trimmed, turns: fewestTurnsOf(team) }
       players.value.push(player)
       team.playerIds.push(player.id)
       return player
@@ -277,6 +285,7 @@ export const useGameStore = defineStore(
       const to = teamById.value.get(targetTeamId)
       if (!from || !to || from === to || !canLeaveTeam(playerId)) return false
       dropFromTeam(from, playerId)
+      playerById.value.get(playerId)!.turns = fewestTurnsOf(to)
       to.playerIds.push(playerId)
       return true
     }
@@ -316,6 +325,14 @@ export const useGameStore = defineStore(
     const firstPhase = (): TurnPhase =>
       isRounds.value ? { kind: 'roundReady' } : { kind: 'chooseStack' }
 
+    /** Rounds mode: picks who the team on turn sends, see `roundPresenterIndex`. */
+    const pickRoundPresenter = () => {
+      const team = activeTeam.value
+      if (!isRounds.value || !team) return
+      const presentation = roundPresentation(roundIndex.value)
+      team.presenterIndex = roundPresenterIndex(team, playerById.value, presentation)
+    }
+
     const startGame = (startTeamId?: string) => {
       if (!canStart.value) return
       for (const team of teams.value) {
@@ -323,6 +340,7 @@ export const useGameStore = defineStore(
         team.presenterIndex = 0
         team.score = 0
       }
+      for (const player of players.value) player.turns = 0
       const chosen = teams.value.findIndex((team) => team.id === startTeamId)
       activeTeamIndex.value = chosen >= 0 ? chosen : Math.floor(Math.random() * teams.value.length)
       decks.value = freshDecks()
@@ -330,6 +348,7 @@ export const useGameStore = defineStore(
       undoSnapshot.value = null
       repeatSnapshot.value = null
       turnCount.value = 0
+      pickRoundPresenter()
       turn.value = firstPhase()
       status.value = 'playing'
     }
@@ -468,6 +487,7 @@ export const useGameStore = defineStore(
         turn: phase,
         positions: Object.fromEntries(teams.value.map((t) => [t.id, t.position])),
         scores: Object.fromEntries(teams.value.map((t) => [t.id, t.score])),
+        presenterId: presenter.value?.id ?? null,
         undo: undoSnapshot.value
       }
       if (phase.kind === 'result' && undoSnapshot.value) restorePositions(undoSnapshot.value)
@@ -486,6 +506,9 @@ export const useGameStore = defineStore(
         t.position = onBoard(snapshot.positions[t.id] ?? t.position)
         t.score = snapshot.scores[t.id] ?? t.score
       }
+      // By id: the team may have changed since. Whoever left stays gone.
+      const presenterIndex = activeTeam.value?.playerIds.indexOf(snapshot.presenterId ?? '') ?? -1
+      if (activeTeam.value && presenterIndex >= 0) activeTeam.value.presenterIndex = presenterIndex
       undoSnapshot.value = snapshot.undo
       turn.value = snapshot.turn
       fillSlotFromField()
@@ -526,6 +549,16 @@ export const useGameStore = defineStore(
       if (status.value !== 'playing' || !isDone || !team) return
       undoSnapshot.value = null
       repeatSnapshot.value = null
+      // Counted only here, so a repeated turn does not count twice.
+      if (turn.value.kind === 'roundResult') {
+        const player = playerById.value.get(turn.value.presenterId)
+        const presentation = roundPresentation(roundIndex.value)
+        if (player) {
+          const times = player.presented?.[presentation] ?? 0
+          player.presented = { ...player.presented, [presentation]: times + 1 }
+          player.turns = (player.turns ?? 0) + 1
+        }
+      }
       turnCount.value++
       // The last tally stays behind the final ranking, so the turn does not move on to a team.
       if (
@@ -538,10 +571,19 @@ export const useGameStore = defineStore(
       }
       team.presenterIndex = (team.presenterIndex + 1) % team.playerIds.length
       activeTeamIndex.value = (activeTeamIndex.value + 1) % teams.value.length
+      pickRoundPresenter()
       turn.value = firstPhase()
     }
 
-    const rounds = createRoundActions({ status, turn, settings, activeTeam, roundIndex, drawCard })
+    const rounds = createRoundActions({
+      status,
+      turn,
+      settings,
+      activeTeam,
+      presenter,
+      roundIndex,
+      drawCard
+    })
 
     /** Back to the setup screen; teams and players stay, the board resets on the next start. */
     const endGame = () => {

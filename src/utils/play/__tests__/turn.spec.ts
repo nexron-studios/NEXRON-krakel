@@ -96,6 +96,7 @@ describe('playTurnOf', () => {
     const term = { stack: 4 as const, index: 0, slot: 2 as const }
     const turn: TurnPhase = {
       kind: 'roundAct',
+      presenterId: 'p1',
       term,
       guessed: [],
       skipped: [],

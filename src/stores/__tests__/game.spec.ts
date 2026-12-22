@@ -143,7 +143,7 @@ describe('useGameStore', () => {
     const [a, b] = store.teams
     store.addPlayer(a!.id, 'Anna', 'phone-1')
     store.addPlayer(b!.id, 'Anna again', 'phone-1')
-    expect(store.players).toEqual([{ id: 'phone-1', name: 'Anna' }])
+    expect(store.players).toEqual([{ id: 'phone-1', name: 'Anna', turns: 0 }])
     expect(store.teams.map((team) => team.playerIds)).toEqual([['phone-1'], []])
   })
 

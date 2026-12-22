@@ -95,6 +95,94 @@ describe('rounds mode', () => {
     expect(store.teams[0]!.score).toBe(0)
   })
 
+  /** Plays the whole game and lists who of the first team presented, round by round. */
+  const presentersOfFirstTeam = (store: ReturnType<typeof useGameStore>) => {
+    const names: string[] = []
+    while (store.status === 'playing') {
+      if (store.activeTeamIndex === 0) names.push(store.presenter!.name)
+      store.startRound()
+      store.endRound()
+      store.nextTurn()
+    }
+    return names
+  }
+
+  it('should hand every presentation to someone else in a team of three', () => {
+    const store = startRoundsGame()
+    store.endGame()
+    store.addPlayer(store.teams[0]!.id, 'Eva')
+    store.updateSettings({ roundCount: 6 })
+    store.startGame(store.teams[0]!.id)
+    // Rounds: explain, mime, draw, explain, mime, draw.
+    expect(presentersOfFirstTeam(store)).toEqual(['Anna', 'Ben', 'Eva', 'Ben', 'Eva', 'Anna'])
+  })
+
+  it('should let someone else explain first in the next game', () => {
+    const store = startRoundsGame()
+    expect(presentersOfFirstTeam(store)).toEqual(['Anna', 'Ben'])
+    store.startGame(store.teams[0]!.id)
+    expect(presentersOfFirstTeam(store)).toEqual(['Ben', 'Anna'])
+  })
+
+  it('should not send someone who joins later every round', () => {
+    const store = startRoundsGame()
+    for (let game = 0; game < 3; game++) {
+      presentersOfFirstTeam(store)
+      store.startGame(store.teams[0]!.id)
+    }
+    store.endGame()
+    store.addPlayer(store.teams[0]!.id, 'Eva')
+    store.updateSettings({ roundCount: 6 })
+    store.startGame(store.teams[0]!.id)
+    const names = presentersOfFirstTeam(store)
+    expect(names.filter((name) => name === 'Eva')).toHaveLength(2)
+    expect(names.slice(0, 3).sort()).toEqual(['Anna', 'Ben', 'Eva'])
+  })
+
+  it('should count the turn for the one who acted after a repeat was undone', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.endRound()
+    store.repeatTurn()
+    store.setPresenter(store.teams[0]!.playerIds[1]!)
+    store.undoRepeatTurn()
+    expect(store.presenter!.name).toBe('Anna')
+    store.nextTurn()
+    expect(store.players.map((player) => player.turns)).toEqual([1, 0, 0, 0])
+  })
+
+  it('should bring back the same presenter although a teammate left after the repeat', () => {
+    const store = startRoundsGame()
+    const [annaId, benId] = store.teams[0]!.playerIds
+    store.setPresenter(benId!)
+    store.startRound()
+    store.repeatTurn()
+    store.addPlayer(store.teams[0]!.id, 'Eva')
+    store.removePlayer(annaId!)
+    store.undoRepeatTurn()
+    expect(store.presenter!.name).toBe('Ben')
+  })
+
+  it('should put someone who switches teams level with the new team', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.endRound()
+    store.nextTurn()
+    store.movePlayer(store.teams[0]!.playerIds[0]!, store.teams[1]!.id)
+    expect(store.players[0]).toMatchObject({ name: 'Anna', turns: 0 })
+  })
+
+  it('should count a repeated turn once', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.endRound()
+    store.repeatTurn()
+    store.startRound()
+    store.endRound()
+    store.nextTurn()
+    expect(store.players[0]!.presented).toEqual({ explain: 1 })
+  })
+
   it('should end a turn before the time is up', () => {
     const store = startRoundsGame()
     store.startRound()

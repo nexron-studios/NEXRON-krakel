@@ -1,5 +1,13 @@
 import type { ComputedRef, Ref } from 'vue'
-import type { GameStatus, Settings, StackValue, Team, TermRef, TurnPhase } from '@/types/game.type'
+import type {
+  GameStatus,
+  Player,
+  Settings,
+  StackValue,
+  Team,
+  TermRef,
+  TurnPhase
+} from '@/types/game.type'
 import { ROUND_STACKS, roundPresentation, slotsFor } from '@/utils/game/rounds'
 
 type RoundAct = Extract<TurnPhase, { kind: 'roundAct' }>
@@ -9,6 +17,7 @@ interface RoundContext {
   turn: Ref<TurnPhase>
   settings: Ref<Settings>
   activeTeam: ComputedRef<Team | null>
+  presenter: ComputedRef<Player | null>
   roundIndex: ComputedRef<number>
   drawCard: (stack: StackValue) => number
 }
@@ -26,6 +35,7 @@ export const createRoundActions = ({
   turn,
   settings,
   activeTeam,
+  presenter,
   roundIndex,
   drawCard
 }: RoundContext) => {
@@ -37,10 +47,11 @@ export const createRoundActions = ({
 
   const startRound = () => {
     // The setup screen also sits on roundReady; a late LAN command must not start a turn there.
-    if (status.value !== 'playing' || turn.value.kind !== 'roundReady') return
+    if (status.value !== 'playing' || turn.value.kind !== 'roundReady' || !presenter.value) return
     const durationMs = settings.value.turnSeconds * MS_PER_SECOND
     turn.value = {
       kind: 'roundAct',
+      presenterId: presenter.value.id,
       term: dealTerm(),
       guessed: [],
       skipped: [],
@@ -49,10 +60,10 @@ export const createRoundActions = ({
     }
   }
 
-  const finish = (guessed: TermRef[], skipped: TermRef[]) => {
+  const finish = ({ presenterId }: RoundAct, guessed: TermRef[], skipped: TermRef[]) => {
     const team = activeTeam.value
     if (team) team.score += guessed.length
-    turn.value = { kind: 'roundResult', guessed, skipped }
+    turn.value = { kind: 'roundResult', presenterId, guessed, skipped }
   }
 
   /** Once the time is up, the last answer still counts and ends the turn. */
@@ -60,7 +71,7 @@ export const createRoundActions = ({
     const phase = turn.value
     if (phase.kind !== 'roundAct') return
     const guessed = [...phase.guessed, phase.term]
-    if (isTimeUp(phase)) return finish(guessed, phase.skipped)
+    if (isTimeUp(phase)) return finish(phase, guessed, phase.skipped)
     turn.value = { ...phase, guessed, term: dealTerm() }
   }
 
@@ -68,7 +79,7 @@ export const createRoundActions = ({
     const phase = turn.value
     if (phase.kind !== 'roundAct') return
     const skipped = [...phase.skipped, phase.term]
-    if (isTimeUp(phase)) return finish(phase.guessed, skipped)
+    if (isTimeUp(phase)) return finish(phase, phase.guessed, skipped)
     turn.value = { ...phase, skipped, term: dealTerm() }
   }
 
@@ -76,7 +87,7 @@ export const createRoundActions = ({
   const endRound = () => {
     const phase = turn.value
     if (phase.kind !== 'roundAct') return
-    finish(phase.guessed, [...phase.skipped, phase.term])
+    finish(phase, phase.guessed, [...phase.skipped, phase.term])
   }
 
   /** Fixes a mis-tap on the tally: moves a term between guessed and skipped. */
