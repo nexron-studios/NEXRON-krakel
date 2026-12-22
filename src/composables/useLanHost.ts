@@ -5,6 +5,7 @@ import { useGameStore } from '@/stores/game'
 import {
   type GameSnapshot,
   type HostToPlayers,
+  LAN_HOST_REPLACED_CODE,
   LAN_WS_PATH,
   type SharedStroke
 } from '@/types/lan.type'
@@ -76,7 +77,11 @@ const [useProvideLanHost, useInjectedLanHost] = createInjectionState(() => {
       delay: (retries) => Math.min(RETRY_BASE_MS * 2 ** retries, RETRY_MAX_MS)
     },
     onConnected: sendState,
-    onDisconnected: () => (connectedPlayerIds.value = []),
+    onDisconnected: (_ws, event) => {
+      connectedPlayerIds.value = []
+      // Another tab is the TV now; reconnecting would take it back and the two would fight.
+      if (event.code === LAN_HOST_REPLACED_CODE) socket.close()
+    },
     onMessage: (_ws, event) => handleMessage(event.data)
   })
 

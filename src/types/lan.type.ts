@@ -13,6 +13,8 @@ import type {
 import type { Stroke } from '@/utils/draw/strokes'
 
 export const LAN_WS_PATH = '/krake-ws'
+/** Close code the relay sends a TV tab when a newer one takes over; that tab must not reconnect. */
+export const LAN_HOST_REPLACED_CODE = 4001
 /** Served by the relay: the addresses phones can open, e.g. `http://192.168.1.20:5190/play`. */
 export const LAN_INFO_PATH = '/krake-lan.json'
 

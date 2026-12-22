@@ -37,6 +37,15 @@ describe('applyLanCommand', () => {
     expect(store.players.map((player) => player.name)).toEqual(['Anna', 'Ben', 'Cemal', 'Dana'])
   })
 
+  it('should keep the presenter in their team while a turn runs', () => {
+    const store = startGame()
+    const otherTeamId = store.teams[1]!.id
+    store.chooseStack(3)
+    applyLanCommand(store, { kind: 'switchTeam', playerId: 'anna', teamId: otherTeamId }, vi.fn())
+    expect(store.presenter!.id).toBe('anna')
+    expect(store.teams[1]!.playerIds).toEqual(['cem', 'dana'])
+  })
+
   it('should let a player of the active team claim the presenter role', () => {
     const store = startGame()
     applyLanCommand(store, { kind: 'claimPresenter', playerId: 'cem' }, vi.fn())

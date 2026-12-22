@@ -39,6 +39,8 @@ export const applyLanCommand = (
       game.renamePlayer(command.playerId, command.name)
       return
     case 'switchTeam':
+      // Leaving mid-turn would hand the running turn to the next teammate.
+      if (isPresenter && game.turn.kind !== 'chooseStack') return
       game.movePlayer(command.playerId, command.teamId)
       return
     case 'claimPresenter':

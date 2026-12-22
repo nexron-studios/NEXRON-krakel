@@ -6,7 +6,12 @@ import { networkInterfaces } from 'node:os'
 import type { Duplex } from 'node:stream'
 import type { Connect, Plugin } from 'vite'
 import { type WebSocket, WebSocketServer } from 'ws'
-import { LAN_INFO_PATH, LAN_WS_PATH, type LanInfo } from '../src/types/lan.type.ts'
+import {
+  LAN_HOST_REPLACED_CODE,
+  LAN_INFO_PATH,
+  LAN_WS_PATH,
+  type LanInfo
+} from '../src/types/lan.type.ts'
 import {
   joinUrlsOf,
   ownAddressesOf,
@@ -52,6 +57,8 @@ const createRelay = () => {
     socket.on('error', () => socket.terminate())
 
     if (peer.role === 'host') {
+      // One TV at a time: a second tab would run its own store and split the game in two.
+      for (const host of hosts) host.close(LAN_HOST_REPLACED_CODE, 'replaced by a newer host')
       hosts.add(socket)
       socket.send(presenceMessage(players.values()))
     } else {
@@ -68,7 +75,8 @@ const createRelay = () => {
     })
 
     socket.on('close', () => {
-      hosts.delete(socket)
+      // Without a TV the last state would show phones a game that no longer listens.
+      if (hosts.delete(socket) && hosts.size === 0) lastState = null
       if (players.delete(socket)) sendPresence()
     })
   })
@@ -95,6 +103,12 @@ const attach = (httpServer: Server | null, middlewares: Connect.Server) => {
   // Vite's own HMR socket listens on the same server; anything not on our path stays its business.
   httpServer.on('upgrade', (request: IncomingMessage, socket: Duplex, head: Buffer) => {
     if (new URL(request.url ?? '', 'http://relay').pathname !== LAN_WS_PATH) return
+    // Any website open in the PC's browser comes from 127.0.0.1 too; only our own pages may connect.
+    const origin = request.headers.origin
+    if (origin && new URL(origin).host !== request.headers.host) {
+      socket.destroy()
+      return
+    }
     wss.handleUpgrade(request, socket, head, (ws) => wss.emit('connection', ws, request))
   })
   httpServer.on('close', () => wss.close())
