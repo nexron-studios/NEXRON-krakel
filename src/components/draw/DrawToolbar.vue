@@ -25,7 +25,11 @@ const SWATCHES: Record<DrawColor, string> = {
   red: 'bg-team-1',
   blue: 'bg-team-2',
   green: 'bg-team-3',
-  orange: 'bg-team-5'
+  orange: 'bg-team-5',
+  yellow: 'bg-pad-yellow',
+  purple: 'bg-team-6',
+  pink: 'bg-team-4',
+  brown: 'bg-pad-brown'
 }
 
 const WIDTH_DOTS: Record<DrawWidth, string> = { s: 'size-1', m: 'size-1.5', l: 'size-2.5' }
@@ -78,6 +82,7 @@ const pickWidth = (value: unknown) => {
       :model-value="drawing.color.value"
       :aria-label="t('draw.colors')"
       :spacing="1"
+      class="flex-wrap justify-center max-sm:max-w-60"
       @update:model-value="pickColor"
     >
       <DrawTip v-for="color in drawColorList" :key="color" :label="t(`draw.color.${color}`)">

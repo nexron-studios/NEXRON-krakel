@@ -11,7 +11,11 @@ export default {
     red: 'Rot',
     blue: 'Blau',
     green: 'Grün',
-    orange: 'Orange'
+    orange: 'Orange',
+    yellow: 'Gelb',
+    purple: 'Lila',
+    pink: 'Rosa',
+    brown: 'Braun'
   },
   widths: 'Strichstärke',
   width: {
