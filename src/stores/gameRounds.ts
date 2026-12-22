@@ -48,7 +48,8 @@ export const createRoundActions = ({
       guessed: [],
       skipped: [],
       endsAt: Date.now() + durationMs,
-      remainingMs: durationMs
+      remainingMs: durationMs,
+      durationMs
     }
   }
 

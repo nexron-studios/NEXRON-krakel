@@ -34,7 +34,9 @@ const hint = computed(() => {
     : t('turn.hold.look_away', { name })
 })
 
-const pickAt = (target: Element | null) => {
+// Holding again only to re-read the picked term must not swap it for the row under the finger.
+const pickAt = (target: Element | null, hasDragged: boolean) => {
+  if (store.currentSlot !== null && !hasDragged) return
   const row = target?.closest<HTMLElement>('[data-term-slot]')
   if (!row) return
   store.chooseSlot(Number(row.dataset.termSlot) as Slot)

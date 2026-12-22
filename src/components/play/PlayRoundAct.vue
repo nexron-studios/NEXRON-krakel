@@ -35,7 +35,6 @@ const isShaking = ref(false)
 const { t } = useI18n()
 const { seconds, fraction, isPaused, isTimeUp, isFinal } = usePlayTimer(
   () => game.turn,
-  () => turn.turnSeconds,
   () => clockOffsetMs
 )
 const { vibrate } = useVibrate()

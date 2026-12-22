@@ -398,7 +398,8 @@ export const useGameStore = defineStore(
         card: turn.value.card,
         slot: turn.value.slot,
         endsAt: Date.now() + durationMs,
-        remainingMs: durationMs
+        remainingMs: durationMs,
+        durationMs
       }
     }
 
@@ -520,7 +521,15 @@ export const useGameStore = defineStore(
       if (activeTeam.value && presenterIndex >= 0) activeTeam.value.presenterIndex = presenterIndex
       undoSnapshot.value = snapshot.undo
       turn.value = snapshot.turn
+      dropUnofferedTerm()
       repeatSnapshot.value = null
+    }
+
+    /** A pawn moved by hand may stand on a field without the picked term; then it is picked anew. */
+    const dropUnofferedTerm = () => {
+      const phase = turn.value
+      if (phase.kind !== 'memorize' || phase.slot === null) return
+      if (!fieldSlots(fieldSlot.value).includes(phase.slot)) turn.value = { ...phase, slot: null }
     }
 
     /**
@@ -542,6 +551,7 @@ export const useGameStore = defineStore(
       for (const saved of [undoSnapshot.value, repeatSnapshot.value, repeatSnapshot.value?.undo]) {
         if (saved) saved.positions[teamId]! += moved
       }
+      dropUnofferedTerm()
     }
 
     const nextTurn = () => {
@@ -666,6 +676,9 @@ export const useGameStore = defineStore(
         const seconds: unknown = store.settings.turnSeconds
         if (typeof seconds === 'number') {
           store.settings.turnSeconds = { draw: seconds, explain: seconds, mime: seconds }
+        }
+        for (const phase of [store.turn, store.undoSnapshot?.turn]) {
+          if (phase && 'endsAt' in phase) phase.durationMs ??= phase.remainingMs
         }
         for (const team of store.teams) team.score ??= 0
       },

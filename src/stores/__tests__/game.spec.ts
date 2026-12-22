@@ -134,13 +134,25 @@ describe('useGameStore', () => {
     expect(store.currentPresentation).toBe('mime')
   })
 
+  it('should ask for a new term when the pawn is moved to a field without the picked one', () => {
+    const store = setUpTwoTeams()
+    store.adjustTeam(store.teams[0]!.id, 1)
+    store.chooseStack(3)
+    store.chooseSlot(4)
+    // Field 2 is slot 5: mime and draw, no explaining.
+    store.adjustTeam(store.teams[0]!.id, 1)
+    expect(store.currentSlot).toBeNull()
+    store.startActing()
+    expect(store.turn.kind).toBe('memorize')
+  })
+
   it('should run the clock of the presentation the presenter picked', () => {
     const store = setUpTwoTeams()
     store.updateSettings({ turnSeconds: { draw: 90, explain: 30, mime: 45 } })
     store.chooseStack(3)
     store.chooseSlot(1)
     store.startActing()
-    expect(store.turn).toMatchObject({ kind: 'act', remainingMs: 30_000 })
+    expect(store.turn).toMatchObject({ kind: 'act', remainingMs: 30_000, durationMs: 30_000 })
   })
 
   it('should keep the last player of a team during a game', () => {
