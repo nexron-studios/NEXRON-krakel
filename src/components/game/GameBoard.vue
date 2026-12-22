@@ -13,16 +13,10 @@ import { CELL_COUNT, cellOf, rowCount } from '@/utils/game/boardGrid'
 import { SLOT_CLASS, TEAM_RING_CLASS } from '@/utils/game/colorClass'
 import { presentationIcon } from '@/utils/game/presentationIcon'
 
-const {
-  positions,
-  knockedTeamIds,
-  isCompact = false
-} = defineProps<{
+const { positions, knockedTeamIds } = defineProps<{
   /** Where each pawn stands right now, by team id; walks while a result plays. */
   positions: Record<string, number>
   knockedTeamIds: string[]
-  /** A one-row progress strip, for turns where the drawing pad needs the room. */
-  isCompact?: boolean
 }>()
 
 const isWide = useMediaQuery('(min-width: 1024px)')
@@ -30,7 +24,7 @@ const { t } = useI18n()
 const store = useGameStore()
 const { teams, activeTeam } = storeToRefs(store)
 
-const columns = computed(() => (isCompact ? CELL_COUNT : isWide.value ? 8 : 6))
+const columns = computed(() => (isWide.value ? 8 : 6))
 const rows = computed(() => rowCount(columns.value))
 
 const cells = computed(() =>
@@ -81,18 +75,12 @@ const cellClass = (slot: Slot | null, position: number): string => {
 <!-- Pawns sit over the grid and move by transform, so a step is one spring, not a re-layout. -->
 <template>
   <div
-    class="grid min-h-0 place-items-center"
-    :class="{ 'lg:[container-type:size]': !isCompact }"
+    class="grid min-h-0 place-items-center lg:[container-type:size]"
     role="img"
     :aria-label="t('game.board')"
   >
     <div
-      class="relative grid w-full"
-      :class="
-        isCompact
-          ? 'h-9 lg:h-12'
-          : 'aspect-(--board-ratio) lg:w-[min(100cqw,calc(100cqh*var(--board-ratio)))]'
-      "
+      class="relative grid aspect-(--board-ratio) w-full lg:w-[min(100cqw,calc(100cqh*var(--board-ratio)))]"
       :style="{
         '--board-ratio': `${columns}/${rows}`,
         gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
@@ -100,7 +88,6 @@ const cellClass = (slot: Slot | null, position: number): string => {
       }"
     >
       <svg
-        v-if="!isCompact"
         class="pointer-events-none absolute inset-0 size-full text-border"
         :viewBox="`0 0 ${columns} ${rows}`"
         preserveAspectRatio="none"
@@ -118,15 +105,14 @@ const cellClass = (slot: Slot | null, position: number): string => {
       <div
         v-for="cell in cells"
         :key="cell.position"
-        :class="isCompact ? 'p-px' : 'p-1 lg:p-1.5'"
+        class="p-1 lg:p-1.5"
         :style="{ gridRow: cell.row + 1, gridColumn: cell.column + 1 }"
         aria-hidden="true"
       >
         <div
           :class="
             cn(
-              'relative grid size-full place-items-center overflow-hidden ring-offset-2 ring-offset-background transition-shadow duration-(--duration-ui)',
-              isCompact ? 'rounded-sm' : 'rounded-[24%] shadow-sm',
+              'relative grid size-full place-items-center overflow-hidden rounded-[24%] shadow-sm ring-offset-2 ring-offset-background transition-shadow duration-(--duration-ui)',
               cellClass(cell.slot, cell.position),
               cell.position === activePosition && activeTeam
                 ? ['ring-4', TEAM_RING_CLASS[activeTeam.color]]
@@ -134,19 +120,17 @@ const cellClass = (slot: Slot | null, position: number): string => {
             )
           "
         >
-          <template v-if="!isCompact">
-            <component
-              :is="cell.icon"
-              class="absolute top-[10%] left-[10%] size-[28%]"
-              :stroke-width="2.5"
-            />
-            <span
-              v-if="cell.labelKey"
-              class="absolute inset-x-0 bottom-[8%] text-center font-heading text-xs font-bold lg:text-base"
-            >
-              {{ t(cell.labelKey) }}
-            </span>
-          </template>
+          <component
+            :is="cell.icon"
+            class="absolute top-[10%] left-[10%] size-[28%]"
+            :stroke-width="2.5"
+          />
+          <span
+            v-if="cell.labelKey"
+            class="absolute inset-x-0 bottom-[8%] text-center font-heading text-xs font-bold lg:text-base"
+          >
+            {{ t(cell.labelKey) }}
+          </span>
         </div>
       </div>
 
@@ -161,7 +145,6 @@ const cellClass = (slot: Slot | null, position: number): string => {
         :stack-count="pawn.stackCount"
         :is-active="pawn.team.id === activeTeam?.id"
         :is-knocked="knockedTeamIds.includes(pawn.team.id)"
-        :is-compact
       />
     </div>
   </div>
