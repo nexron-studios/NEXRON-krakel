@@ -66,16 +66,11 @@ watch(isTimeUp, (isUp) => {
 <template>
   <div class="flex flex-col gap-5">
     <div class="flex items-center gap-4">
-      <div
-        class="rounded-3xl transition-colors duration-200"
-        :class="{ 'motion-shake': isShaking, 'bg-open/10': isTimeUp }"
-        @animationend="isShaking = false"
-      >
+      <div :class="{ 'motion-shake': isShaking }" @animationend="isShaking = false">
         <TurnTimerRing
           v-if="turn.presentation"
           :fraction
           :seconds
-          :presentation="turn.presentation"
           :is-time-up="isTimeUp"
           :is-paused="isPaused"
           :is-final="isFinal"

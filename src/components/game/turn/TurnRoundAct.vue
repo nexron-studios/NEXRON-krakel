@@ -63,18 +63,14 @@ watch(isTimeUp, (isUp) => {
       :class="isDrawing ? 'flex-wrap [grid-area:timer]' : 'flex-col'"
     >
       <div
-        class="flex justify-center rounded-3xl transition-colors duration-200"
-        :class="[
-          { 'motion-shake': isShaking, 'bg-open/10': isTimeUp },
-          isDrawing ? { 'w-48': isRoomy } : 'w-full py-2'
-        ]"
+        class="flex justify-center"
+        :class="[{ 'motion-shake': isShaking }, isDrawing ? { 'w-48': isRoomy } : 'w-full py-2']"
         @animationend="isShaking = false"
       >
         <TurnTimerRing
           v-if="store.currentPresentation"
           :fraction
           :seconds
-          :presentation="store.currentPresentation"
           :is-time-up="isTimeUp"
           :is-paused="isPaused"
           :is-final="isFinal"

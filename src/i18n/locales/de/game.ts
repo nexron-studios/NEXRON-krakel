@@ -14,6 +14,8 @@ export default {
   times_hint: 'Gilt, sobald die Uhr das nächste Mal startet.',
   repeat_turn: 'Zug wiederholen',
   turn_repeated: 'Der Zug fängt von vorn an. Nichts davon zählt.',
+  take_back: 'Letzte Wertung zurück',
+  taken_back: 'Wertung zurückgenommen. Wertet den Zug neu.',
   rules: 'Regeln',
   sound: 'Ton',
   music: 'Musik',

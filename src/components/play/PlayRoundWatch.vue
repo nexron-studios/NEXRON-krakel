@@ -9,6 +9,7 @@ import PlayClaim from '@/components/play/PlayClaim.vue'
 import PlayRoundInfo from '@/components/play/PlayRoundInfo.vue'
 import PlayRoundResult from '@/components/play/PlayRoundResult.vue'
 import PlayTurnHeader from '@/components/play/PlayTurnHeader.vue'
+import PlayWaiting from '@/components/play/PlayWaiting.vue'
 import { usePlayTimer } from '@/composables/usePlayTimer'
 import type { GameSnapshot } from '@/types/lan.type'
 import type { PlayAction } from '@/types/play.type'
@@ -32,25 +33,36 @@ const { seconds, fraction, isPaused, isTimeUp, isFinal } = usePlayTimer(
 
 const acting = computed(() => (game.turn.kind === 'roundAct' ? game.turn : null))
 const result = computed(() => (game.turn.kind === 'roundResult' ? game.turn : null))
-/** Before the clock runs there is little to show, so the screen centres who is up next. */
-const isWaiting = computed(() => game.turn.kind === 'roundReady')
-const statusLine = computed(() => {
-  const name = turn.presenter?.name ?? ''
-  if (game.turn.kind === 'roundReady') return t('play.round.ready_watch', { name })
-  if (acting.value && turn.presentation) {
-    return t(`play.watch.acting_${turn.presentation}`, { name })
-  }
-  return null
-})
+/** Before the clock runs there is little to show, so one panel says who is up. */
+const waitingStatus = computed(() =>
+  game.turn.kind === 'roundReady' ? t('play.round.ready_watch') : null
+)
+const statusLine = computed(() =>
+  acting.value && turn.presentation
+    ? t(`play.watch.acting_${turn.presentation}`, { name: turn.presenter?.name ?? '' })
+    : null
+)
 </script>
 
 <!-- Someone else presents a rounds turn: who, the clock, the live count, and for opponents the term. -->
 <template>
-  <div
-    class="flex flex-col justify-center gap-6"
-    :class="{ 'items-center text-center': isWaiting }"
-  >
-    <div class="grid gap-4" :class="{ 'justify-items-center': isWaiting }">
+  <div class="flex flex-col justify-center gap-6">
+    <PlayWaiting
+      v-if="waitingStatus && turn.activeTeam"
+      :team="turn.activeTeam"
+      :presenter="turn.isSolo ? undefined : turn.presenter?.name"
+      :status="waitingStatus"
+    >
+      <PlayRoundInfo
+        v-if="turn.presentation"
+        class="justify-center"
+        :presentation="turn.presentation"
+        :round-index="turn.roundIndex"
+        :round-count="game.settings.roundCount"
+      />
+    </PlayWaiting>
+
+    <div v-else class="grid gap-4">
       <PlayTurnHeader
         v-if="turn.activeTeam"
         :color="turn.activeTeam.color"
@@ -84,7 +96,6 @@ const statusLine = computed(() => {
         class="max-w-64"
         :fraction
         :seconds
-        :presentation="turn.presentation"
         :is-time-up="isTimeUp"
         :is-paused="isPaused"
         :is-final="isFinal"
@@ -92,7 +103,7 @@ const statusLine = computed(() => {
       <p class="font-heading text-3xl font-semibold tabular-nums" aria-live="polite">
         {{ t('rounds.act.guessed_count', acting.guessed.length) }}
       </p>
-      <p v-if="turn.role === 'teammate'" class="font-heading text-2xl font-semibold">
+      <p v-if="turn.role === 'teammate' && !isTimeUp" class="font-heading text-2xl font-semibold">
         {{ t('play.watch.guess') }}
       </p>
     </div>

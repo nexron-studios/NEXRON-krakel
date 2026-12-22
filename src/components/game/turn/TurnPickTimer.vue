@@ -41,7 +41,6 @@ const step = computed(() => (presentation ? 'picked' : 'pick'))
     <TurnTimerRing
       :fraction
       :seconds
-      :presentation
       :is-time-up="false"
       :is-paused="false"
       :is-final="seconds <= FINAL_PICK_SECONDS"
