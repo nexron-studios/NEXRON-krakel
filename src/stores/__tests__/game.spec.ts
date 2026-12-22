@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useGameStore } from '../game'
 
 const setUpTwoTeams = () => {
@@ -25,6 +25,7 @@ const playTurn = (store: ReturnType<typeof useGameStore>, kind: 'guessed' | 'mis
 
 describe('useGameStore', () => {
   beforeEach(() => setActivePinia(createPinia()))
+  afterEach(() => vi.restoreAllMocks())
 
   it('should refuse to start until every team has two players', () => {
     const store = useGameStore()
@@ -45,6 +46,15 @@ describe('useGameStore', () => {
     store.chooseSlot(2)
     expect(store.currentSlot).toBe(2)
     expect(store.currentPresentation).toBe('mime')
+  })
+
+  it('should draw a random term and start the clock when the memorize time runs out', () => {
+    const store = setUpTwoTeams()
+    store.chooseStack(4)
+    vi.spyOn(Math, 'random').mockReturnValue(0.5)
+    store.expireMemorize()
+    expect(store.turn.kind).toBe('act')
+    expect(store.currentSlot).toBe(3)
   })
 
   it('should move by the card value, then hand over to the next team and rotate presenters', () => {

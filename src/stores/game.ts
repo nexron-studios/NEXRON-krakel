@@ -2,16 +2,17 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { DECKS } from '@/data/terms'
 import i18n from '@/i18n'
-import type {
-  Card,
-  GameStatus,
-  Player,
-  Settings,
-  Slot,
-  StackValue,
-  Team,
-  TurnOutcome,
-  TurnPhase
+import {
+  type Card,
+  type GameStatus,
+  type Player,
+  type Settings,
+  type Slot,
+  type StackValue,
+  type Team,
+  type TurnOutcome,
+  type TurnPhase,
+  slotList
 } from '@/types/game.type'
 import { GOAL_POSITION, presentationOf, slotAt, START_POSITION } from '@/utils/game/board'
 import { shuffledIndices } from '@/utils/game/deck'
@@ -46,7 +47,7 @@ const MS_PER_SECOND = 1000
 
 export const DEFAULT_SETTINGS: Settings = {
   turnSeconds: 60,
-  memorizeSeconds: 10,
+  memorizeSeconds: 15,
   valueOffset: 0,
   isSoundOn: true,
   isMusicOn: true,
@@ -393,6 +394,18 @@ export const useGameStore = defineStore(
       }
     }
 
+    /**
+     * The memorize time is binding, as with a real card: when it runs out, a term nobody picked is
+     * drawn at random and the clock starts.
+     */
+    const expireMemorize = () => {
+      if (turn.value.kind !== 'memorize') return
+      if (turn.value.slot === null) {
+        chooseSlot(slotList[Math.floor(Math.random() * slotList.length)]!)
+      }
+      startActing()
+    }
+
     const pauseTimer = () => {
       const phase = turn.value
       if (phase.kind !== 'act' && phase.kind !== 'roundAct') return
@@ -640,6 +653,7 @@ export const useGameStore = defineStore(
       chooseStack,
       chooseSlot,
       startActing,
+      expireMemorize,
       pauseTimer,
       resumeTimer,
       isOutcomeAllowed,

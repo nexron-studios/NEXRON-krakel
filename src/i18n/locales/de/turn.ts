@@ -47,9 +47,10 @@ export default {
     }
   },
   memorize: {
-    countdown: 'Noch {n} Sekunde zum Einprägen | Noch {n} Sekunden zum Einprägen',
-    done: 'Eingeprägt? Dann los.',
-    pick_first: 'Wähl zuerst einen Begriff.',
+    countdown: 'Noch {n} Sekunde, dann läuft die Uhr. | Noch {n} Sekunden, dann läuft die Uhr.',
+    /** Start field: without a pick, a random term is drawn when the memorize time runs out. */
+    pick_first:
+      'Wähl einen Begriff. In {n} Sekunde entscheidet der Zufall. | Wähl einen Begriff. In {n} Sekunden entscheidet der Zufall.',
     go: 'Los'
   },
   act: {

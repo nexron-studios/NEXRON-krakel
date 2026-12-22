@@ -57,11 +57,13 @@ onMounted(() => start())
     <div class="grid gap-3">
       <p class="flex items-center gap-2 text-base tabular-nums">
         <Timer class="size-5 shrink-0" aria-hidden="true" />
-        <template v-if="!canStart">{{ t('turn.memorize.pick_first') }}</template>
-        <template v-else-if="remaining > 0">
-          {{ t('turn.memorize.countdown', { n: remaining }, remaining) }}
-        </template>
-        <template v-else>{{ t('turn.memorize.done') }}</template>
+        {{
+          t(
+            canStart ? 'turn.memorize.countdown' : 'turn.memorize.pick_first',
+            { n: remaining },
+            remaining
+          )
+        }}
       </p>
       <Button
         class="motion-press h-16 w-full touch-manipulation gap-3 rounded-2xl font-heading text-2xl shadow-md"
