@@ -13,7 +13,7 @@ import type {
   TurnOutcome,
   TurnPhase
 } from '@/types/game.type'
-import { presentationOf, slotAt, START_POSITION } from '@/utils/game/board'
+import { GOAL_POSITION, presentationOf, slotAt, START_POSITION } from '@/utils/game/board'
 import { shuffledIndices } from '@/utils/game/deck'
 import { applyMoves, cardValue, movesFor } from '@/utils/game/moves'
 import {
@@ -72,6 +72,10 @@ interface UndoSnapshot {
 }
 
 const newId = (): string => crypto.randomUUID()
+
+/** Keeps a pawn moved by hand on the board: never behind the start, never in the goal. */
+const onBoard = (position: number): number =>
+  Math.min(GOAL_POSITION - 1, Math.max(START_POSITION, position))
 
 const freeColor = (teams: Team[]): number => {
   const used = new Set(teams.map((team) => team.color))
@@ -435,7 +439,7 @@ export const useGameStore = defineStore(
     }
 
     const restorePositions = (snapshot: UndoSnapshot) => {
-      for (const t of teams.value) t.position = snapshot.positions[t.id] ?? t.position
+      for (const t of teams.value) t.position = onBoard(snapshot.positions[t.id] ?? t.position)
     }
 
     /** Takes back a mis-tapped result; the turn returns to judging with the timer at zero. */
@@ -479,12 +483,41 @@ export const useGameStore = defineStore(
       const snapshot = repeatSnapshot.value
       if (!snapshot || status.value !== 'playing' || turn.value.kind !== firstPhase().kind) return
       for (const t of teams.value) {
-        t.position = snapshot.positions[t.id] ?? t.position
+        t.position = onBoard(snapshot.positions[t.id] ?? t.position)
         t.score = snapshot.scores[t.id] ?? t.score
       }
       undoSnapshot.value = snapshot.undo
       turn.value = snapshot.turn
+      fillSlotFromField()
       repeatSnapshot.value = null
+    }
+
+    /** Off the start field nobody picks a term, so a card still without one takes the field's slot. */
+    const fillSlotFromField = () => {
+      if (turn.value.kind !== 'memorize' || turn.value.slot !== null) return
+      turn.value = { ...turn.value, slot: fieldSlot.value }
+    }
+
+    /**
+     * The TV takes points (rounds) or fields (board) from a team, or gives them back. What undo and
+     * repeat would restore shifts along, or they would cancel the penalty. Points may go below zero;
+     * a pawn never reaches the goal this way.
+     */
+    const adjustTeam = (teamId: string, delta: number) => {
+      const team = teamById.value.get(teamId)
+      if (status.value !== 'playing' || !team) return
+      if (isRounds.value) {
+        team.score += delta
+        if (repeatSnapshot.value) repeatSnapshot.value.scores[teamId]! += delta
+        return
+      }
+      const moved = onBoard(team.position + delta) - team.position
+      team.position += moved
+      // Saved positions may leave the board here and are clamped on restore, so -1 then +1 cancels out.
+      for (const saved of [undoSnapshot.value, repeatSnapshot.value, repeatSnapshot.value?.undo]) {
+        if (saved) saved.positions[teamId]! += moved
+      }
+      fillSlotFromField()
     }
 
     const nextTurn = () => {
@@ -574,6 +607,7 @@ export const useGameStore = defineStore(
       canRepeatTurn,
       repeatTurn,
       undoRepeatTurn,
+      adjustTeam,
       nextTurn,
       endGame,
       ...rounds

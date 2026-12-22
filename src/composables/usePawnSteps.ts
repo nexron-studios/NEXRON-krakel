@@ -10,7 +10,7 @@ const STEP_MS = 280
 
 /**
  * The positions the board shows. A fresh result replays its events field by field; everything
- * else (undo, a reload, a new game) shows the store's positions at once.
+ * else (undo, a reload, a new game, a penalty) shows the store's positions at once.
  */
 export const usePawnSteps = () => {
   const store = useGameStore()
@@ -24,6 +24,11 @@ export const usePawnSteps = () => {
   const knockedTeamIds = ref<string[]>([])
   const isMoving = ref(false)
   let timer: ReturnType<typeof setInterval> | undefined
+  const resultEvents = () => (store.turn.kind === 'result' ? store.turn.events : null)
+  // Undoing a repeated turn brings its old events back; they have been walked already.
+  const playedEvents = new WeakSet<object>()
+  const initialEvents = resultEvents()
+  if (initialEvents) playedEvents.add(initialEvents)
 
   const positionKey = computed(() => JSON.stringify(storePositions()))
 
@@ -35,12 +40,14 @@ export const usePawnSteps = () => {
   const play = (final: Record<string, number>) => {
     stop()
     knockedTeamIds.value = []
-    const turn = store.turn
-    if (turn.kind !== 'result' || turn.events.length === 0 || reducedMotion.value === 'reduce') {
+    const events = resultEvents()
+    const isFresh = events !== null && events.length > 0 && !playedEvents.has(events)
+    if (events) playedEvents.add(events)
+    if (!isFresh || reducedMotion.value === 'reduce') {
       positions.value = final
       return
     }
-    const { start, frames } = pawnFrames(final, turn.events)
+    const { start, frames } = pawnFrames(final, events)
     positions.value = start
     isMoving.value = true
     let index = 0

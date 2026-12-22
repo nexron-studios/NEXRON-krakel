@@ -21,16 +21,16 @@ board of 48 fields, card stacks worth 3, 4 and 5 fields, open rounds where every
 knocking pawns back, and a variant for exactly three players. The terms are our own: 450 cards
 with six terms each. Activity is a trademark of Piatnik; Krake is not affiliated with it.
 
-|                                        |                                                                                         |
-| -------------------------------------- | --------------------------------------------------------------------------------------- |
-| 👥 **Teams**                           | 2 to 4 teams with names. Add, rename and move players, even mid-game.                   |
-| 🎴 **Cards**                           | 2,700 terms in three difficulty stacks, one red open-round term per card.               |
-| 🙈 **Secret terms on a shared screen** | The term shows only while the presenter holds the button.                               |
-| ✏️ **Drawing pad**                     | Draw with mouse or touch, with eraser and undo.                                         |
-| ⏳ **Sand timer**                      | 60 seconds by default, with sound, pause and a 10-second memorize phase.                |
-| 💾 **Saved**                           | The game survives a reload; a mis-tapped result can be undone.                          |
-| 📱 **Phones**                          | Players join over the home Wi-Fi; the presenter sees the term and draws on their phone. |
-| 🏁 **Rounds mode**                     | As many terms as you can in the time, one point each; explain, mime, then draw.         |
+|                                        |                                                                                                                        |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 👥 **Teams**                           | 2 to 4 teams with names. Add, rename and move players, even mid-game. The TV's admin menu takes points or fields back. |
+| 🎴 **Cards**                           | 2,700 terms in three difficulty stacks, one red open-round term per card.                                              |
+| 🙈 **Secret terms on a shared screen** | The term shows only while the presenter holds the button.                                                              |
+| ✏️ **Drawing pad**                     | Draw with mouse or touch, with eraser and undo.                                                                        |
+| ⏳ **Sand timer**                      | 60 seconds by default, with sound, pause and a 10-second memorize phase.                                               |
+| 💾 **Saved**                           | The game survives a reload; a mis-tapped result can be undone.                                                         |
+| 📱 **Phones**                          | Players join over the home Wi-Fi; the presenter sees the term and draws on their phone.                                |
+| 🏁 **Rounds mode**                     | As many terms as you can in the time, one point each; explain, mime, then draw.                                        |
 
 ## Play
 

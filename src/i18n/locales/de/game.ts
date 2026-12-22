@@ -7,10 +7,11 @@ export default {
   at_goal: 'im Ziel',
   presenting: 'stellt dar',
   menu: 'Menü',
-  edit_teams: 'Teams bearbeiten',
+  admin: 'Admin',
+  admin_hint:
+    'Zieht einem Team etwas ab, nehmt Leute raus oder schiebt sie in ein anderes Team. Geht nur an diesem Bildschirm.',
   repeat_turn: 'Zug wiederholen',
   turn_repeated: 'Der Zug fängt von vorn an. Nichts davon zählt.',
-  edit_teams_hint: 'Holt Leute dazu, benennt sie um oder schiebt sie in ein anderes Team.',
   rules: 'Regeln',
   sound: 'Ton',
   music: 'Musik',

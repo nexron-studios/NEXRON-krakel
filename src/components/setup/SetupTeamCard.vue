@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRightLeft, Plus, Trash2, UserMinus, UserPlus } from '@lucide/vue'
+import { ArrowRightLeft, Minus, Plus, Trash2, UserMinus, UserPlus } from '@lucide/vue'
 import { computed, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { useLanHost } from '@/composables/useLanHost'
 import { MIN_TEAMS, useGameStore } from '@/stores/game'
 import type { Player, Team } from '@/types/game.type'
+import { GOAL_POSITION, START_POSITION } from '@/utils/game/board'
 
 const { team, movingPlayerId } = defineProps<{ team: Team; movingPlayerId: string | null }>()
 
@@ -30,6 +31,23 @@ const { connectedPlayerIds } = useLanHost()
 const players = computed(() => team.playerIds.flatMap((id) => store.playerById.get(id) ?? []))
 const otherTeams = computed(() => store.teams.filter((other) => other.id !== team.id))
 const canRemoveTeam = computed(() => store.status === 'setup' && store.teams.length > MIN_TEAMS)
+const standing = computed(() =>
+  store.isRounds
+    ? {
+        text: t('global.points', team.score),
+        takeKey: 'setup.take_point',
+        giveKey: 'setup.give_point',
+        canTake: true,
+        canGive: true
+      }
+    : {
+        text: t('global.fields', team.position),
+        takeKey: 'setup.take_field',
+        giveKey: 'setup.give_field',
+        canTake: team.position > START_POSITION,
+        canGive: team.position < GOAL_POSITION - 1
+      }
+)
 
 const addPlayer = () => {
   if (!store.addPlayer(team.id, newName.value)) return
@@ -76,6 +94,27 @@ const removePlayer = (player: Player) => {
         @click="emit('remove')"
       />
     </header>
+
+    <div
+      v-if="store.status === 'playing'"
+      class="flex items-center justify-between gap-2 rounded-xl border-2 p-1"
+    >
+      <SetupIconButton
+        :icon="Minus"
+        :label="t(standing.takeKey, { team: team.name })"
+        :disabled="!standing.canTake"
+        @click="store.adjustTeam(team.id, -1)"
+      />
+      <p class="font-heading text-xl font-semibold tabular-nums" aria-live="polite">
+        {{ standing.text }}
+      </p>
+      <SetupIconButton
+        :icon="Plus"
+        :label="t(standing.giveKey, { team: team.name })"
+        :disabled="!standing.canGive"
+        @click="store.adjustTeam(team.id, 1)"
+      />
+    </div>
 
     <TransitionGroup
       tag="ul"

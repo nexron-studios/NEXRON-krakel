@@ -83,6 +83,18 @@ describe('rounds mode', () => {
     expect(store.teams[0]!.score).toBe(1)
   })
 
+  it('should keep a point penalty when a repeated turn is brought back', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.guessTerm()
+    store.endRound()
+    store.repeatTurn()
+    store.adjustTeam(store.teams[0]!.id, -1)
+    expect(store.teams[0]!.score).toBe(-1)
+    store.undoRepeatTurn()
+    expect(store.teams[0]!.score).toBe(0)
+  })
+
   it('should end a turn before the time is up', () => {
     const store = startRoundsGame()
     store.startRound()
