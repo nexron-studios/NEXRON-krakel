@@ -4,6 +4,7 @@ import type { GameSnapshot } from '@/types/lan.type'
 import type { PlayRole, TermAccess } from '@/types/play.type'
 import { presentationOf, slotAt } from '@/utils/game/board'
 import { cardValue } from '@/utils/game/moves'
+import { roundIndexOf, roundPresentation, termOf } from '@/utils/game/rounds'
 
 /** Exactly three people, one per team: the rules' three-player variant. */
 const SOLO_PLAYER_COUNT = 3
@@ -25,6 +26,9 @@ export interface PlayTurn {
   isOpenRound: boolean
   /** Fields a guessed term is worth. */
   value: number
+  isRounds: boolean
+  /** Rounds mode: 0 for the first round. */
+  roundIndex: number
 }
 
 const isSoloGame = (game: GameSnapshot): boolean =>
@@ -63,12 +67,14 @@ export const playTurnOf = (game: GameSnapshot, playerId: string): PlayTurn => {
   const activeTeam = game.teams[game.activeTeamIndex] ?? null
   const myTeam = game.teams.find((team) => team.playerIds.includes(playerId)) ?? null
   const presenter = presenterOf(game, activeTeam)
+  const isRounds = game.settings.mode === 'rounds'
+  const roundIndex = roundIndexOf(game.turnCount, game.teams.length)
   const isSolo = isSoloGame(game)
   const turn = game.turn
-  const card =
-    turn.kind === 'chooseStack' ? null : (DECKS[turn.card.stack][turn.card.index] ?? null)
-  const slot = turn.kind === 'chooseStack' ? null : turn.slot
-  const isOpenRound = isSolo || (card !== null && slot === card.open)
+  const card = 'card' in turn ? (DECKS[turn.card.stack][turn.card.index] ?? null) : null
+  const slot = 'slot' in turn ? turn.slot : null
+  const isOpenRound = !isRounds && (isSolo || (card !== null && slot === card.open))
+  const boardTerm = card && slot !== null ? card.terms[slot] : null
   const role = roleOf(playerId, myTeam, activeTeam, presenter, isOpenRound)
   return {
     activeTeam,
@@ -79,10 +85,16 @@ export const playTurnOf = (game: GameSnapshot, playerId: string): PlayTurn => {
     card,
     slot,
     fieldSlot: activeTeam ? slotAt(activeTeam.position) : null,
-    term: card && slot !== null ? card.terms[slot] : null,
+    term: turn.kind === 'roundAct' ? termOf(turn.term) : boardTerm,
     termAccess: TERM_ACCESS[role],
-    presentation: slot === null ? null : presentationOf(slot),
+    presentation: isRounds
+      ? roundPresentation(roundIndex)
+      : slot === null
+        ? null
+        : presentationOf(slot),
     isOpenRound,
-    value: turn.kind === 'chooseStack' ? 0 : cardValue(turn.card.stack, game.settings.valueOffset)
+    value: 'card' in turn ? cardValue(turn.card.stack, game.settings.valueOffset) : 0,
+    isRounds,
+    roundIndex
   }
 }

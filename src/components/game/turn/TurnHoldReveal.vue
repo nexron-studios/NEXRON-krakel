@@ -66,6 +66,7 @@ useEventListener(document, 'visibilitychange', cover)
 <template>
   <button
     type="button"
+    data-turn-keys
     class="motion-press grid w-full touch-none place-items-center rounded-2xl border-2 p-4 text-center select-none [-webkit-touch-callout:none] focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:outline-hidden"
     :class="[
       isCompact ? 'min-h-28' : 'min-h-56',

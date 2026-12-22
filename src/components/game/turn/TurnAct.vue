@@ -14,13 +14,7 @@ import { Button } from '@/components/ui/button'
 import { useLanHost } from '@/composables/useLanHost'
 import { useTurnTimer } from '@/composables/useTurnTimer'
 import { useGameStore } from '@/stores/game'
-
-// Narrow: timer, pad, controls stacked. Wide: the pad on the left, timer and controls beside it.
-const DRAW_LAYOUT =
-  "grid-rows-[auto_minmax(24rem,1fr)_auto] [grid-template-areas:'timer'_'pad'_'rest'] @4xl:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] @4xl:grid-rows-[auto_1fr] @4xl:[grid-template-areas:'pad_timer'_'pad_rest']"
-
-// Wide enough: the timer on the left, reveal and judging beside it, so nothing needs scrolling.
-const PLAY_LAYOUT = '@2xl:grid-cols-[minmax(14rem,18rem)_minmax(0,1fr)] @2xl:items-start'
+import { DRAW_LAYOUT, PLAY_LAYOUT } from '@/utils/game/turnLayout'
 
 const isShaking = ref(false)
 

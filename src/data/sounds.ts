@@ -1,4 +1,4 @@
-import type { TurnOutcome } from '@/types/game.type'
+import type { TurnOutcome, TurnPhase } from '@/types/game.type'
 import type { Sound, SoundVoice } from '@/types/sound.type'
 
 // Toy-box sounds: xylophone, slide whistle, boing, party horn, kazoo. All synthesized, no files.
@@ -151,6 +151,10 @@ export const SOUNDS = {
     ...mallet(C7, 0.24),
     ...sparkle(0.42)
   ],
+  /** Rounds mode, a term guessed: two quick mallet notes up. Short, it comes every few seconds. */
+  ding: [...mallet(E6, 0, 0.18), ...mallet(C7, 0.07, 0.16)],
+  /** Rounds mode, a term skipped: a quick swish of air, falling. */
+  swish: [{ wave: 'noise', frequency: 3200, to: 700, start: 0, duration: 0.16, volume: 0.45 }],
   /** Not guessed: the sad trombone, wah wah wah waaah. */
   missed: [
     kazoo(392, 0, 0.32),
@@ -229,3 +233,16 @@ export const soundForOutcome = (outcome: TurnOutcome): Sound => {
     }
   }
 }
+
+type RoundAct = Extract<TurnPhase, { kind: 'roundAct' }>
+
+/** Rounds mode: a ding for each guessed term, a swish for each skipped one, else silence. */
+export const soundForRoundStep = (previous: RoundAct, next: RoundAct): Sound | null => {
+  if (next.guessed.length > previous.guessed.length) return SOUNDS.ding
+  if (next.skipped.length > previous.skipped.length) return SOUNDS.swish
+  return null
+}
+
+/** Rounds mode, the tally: a cheer when anything was guessed, the sad trombone for nothing. */
+export const soundForRoundResult = (guessedCount: number): Sound =>
+  guessedCount > 0 ? SOUNDS.yay : SOUNDS.missed

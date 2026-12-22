@@ -16,6 +16,15 @@ import type {
 import { presentationOf, slotAt, START_POSITION } from '@/utils/game/board'
 import { shuffledIndices } from '@/utils/game/deck'
 import { applyMoves, cardValue, movesFor } from '@/utils/game/moves'
+import {
+  DEFAULT_ROUND_COUNT,
+  isGameOver,
+  roundIndexOf,
+  roundPresentation,
+  roundWinnerId,
+  termOf
+} from '@/utils/game/rounds'
+import { createRoundActions } from './gameRounds'
 
 export const MIN_TEAMS = 2
 /** Four pawns in the box. */
@@ -30,7 +39,9 @@ export const DEFAULT_SETTINGS: Settings = {
   turnSeconds: 60,
   memorizeSeconds: 10,
   valueOffset: 0,
-  isSoundOn: true
+  isSoundOn: true,
+  mode: 'board',
+  roundCount: DEFAULT_ROUND_COUNT
 }
 
 export interface SetupProblem {
@@ -60,7 +71,8 @@ const makeTeam = (teams: Team[], name?: string): Team => {
     color,
     playerIds: [],
     position: START_POSITION,
-    presenterIndex: 0
+    presenterIndex: 0,
+    score: 0
   }
 }
 
@@ -92,6 +104,9 @@ export const useGameStore = defineStore(
         teams.value.length === SOLO_PLAYER_COUNT &&
         teams.value.every((team) => team.playerIds.length === 1)
     )
+    const isRounds = computed(() => settings.value.mode === 'rounds')
+    /** Rounds mode: 0 for the first round, which every team plays once. */
+    const roundIndex = computed(() => roundIndexOf(turnCount.value, teams.value.length))
     const activeTeam = computed<Team | null>(() => teams.value[activeTeamIndex.value] ?? null)
     const presenter = computed<Player | null>(() => {
       const team = activeTeam.value
@@ -100,37 +115,40 @@ export const useGameStore = defineStore(
       return playerById.value.get(id) ?? null
     })
     const currentCard = computed<Card | null>(() => {
-      if (turn.value.kind === 'chooseStack') return null
+      if (!('card' in turn.value)) return null
       return DECKS[turn.value.card.stack][turn.value.card.index] ?? null
     })
     const currentStack = computed<StackValue | null>(() =>
-      turn.value.kind === 'chooseStack' ? null : turn.value.card.stack
+      'card' in turn.value ? turn.value.card.stack : null
     )
-    const currentSlot = computed<Slot | null>(() =>
-      turn.value.kind === 'chooseStack' ? null : turn.value.slot
-    )
+    const currentSlot = computed<Slot | null>(() => ('slot' in turn.value ? turn.value.slot : null))
     /** The slot the board asks for; null on the start field, where the presenter picks freely. */
     const fieldSlot = computed<Slot | null>(() =>
       activeTeam.value ? slotAt(activeTeam.value.position) : null
     )
     const currentTerm = computed<string | null>(() => {
+      if (turn.value.kind === 'roundAct') return termOf(turn.value.term)
       if (!currentCard.value || currentSlot.value === null) return null
       return currentCard.value.terms[currentSlot.value]
     })
-    const currentPresentation = computed(() =>
-      currentSlot.value === null ? null : presentationOf(currentSlot.value)
-    )
+    const currentPresentation = computed(() => {
+      if (isRounds.value) return roundPresentation(roundIndex.value)
+      return currentSlot.value === null ? null : presentationOf(currentSlot.value)
+    })
     /** Three-player games play every term as an open round. */
     const isOpenRound = computed(
       () =>
-        isSolo.value || (currentCard.value !== null && currentSlot.value === currentCard.value.open)
+        !isRounds.value &&
+        (isSolo.value ||
+          (currentCard.value !== null && currentSlot.value === currentCard.value.open))
     )
     const currentValue = computed(() =>
       currentStack.value === null ? 0 : cardValue(currentStack.value, settings.value.valueOffset)
     )
 
     const setupProblems = computed<SetupProblem[]>(() => {
-      if (isSolo.value) return []
+      // The three-player variant has no teams to guess for each other in the rounds mode.
+      if (isSolo.value && !isRounds.value) return []
       const problems: SetupProblem[] = []
       if (teams.value.length < MIN_TEAMS) problems.push({ key: 'setup.problem_teams' })
       for (const team of teams.value) {
@@ -266,16 +284,22 @@ export const useGameStore = defineStore(
     }
 
     const updateSettings = (patch: Partial<Settings>) => {
-      settings.value = { ...settings.value, ...patch }
+      // The mode and the number of rounds shape a running game, so they only change in setup.
+      const locked = { mode: settings.value.mode, roundCount: settings.value.roundCount }
+      settings.value = { ...settings.value, ...patch, ...(status.value === 'setup' ? {} : locked) }
     }
 
     // The game.
+
+    const firstPhase = (): TurnPhase =>
+      isRounds.value ? { kind: 'roundReady' } : { kind: 'chooseStack' }
 
     const startGame = (startTeamId?: string) => {
       if (!canStart.value) return
       for (const team of teams.value) {
         team.position = START_POSITION
         team.presenterIndex = 0
+        team.score = 0
       }
       const chosen = teams.value.findIndex((team) => team.id === startTeamId)
       activeTeamIndex.value = chosen >= 0 ? chosen : Math.floor(Math.random() * teams.value.length)
@@ -283,14 +307,14 @@ export const useGameStore = defineStore(
       winnerId.value = null
       undoSnapshot.value = null
       turnCount.value = 0
-      turn.value = { kind: 'chooseStack' }
+      turn.value = firstPhase()
       status.value = 'playing'
     }
 
     /** "Das Team, das das Spiel eröffnet, bestimmt einen Spieler als ersten Darsteller." */
     const setPresenter = (playerId: string) => {
       const team = activeTeam.value
-      if (!team || turn.value.kind !== 'chooseStack') return
+      if (!team || (turn.value.kind !== 'chooseStack' && turn.value.kind !== 'roundReady')) return
       const index = team.playerIds.indexOf(playerId)
       if (index >= 0) team.presenterIndex = index
     }
@@ -328,17 +352,18 @@ export const useGameStore = defineStore(
     }
 
     const pauseTimer = () => {
-      if (turn.value.kind !== 'act' || turn.value.endsAt === null) return
-      turn.value = {
-        ...turn.value,
-        endsAt: null,
-        remainingMs: Math.max(0, turn.value.endsAt - Date.now())
-      }
+      const phase = turn.value
+      if (phase.kind !== 'act' && phase.kind !== 'roundAct') return
+      // A clock already at zero stays running, so the turn can still end on the next answer.
+      if (phase.endsAt === null || phase.endsAt <= Date.now()) return
+      turn.value = { ...phase, endsAt: null, remainingMs: Math.max(0, phase.endsAt - Date.now()) }
     }
 
     const resumeTimer = () => {
-      if (turn.value.kind !== 'act' || turn.value.endsAt !== null) return
-      turn.value = { ...turn.value, endsAt: Date.now() + turn.value.remainingMs }
+      const phase = turn.value
+      if (phase.kind !== 'act' && phase.kind !== 'roundAct') return
+      if (phase.endsAt !== null) return
+      turn.value = { ...phase, endsAt: Date.now() + phase.remainingMs }
     }
 
     /** The outcomes the judge offers: solo, open round or a normal turn each have their own. */
@@ -403,18 +428,30 @@ export const useGameStore = defineStore(
 
     const nextTurn = () => {
       const team = activeTeam.value
-      if (status.value !== 'playing' || turn.value.kind !== 'result' || !team) return
-      team.presenterIndex = (team.presenterIndex + 1) % team.playerIds.length
-      activeTeamIndex.value = (activeTeamIndex.value + 1) % teams.value.length
+      const isDone = turn.value.kind === 'result' || turn.value.kind === 'roundResult'
+      if (status.value !== 'playing' || !isDone || !team) return
       undoSnapshot.value = null
       turnCount.value++
-      turn.value = { kind: 'chooseStack' }
+      // The last tally stays behind the final ranking, so the turn does not move on to a team.
+      if (
+        isRounds.value &&
+        isGameOver(turnCount.value, teams.value.length, settings.value.roundCount)
+      ) {
+        winnerId.value = roundWinnerId(teams.value)
+        status.value = 'won'
+        return
+      }
+      team.presenterIndex = (team.presenterIndex + 1) % team.playerIds.length
+      activeTeamIndex.value = (activeTeamIndex.value + 1) % teams.value.length
+      turn.value = firstPhase()
     }
+
+    const rounds = createRoundActions({ status, turn, settings, activeTeam, roundIndex, drawCard })
 
     /** Back to the setup screen; teams and players stay, the board resets on the next start. */
     const endGame = () => {
       status.value = 'setup'
-      turn.value = { kind: 'chooseStack' }
+      turn.value = firstPhase()
       winnerId.value = null
       undoSnapshot.value = null
     }
@@ -433,6 +470,8 @@ export const useGameStore = defineStore(
       playerById,
       teamById,
       isSolo,
+      isRounds,
+      roundIndex,
       activeTeam,
       presenter,
       currentCard,
@@ -470,11 +509,17 @@ export const useGameStore = defineStore(
       resolveTurn,
       undoLastTurn,
       nextTurn,
-      endGame
+      endGame,
+      ...rounds
     }
   },
   {
     persist: {
+      // Games saved before the rounds mode lack its settings and the team scores.
+      afterHydrate: ({ store }) => {
+        store.settings = { ...DEFAULT_SETTINGS, ...store.settings }
+        for (const team of store.teams) team.score ??= 0
+      },
       pick: [
         'players',
         'teams',

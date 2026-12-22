@@ -3,6 +3,7 @@ import game from '@/i18n/locales/de/game'
 import global from '@/i18n/locales/de/global'
 import lan from '@/i18n/locales/de/lan'
 import play from '@/i18n/locales/de/play'
+import rounds from '@/i18n/locales/de/rounds'
 import rules from '@/i18n/locales/de/rules'
 import setup from '@/i18n/locales/de/setup'
 import turn from '@/i18n/locales/de/turn'
@@ -20,6 +21,7 @@ export default {
   rules,
   game,
   turn,
+  rounds,
   draw,
   lan,
   play

@@ -19,7 +19,9 @@ const titleId = useId()
 
 const isSetup = computed(() => store.status === 'setup')
 const canOfferSolo = computed(
-  () => isSetup.value && store.players.length === SOLO_PLAYER_COUNT && !store.isSolo
+  // The rounds mode has no every-one-for-themselves variant: a team guesses for its presenter.
+  () =>
+    isSetup.value && !store.isRounds && store.players.length === SOLO_PLAYER_COUNT && !store.isSolo
 )
 
 // The player travels to the other team as a shared element (View Transitions). Meanwhile the

@@ -1,0 +1,103 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useGameStore } from '../game'
+
+/** Anna and Ben against Cem and Dana, two rounds, Anna's team starts. */
+const startRoundsGame = () => {
+  const store = useGameStore()
+  store.ensureDefaultTeams()
+  const [a, b] = store.teams
+  store.addPlayer(a!.id, 'Anna')
+  store.addPlayer(a!.id, 'Ben')
+  store.addPlayer(b!.id, 'Cem')
+  store.addPlayer(b!.id, 'Dana')
+  store.updateSettings({ mode: 'rounds', roundCount: 2 })
+  store.startGame(a!.id)
+  return store
+}
+
+describe('rounds mode', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.useFakeTimers()
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('should score one point per guessed term and none for skipped ones', () => {
+    const store = startRoundsGame()
+    expect(store.turn.kind).toBe('roundReady')
+    store.startRound()
+    store.guessTerm()
+    store.skipTerm()
+    store.guessTerm()
+    store.endRound()
+    expect(store.turn.kind).toBe('roundResult')
+    expect(store.teams[0]!.score).toBe(2)
+  })
+
+  it('should count the last answer after the time ran out and then end the turn', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    vi.advanceTimersByTime(store.settings.turnSeconds * 1000)
+    store.guessTerm()
+    expect(store.turn.kind).toBe('roundResult')
+    expect(store.teams[0]!.score).toBe(1)
+  })
+
+  it('should still end the turn on the next answer after a pause at zero', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    vi.advanceTimersByTime(store.settings.turnSeconds * 1000)
+    store.pauseTimer()
+    store.guessTerm()
+    expect(store.turn.kind).toBe('roundResult')
+  })
+
+  it('should ignore a late start command once the game is back in setup', () => {
+    const store = startRoundsGame()
+    store.endGame()
+    store.startRound()
+    expect(store.turn.kind).toBe('roundReady')
+  })
+
+  it('should fix a mis-tap on the tally', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.guessTerm()
+    store.endRound()
+    store.toggleRoundTerm('guessed', 0)
+    expect(store.teams[0]!.score).toBe(0)
+    store.toggleRoundTerm('skipped', 0)
+    expect(store.teams[0]!.score).toBe(1)
+  })
+
+  it('should explain in the first round and mime in the second', () => {
+    const store = startRoundsGame()
+    expect(store.currentPresentation).toBe('explain')
+    for (let turn = 0; turn < 2; turn++) {
+      store.startRound()
+      store.endRound()
+      store.nextTurn()
+    }
+    expect(store.currentPresentation).toBe('mime')
+  })
+
+  it('should end after every team played every round and crown the top scorer', () => {
+    const store = startRoundsGame()
+    for (let turn = 0; turn < 4; turn++) {
+      store.startRound()
+      if (store.activeTeamIndex === 1) store.guessTerm()
+      store.endRound()
+      store.nextTurn()
+    }
+    expect(store.status).toBe('won')
+    expect(store.winnerId).toBe(store.teams[1]!.id)
+  })
+
+  it('should keep the mode while a game runs', () => {
+    const store = startRoundsGame()
+    store.updateSettings({ mode: 'board', turnSeconds: 90 })
+    expect(store.settings.mode).toBe('rounds')
+    expect(store.settings.turnSeconds).toBe(90)
+  })
+})

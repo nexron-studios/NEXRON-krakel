@@ -86,8 +86,11 @@ const [useProvideLanHost, useInjectedLanHost] = createInjectionState(() => {
   })
 
   watchThrottled(snapshot, sendState, { deep: true, throttle: SEND_THROTTLE_MS })
-  // A new turn or game starts with an empty sheet.
-  watch([() => store.turnCount, () => store.status], () => (sharedStrokes.value = []))
+  // A new turn or game starts with an empty sheet, and so does every term the rounds mode deals.
+  const dealtTerms = computed(() =>
+    store.turn.kind === 'roundAct' ? store.turn.guessed.length + store.turn.skipped.length : 0
+  )
+  watch([() => store.turnCount, () => store.status, dealtTerms], () => (sharedStrokes.value = []))
   watch(
     isHostPage,
     (isHost) => {

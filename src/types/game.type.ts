@@ -21,6 +21,15 @@ export interface CardRef {
   index: number
 }
 
+/** One term of a card, as the rounds mode deals them one after another. */
+export interface TermRef extends CardRef {
+  slot: Slot
+}
+
+/** `board` follows the Activity rules; `rounds` scores as many terms as a team gets in the time. */
+export const gameModeList = ['board', 'rounds'] as const
+export type GameMode = (typeof gameModeList)[number]
+
 export interface Player {
   id: string
   name: string
@@ -36,6 +45,8 @@ export interface Team {
   position: number
   /** Index into `playerIds` of the next presenter of this team. */
   presenterIndex: number
+  /** Points in the rounds mode. */
+  score: number
 }
 
 export interface Settings {
@@ -44,6 +55,9 @@ export interface Settings {
   /** House rule from the rulebook: card values raised or lowered by up to 2. */
   valueOffset: number
   isSoundOn: boolean
+  mode: GameMode
+  /** Rounds mode: every team presents once per round. */
+  roundCount: number
 }
 
 export const gameStatusList = ['setup', 'playing', 'won'] as const
@@ -72,3 +86,14 @@ export type TurnPhase =
   /** `endsAt` is null while paused; `remainingMs` then holds the time left. */
   | { kind: 'act'; card: CardRef; slot: Slot; endsAt: number | null; remainingMs: number }
   | { kind: 'result'; card: CardRef; slot: Slot; outcome: TurnOutcome; events: MoveEvent[] }
+  // Rounds mode: get ready, then as many terms as possible in the time, then the tally.
+  | { kind: 'roundReady' }
+  | {
+      kind: 'roundAct'
+      term: TermRef
+      guessed: TermRef[]
+      skipped: TermRef[]
+      endsAt: number | null
+      remainingMs: number
+    }
+  | { kind: 'roundResult'; guessed: TermRef[]; skipped: TermRef[] }

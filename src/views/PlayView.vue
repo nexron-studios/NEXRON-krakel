@@ -6,6 +6,9 @@ import KrkEmpty from '@/components/common/KrkEmpty.vue'
 import PlayHeader from '@/components/play/PlayHeader.vue'
 import PlayJoinForm from '@/components/play/PlayJoinForm.vue'
 import PlayPresenter from '@/components/play/PlayPresenter.vue'
+import PlayRoundPresenter from '@/components/play/PlayRoundPresenter.vue'
+import PlayRoundStandings from '@/components/play/PlayRoundStandings.vue'
+import PlayRoundWatch from '@/components/play/PlayRoundWatch.vue'
 import PlayTeams from '@/components/play/PlayTeams.vue'
 import PlayWatch from '@/components/play/PlayWatch.vue'
 import { Button } from '@/components/ui/button'
@@ -16,7 +19,15 @@ import type { TurnPhase } from '@/types/game.type'
 import type { PlayAction } from '@/types/play.type'
 import { playTurnOf } from '@/utils/play/turn'
 
-const PHASE_ORDER: TurnPhase['kind'][] = ['chooseStack', 'memorize', 'act', 'result']
+const PHASE_ORDER: TurnPhase['kind'][] = [
+  'chooseStack',
+  'memorize',
+  'act',
+  'result',
+  'roundReady',
+  'roundAct',
+  'roundResult'
+]
 
 /** 1 = a step forward (enters from the right), -1 = back by undo. */
 const direction = ref(1)
@@ -121,6 +132,12 @@ usePlayAttention(isPresenter)
         <PlayTeams :teams="game.teams" :players="game.players" :player-id="identity.id" />
       </div>
 
+      <PlayRoundStandings
+        v-else-if="game.status === 'won' && turn.isRounds"
+        :teams="game.teams"
+        :winner-id="game.winnerId"
+      />
+
       <KrkEmpty
         v-else-if="game.status === 'won'"
         :icon="Trophy"
@@ -136,8 +153,24 @@ usePlayAttention(isPresenter)
         :style="{ '--tab-direction': direction }"
       >
         <Transition name="tab-slide" mode="out-in">
+          <PlayRoundPresenter
+            v-if="turn.isRounds && turn.role === 'presenter'"
+            :key="step"
+            :game
+            :turn
+            :clock-offset-ms="clockOffsetMs"
+            @act="act"
+          />
+          <PlayRoundWatch
+            v-else-if="turn.isRounds"
+            :key="-step - 1"
+            :game
+            :turn
+            :clock-offset-ms="clockOffsetMs"
+            @act="act"
+          />
           <PlayPresenter
-            v-if="turn.role === 'presenter'"
+            v-else-if="turn.role === 'presenter'"
             :key="step"
             :game
             :turn
@@ -159,6 +192,7 @@ usePlayAttention(isPresenter)
           :player-id="identity.id"
           :active-team-id="turn.activeTeam?.id ?? null"
           is-playing
+          :is-rounds="turn.isRounds"
         />
       </div>
     </template>

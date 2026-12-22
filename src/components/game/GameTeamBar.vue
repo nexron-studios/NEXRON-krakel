@@ -8,6 +8,7 @@ import LanPhoneMark from '@/components/lan/LanPhoneMark.vue'
 import { useLanHost } from '@/composables/useLanHost'
 import { cn } from '@/lib/utils'
 import { useGameStore } from '@/stores/game'
+import type { Team } from '@/types/game.type'
 import { GOAL_POSITION } from '@/utils/game/board'
 import { TEAM_BG_CLASS, TEAM_RING_CLASS } from '@/utils/game/colorClass'
 
@@ -19,7 +20,8 @@ const { positions } = defineProps<{
 const isWide = useMediaQuery('(min-width: 1024px)')
 const { t } = useI18n()
 const store = useGameStore()
-const { teams, activeTeam, activeTeamIndex, presenter, isSolo, playerById } = storeToRefs(store)
+const { teams, activeTeam, activeTeamIndex, presenter, isSolo, isRounds, playerById } =
+  storeToRefs(store)
 const { connectedPlayerIds } = useLanHost()
 
 const columns = computed(() =>
@@ -37,6 +39,13 @@ const isPresenting = (teamId: string, playerId: string): boolean =>
 
 const fieldsLeft = (teamId: string, fallback: number): number =>
   GOAL_POSITION - (positions[teamId] ?? fallback)
+
+/** Points in the rounds mode, the way to the goal on the board. */
+const standing = (team: Team): string => {
+  if (isRounds.value) return t('global.points', team.score)
+  const left = fieldsLeft(team.id, team.position)
+  return left === 0 ? t('game.at_goal') : t('game.fields_left', left)
+}
 </script>
 
 <!-- One marker card glides to the active team on the spring instead of each card lighting up. -->
@@ -86,11 +95,7 @@ const fieldsLeft = (teamId: string, fallback: number): number =>
         <span
           class="col-start-2 text-sm font-semibold text-muted-foreground tabular-nums lg:text-lg"
         >
-          {{
-            fieldsLeft(team.id, team.position) === 0
-              ? t('game.at_goal')
-              : t('game.fields_left', fieldsLeft(team.id, team.position))
-          }}
+          {{ standing(team) }}
         </span>
       </div>
 

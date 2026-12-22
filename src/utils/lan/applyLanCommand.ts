@@ -1,4 +1,5 @@
 import type { useGameStore } from '@/stores/game'
+import type { TurnPhase } from '@/types/game.type'
 import type { LanCommand, SharedStroke } from '@/types/lan.type'
 
 /** The part of the game store a phone may reach; the store's own checks still apply. */
@@ -19,7 +20,13 @@ export type LanGame = Pick<
   | 'resolveTurn'
   | 'nextTurn'
   | 'undoLastTurn'
+  | 'startRound'
+  | 'guessTerm'
+  | 'skipTerm'
+  | 'endRound'
 >
+
+const isDrawingTurn = (kind: TurnPhase['kind']): boolean => kind === 'act' || kind === 'roundAct'
 
 /**
  * Runs a phone's command on the TV. The relay guarantees `playerId` is the sender, so renaming and
@@ -40,11 +47,12 @@ export const applyLanCommand = (
       return
     case 'switchTeam':
       // Leaving mid-turn would hand the running turn to the next teammate.
-      if (isPresenter && game.turn.kind !== 'chooseStack') return
+      if (isPresenter && game.turn.kind !== 'chooseStack' && game.turn.kind !== 'roundReady') return
       game.movePlayer(command.playerId, command.teamId)
       return
     case 'claimPresenter':
-      // The store allows it only while choosing the stack and only within the active team.
+      // The store allows it only before the turn starts (choosing the stack or getting ready for a
+      // rounds turn) and only within the active team.
       game.setPresenter(command.playerId)
       return
     case 'chooseStack':
@@ -72,9 +80,21 @@ export const applyLanCommand = (
       if (isPresenter) game.undoLastTurn()
       return
     case 'drawing':
-      if (isPresenter && game.turn.kind === 'act' && game.currentPresentation === 'draw') {
+      if (isDrawingTurn(game.turn.kind) && isPresenter && game.currentPresentation === 'draw') {
         setSharedStrokes(command.strokes)
       }
+      return
+    case 'startRound':
+      if (isPresenter) game.startRound()
+      return
+    case 'guessTerm':
+      if (isPresenter) game.guessTerm()
+      return
+    case 'skipTerm':
+      if (isPresenter) game.skipTerm()
+      return
+    case 'endRound':
+      if (isPresenter) game.endRound()
       return
     default: {
       const unhandled: never = command

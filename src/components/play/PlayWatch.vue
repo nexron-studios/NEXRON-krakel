@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Hourglass, Megaphone } from '@lucide/vue'
+import { Hourglass } from '@lucide/vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TurnHoldReveal from '@/components/game/turn/TurnHoldReveal.vue'
@@ -8,8 +8,8 @@ import TurnPresentationBadge from '@/components/game/turn/TurnPresentationBadge.
 import TurnResultSummary from '@/components/game/turn/TurnResultSummary.vue'
 import TurnTermCard from '@/components/game/turn/TurnTermCard.vue'
 import TurnTimerRing from '@/components/game/turn/TurnTimerRing.vue'
+import PlayClaim from '@/components/play/PlayClaim.vue'
 import PlayTurnHeader from '@/components/play/PlayTurnHeader.vue'
-import { Button } from '@/components/ui/button'
 import { usePlayTimer } from '@/composables/usePlayTimer'
 import type { GameSnapshot } from '@/types/lan.type'
 import type { PlayAction } from '@/types/play.type'
@@ -72,19 +72,10 @@ const statusLine = computed(() => {
       {{ statusLine }}
     </p>
 
-    <div
+    <PlayClaim
       v-if="phase === 'chooseStack' && turn.role === 'teammate'"
-      class="grid gap-3 rounded-2xl bg-accent px-4 py-4 text-accent-foreground"
-    >
-      <p class="text-base">{{ t('play.watch.claim_hint') }}</p>
-      <Button
-        class="motion-press h-14 w-full touch-manipulation gap-2 rounded-2xl font-heading text-xl shadow-md"
-        @click="emit('act', { kind: 'claimPresenter' })"
-      >
-        <Megaphone class="size-5" aria-hidden="true" />
-        {{ t('play.watch.claim') }}
-      </Button>
-    </div>
+      @claim="emit('act', { kind: 'claimPresenter' })"
+    />
 
     <template v-if="isSlotKnown">
       <TurnPresentationBadge v-if="turn.presentation" :presentation="turn.presentation" />
