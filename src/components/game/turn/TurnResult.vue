@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import TurnResultSummary from '@/components/game/turn/TurnResultSummary.vue'
+import { useAutoNextTurn } from '@/composables/useAutoNextTurn'
 import { useTurnKey } from '@/composables/useTurnKey'
 import { useGameStore } from '@/stores/game'
 
@@ -9,6 +10,7 @@ const store = useGameStore()
 const result = computed(() => (store.turn.kind === 'result' ? store.turn : null))
 
 useTurnKey(['Enter'], () => store.nextTurn())
+useAutoNextTurn()
 </script>
 
 <template>

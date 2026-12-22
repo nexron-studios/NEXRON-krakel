@@ -27,7 +27,7 @@ const game = (turnCount: number, teamCount: number, roundCount: number): GameSna
   },
   status: 'playing',
   activeTeamIndex: 0,
-  turn: { kind: 'roundResult', presenterId: 'p1', guessed: [], skipped: [] },
+  turn: { kind: 'roundResult', presenterId: 'p1', guessed: [], skipped: [], nextAt: 0 },
   winnerId: null,
   canUndo: false,
   turnCount

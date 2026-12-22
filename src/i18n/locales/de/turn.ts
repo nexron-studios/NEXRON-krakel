@@ -82,6 +82,7 @@ export default {
     moved: '{team} zieht {n} Feld vor. | {team} zieht {n} Felder vor.',
     knocked: '{team} muss ein Feld zurück.',
     stays: '{team} bleibt stehen.',
-    next: 'Nächstes Team'
+    next: 'Nächstes Team',
+    auto_next: 'Weiter in {n} Sekunde | Weiter in {n} Sekunden'
   }
 }

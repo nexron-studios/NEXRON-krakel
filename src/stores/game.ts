@@ -38,6 +38,7 @@ import {
   roundWinnerId,
   termOf
 } from '@/utils/game/rounds'
+import { resultNextAt } from '@/utils/game/turnTimer'
 import { createRoundActions } from './gameRounds'
 
 export const MIN_TEAMS = 2
@@ -493,7 +494,8 @@ export const useGameStore = defineStore(
         slot: turn.value.slot,
         outcome,
         events: [...result.events, ...landing.events],
-        landed: landing.landed
+        landed: landing.landed,
+        nextAt: resultNextAt()
       }
       if (!result.winnerId) return
       winnerId.value = result.winnerId
@@ -541,6 +543,13 @@ export const useGameStore = defineStore(
       turn.value = firstPhase()
     }
 
+    /** A phase that comes back later gets its full time again. */
+    const withFreshDeadline = (phase: TurnPhase): TurnPhase => {
+      if (phase.kind === 'memorize') return { ...phase, endsAt: memorizeEndsAt() }
+      if ('nextAt' in phase) return { ...phase, nextAt: resultNextAt() }
+      return phase
+    }
+
     /** The undo in the toast after a repeat, as long as the turn has not been started again. */
     const undoRepeatTurn = () => {
       const snapshot = repeatSnapshot.value
@@ -553,10 +562,7 @@ export const useGameStore = defineStore(
       const presenterIndex = activeTeam.value?.playerIds.indexOf(snapshot.presenterId ?? '') ?? -1
       if (activeTeam.value && presenterIndex >= 0) activeTeam.value.presenterIndex = presenterIndex
       undoSnapshot.value = snapshot.undo
-      turn.value =
-        snapshot.turn.kind === 'memorize'
-          ? { ...snapshot.turn, endsAt: memorizeEndsAt() }
-          : snapshot.turn
+      turn.value = withFreshDeadline(snapshot.turn)
       dropUnofferedTerm()
       repeatSnapshot.value = null
     }
@@ -724,6 +730,9 @@ export const useGameStore = defineStore(
           if (phase && 'remainingMs' in phase) phase.durationMs ??= phase.remainingMs
           if (phase?.kind === 'memorize') {
             phase.endsAt ??= Date.now() + store.settings.memorizeSeconds * MS_PER_SECOND
+          }
+          if (phase?.kind === 'result' || phase?.kind === 'roundResult') {
+            phase.nextAt ??= resultNextAt()
           }
         }
         for (const team of store.teams) team.score ??= 0

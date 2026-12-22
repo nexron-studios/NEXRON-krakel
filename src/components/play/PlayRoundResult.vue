@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight, Check, SkipForward, X } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
+import TurnNextCountdown from '@/components/game/turn/TurnNextCountdown.vue'
 import { Button } from '@/components/ui/button'
 import type { TermRef, TurnPhase } from '@/types/game.type'
 import { termOf } from '@/utils/game/rounds'
@@ -8,12 +9,14 @@ import { termOf } from '@/utils/game/rounds'
 const {
   result,
   teamName,
-  nextLabel = ''
+  nextLabel = '',
+  clockOffsetMs = 0
 } = defineProps<{
   result: Extract<TurnPhase, { kind: 'roundResult' }>
   teamName: string
   /** Shown only to the presenter, who passes the turn on. */
   nextLabel?: string
+  clockOffsetMs?: number
 }>()
 
 const emit = defineEmits<{
@@ -93,6 +96,7 @@ const keyOf = (term: TermRef) => `${term.stack}-${term.index}-${term.slot}`
 
     <template v-if="nextLabel">
       <p class="text-base text-muted-foreground">{{ t('play.round.fix_hint') }}</p>
+      <TurnNextCountdown :next-at="result.nextAt" :clock-offset-ms />
       <Button
         class="motion-press h-16 w-full touch-manipulation gap-3 rounded-2xl px-6 font-heading text-2xl shadow-md"
         @click="emit('next')"

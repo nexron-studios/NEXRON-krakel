@@ -121,6 +121,8 @@ export type TurnPhase =
       events: MoveEvent[]
       /** The event field the active team landed on this turn. */
       landed?: EventKind | null
+      /** When the next team is on by itself, so nobody has to tap. */
+      nextAt: number
     }
   // Rounds mode: get ready, then as many terms as possible in the time, then the tally.
   | { kind: 'roundReady' }
@@ -135,4 +137,10 @@ export type TurnPhase =
       remainingMs: number
       durationMs: number
     }
-  | { kind: 'roundResult'; presenterId: string; guessed: TermRef[]; skipped: TermRef[] }
+  | {
+      kind: 'roundResult'
+      presenterId: string
+      guessed: TermRef[]
+      skipped: TermRef[]
+      nextAt: number
+    }

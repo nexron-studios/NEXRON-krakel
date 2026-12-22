@@ -27,6 +27,7 @@ describe('usePawnSteps', () => {
       card: { stack: 3, index: 0 },
       slot: 0,
       outcome: { kind: 'guessed' },
+      nextAt: 0,
       events: [
         { teamId, from: 13, to: 15, kind: 'move' },
         { teamId, from: 15, to: 13, kind: 'event' }

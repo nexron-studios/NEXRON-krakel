@@ -80,6 +80,7 @@ const result = computed(() => (game.turn.kind === 'result' ? game.turn : null))
       :active-team-name="turn.activeTeam?.name ?? ''"
       :can-undo="game.canUndo"
       :can-go-on="game.status === 'playing'"
+      :clock-offset-ms
       @undo="emit('act', { kind: 'undo' })"
       @next="emit('act', { kind: 'nextTurn' })"
     />
