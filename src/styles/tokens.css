@@ -1,0 +1,151 @@
+/*
+ * Krake token layer — system "Tintenriff" (ink reef): warm sand ground, deep ink text, and the
+ * reef colours coral, lagoon and sun as the game's voice. One light theme only: the game is
+ * played on a TV in a lit room, where a dark UI washes out.
+ *
+ * Each presentation type owns one colour everywhere (board field, card, timer ring):
+ *   draw → sun, explain → lagoon, mime → coral. Team colours are a separate list of six.
+ */
+:root {
+  color-scheme: light;
+
+  --background: oklch(0.972 0.022 85);
+  --foreground: oklch(0.26 0.07 285);
+  --card: oklch(0.995 0.008 85);
+  --card-foreground: oklch(0.26 0.07 285);
+  --popover: oklch(0.995 0.008 85);
+  --popover-foreground: oklch(0.26 0.07 285);
+  --primary: oklch(0.42 0.16 290);
+  --primary-foreground: oklch(0.99 0.01 85);
+  --secondary: oklch(0.93 0.03 85);
+  --secondary-foreground: oklch(0.3 0.07 285);
+  --muted: oklch(0.935 0.025 85);
+  --muted-foreground: oklch(0.48 0.05 285);
+  --accent: oklch(0.92 0.05 300);
+  --accent-foreground: oklch(0.32 0.12 290);
+  --destructive: oklch(0.55 0.21 25);
+  --success: oklch(0.52 0.14 155);
+  --warning: oklch(0.55 0.13 70);
+  --border: oklch(0.88 0.03 85);
+  --input: oklch(0.86 0.03 85);
+  --ring: oklch(0.55 0.18 290);
+
+  /* Presentation types: a fill for large surfaces and an ink for text on that fill. */
+  --mode-draw: oklch(0.85 0.16 85);
+  --mode-draw-ink: oklch(0.3 0.08 60);
+  --mode-explain: oklch(0.78 0.12 200);
+  --mode-explain-ink: oklch(0.28 0.07 230);
+  --mode-mime: oklch(0.74 0.16 15);
+  --mode-mime-ink: oklch(0.27 0.09 15);
+  /* "Alle spielen" fields */
+  --mode-all: oklch(0.42 0.16 290);
+  --mode-all-ink: oklch(0.99 0.01 85);
+
+  /* Team colours, picked in order on the setup screen. */
+  --team-1: oklch(0.62 0.2 30);
+  --team-2: oklch(0.58 0.13 220);
+  --team-3: oklch(0.62 0.17 145);
+  --team-4: oklch(0.6 0.2 330);
+  --team-5: oklch(0.7 0.15 70);
+  --team-6: oklch(0.5 0.17 290);
+
+  /* Drawing pad */
+  --pad: oklch(1 0 0);
+  --pad-ink: oklch(0.2 0.02 285);
+
+  --edge-shadow: oklch(0.26 0.07 285 / 0.12);
+  --scrollbar-thumb: oklch(0.26 0.07 285 / 0.2);
+  --scrollbar-thumb-hover: oklch(0.26 0.07 285 / 0.36);
+  --skeleton: oklch(0.92 0.025 85);
+
+  --shadow-ambient: 0 1px 2px oklch(0.26 0.07 285 / 0.08);
+  --shadow-direct-sm: 0 3px 0 oklch(0.26 0.07 285 / 0.12);
+  --shadow-direct-lg: 0 6px 0 oklch(0.26 0.07 285 / 0.14);
+
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-skeleton: var(--skeleton);
+  --color-edge-shadow: var(--edge-shadow);
+
+  --color-mode-draw: var(--mode-draw);
+  --color-mode-draw-ink: var(--mode-draw-ink);
+  --color-mode-explain: var(--mode-explain);
+  --color-mode-explain-ink: var(--mode-explain-ink);
+  --color-mode-mime: var(--mode-mime);
+  --color-mode-mime-ink: var(--mode-mime-ink);
+  --color-mode-all: var(--mode-all);
+  --color-mode-all-ink: var(--mode-all-ink);
+  --color-team-1: var(--team-1);
+  --color-team-2: var(--team-2);
+  --color-team-3: var(--team-3);
+  --color-team-4: var(--team-4);
+  --color-team-5: var(--team-5);
+  --color-team-6: var(--team-6);
+  --color-pad: var(--pad);
+  --color-pad-ink: var(--pad-ink);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+
+  /* Chunky "sticker" shadows: a hard drop under a soft ambient, the playful look. */
+  --shadow-sm: var(--shadow-ambient), var(--shadow-direct-sm);
+  --shadow-md: var(--shadow-ambient), var(--shadow-direct-lg);
+}
+
+@theme {
+  --font-sans: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Fredoka Variable', var(--font-sans);
+
+  /* Type scale 1.25 for the controls; the TV sizes on the turn screen come from clamp() there. */
+  --text-xs: 0.8rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.05rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.56rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.95rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.44rem;
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.05rem;
+  --text-4xl--line-height: 1.05;
+
+  --spacing: 0.25rem;
+  --container-page: 76rem;
+
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-micro: 120ms;
+  --duration-ui: 200ms;
+  --duration-overlay: 260ms;
+}

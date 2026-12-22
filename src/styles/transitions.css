@@ -1,0 +1,67 @@
+/* Reused <Transition> classes. Exits take about half as long as entrances. */
+.fade-enter-active {
+  transition: opacity var(--duration-ui) var(--ease-out-quart);
+}
+
+.fade-leave-active {
+  transition: opacity var(--duration-micro) var(--ease-out-quart);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Content that switches with a tab: it enters 8 px from the side of the new tab and the old one
+   leaves toward the other side in about half the time. The caller sets --tab-direction to 1
+   (a tab to the right) or -1 (to the left). */
+.tab-slide-enter-active {
+  transition:
+    opacity 150ms var(--ease-out-quart),
+    transform 150ms var(--ease-out-quart);
+}
+
+.tab-slide-leave-active {
+  transition:
+    opacity 75ms var(--ease-out-quart),
+    transform 75ms var(--ease-out-quart);
+}
+
+.tab-slide-enter-from {
+  opacity: 0;
+  transform: translateX(calc(8px * var(--tab-direction, 1)));
+}
+
+.tab-slide-leave-to {
+  opacity: 0;
+  transform: translateX(calc(-8px * var(--tab-direction, 1)));
+}
+
+/* A small value that changes in place (a hex, a ratio, a swatch): a short crossfade, masked by
+   2 px of blur so the two states read as one thing changing. */
+.value-swap-enter-active,
+.value-swap-leave-active {
+  transition:
+    opacity var(--duration-micro) ease,
+    filter var(--duration-micro) ease;
+}
+
+.value-swap-enter-from,
+.value-swap-leave-to {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+/* Panel and rail swap inside the gliding sidebar (AppSidebar): the new face is there at once, the
+   old one stays on top where it was and fades out while the edge passes over it, as in Bull. */
+.sidebar-swap-leave-active {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 1;
+  transition: opacity var(--duration-micro) var(--ease-out-quart);
+}
+
+.sidebar-swap-leave-to {
+  opacity: 0;
+}

@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn-vue/tailwind.css';
+@import './tokens.css';
+@import './motion.css';
+@import './transitions.css';
+@import './debug.css';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body,
+  #app {
+    @apply flex min-h-dvh flex-col;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}
+
+/* Route changes animate only the content area. */
+.is-route-transition [data-page-content] {
+  view-transition-name: page;
+}
+
+::view-transition-old(page) {
+  animation: page-fade-out var(--duration-micro) var(--ease-out-quart) both;
+}
+
+::view-transition-new(page) {
+  animation: page-fade-in var(--duration-ui) var(--ease-out-quart) both;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Scrollbars: thin and tinted. Chrome drops the custom thumb without the @supports guard. */
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Movement off, fades kept: transitions may only change opacity, keyframe
+     animations end at once, View Transition snapshots stop travelling. */
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+  svg * {
+    transition-duration: 0s !important;
+  }
+}
