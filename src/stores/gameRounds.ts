@@ -1,6 +1,7 @@
 import type { ComputedRef, Ref } from 'vue'
 import type { GameStatus, Player, StackValue, Team, TermRef, TurnPhase } from '@/types/game.type'
 import { ROUND_STACKS, roundPresentation, slotsFor } from '@/utils/game/rounds'
+import { resultNextAt } from '@/utils/game/turnTimer'
 
 type RoundAct = Extract<TurnPhase, { kind: 'roundAct' }>
 
@@ -56,7 +57,7 @@ export const createRoundActions = ({
   const finish = ({ presenterId }: RoundAct, guessed: TermRef[], skipped: TermRef[]) => {
     const team = activeTeam.value
     if (team) team.score += guessed.length
-    turn.value = { kind: 'roundResult', presenterId, guessed, skipped }
+    turn.value = { kind: 'roundResult', presenterId, guessed, skipped, nextAt: resultNextAt() }
   }
 
   /** Once the time is up, the last answer still counts and ends the turn. */
@@ -83,20 +84,21 @@ export const createRoundActions = ({
     finish(phase, phase.guessed, [...phase.skipped, phase.term])
   }
 
-  /** Fixes a mis-tap on the tally: moves a term between guessed and skipped. */
+  /** Fixes a mis-tap on the tally: moves a term over and leaves time for the next fix. */
   const toggleRoundTerm = (from: 'guessed' | 'skipped', index: number) => {
     const phase = turn.value
     const team = activeTeam.value
     if (phase.kind !== 'roundResult' || !team) return
     const term = phase[from][index]
     if (!term) return
+    const nextAt = resultNextAt()
     const rest = phase[from].filter((_, i) => i !== index)
     if (from === 'guessed') {
-      turn.value = { ...phase, guessed: rest, skipped: [...phase.skipped, term] }
+      turn.value = { ...phase, guessed: rest, skipped: [...phase.skipped, term], nextAt }
       team.score--
       return
     }
-    turn.value = { ...phase, skipped: rest, guessed: [...phase.guessed, term] }
+    turn.value = { ...phase, skipped: rest, guessed: [...phase.guessed, term], nextAt }
     team.score++
   }
 

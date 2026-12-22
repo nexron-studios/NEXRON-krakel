@@ -3,7 +3,9 @@ import { ArrowRight, Check, Inbox, SkipForward, Trophy } from '@lucide/vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TurnKbd from '@/components/game/turn/TurnKbd.vue'
+import TurnNextCountdown from '@/components/game/turn/TurnNextCountdown.vue'
 import { Button } from '@/components/ui/button'
+import { useAutoNextTurn } from '@/composables/useAutoNextTurn'
 import { useTurnKey } from '@/composables/useTurnKey'
 import { useGameStore } from '@/stores/game'
 import type { TermRef } from '@/types/game.type'
@@ -44,6 +46,7 @@ const moveTerm = (event: MouseEvent, list: TallyList, index: number) => {
 }
 
 useTurnKey(['Enter'], () => store.nextTurn())
+useAutoNextTurn()
 </script>
 
 <!-- The tally of a rounds turn. The TV may show the terms now; a tap fixes a mis-tapped one. -->
@@ -121,6 +124,7 @@ useTurnKey(['Enter'], () => store.nextTurn())
 
     <p class="text-base text-pretty text-muted-foreground">{{ t('rounds.result.fix_hint') }}</p>
 
+    <TurnNextCountdown v-if="store.status === 'playing'" :next-at="result.nextAt" />
     <Button
       v-if="store.status === 'playing'"
       class="motion-press h-16 w-full touch-manipulation gap-3 rounded-2xl px-6 font-heading text-2xl shadow-md @md:ml-auto @md:w-auto"

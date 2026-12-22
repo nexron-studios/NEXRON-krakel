@@ -76,6 +76,7 @@ const nextLabel = computed(() =>
       :result
       :team-name="turn.activeTeam?.name ?? ''"
       :next-label="game.status === 'playing' ? nextLabel : ''"
+      :clock-offset-ms
       @next="emit('act', { kind: 'nextTurn' })"
     />
   </div>

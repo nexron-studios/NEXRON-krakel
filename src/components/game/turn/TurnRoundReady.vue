@@ -8,14 +8,14 @@ import TurnPresentationRules from '@/components/game/turn/TurnPresentationRules.
 import TurnPresenterPick from '@/components/game/turn/TurnPresenterPick.vue'
 import { Button } from '@/components/ui/button'
 import { useLanHost } from '@/composables/useLanHost'
-import { useTurnKey } from '@/composables/useTurnKey'
+import { KEY_GRACE_MS, useTurnKey } from '@/composables/useTurnKey'
 import { useGameStore } from '@/stores/game'
 
 const store = useGameStore()
 const { t } = useI18n()
 const { isPresenterOnPhone } = useLanHost()
 
-useTurnKey(['Enter'], () => store.startRound())
+useTurnKey(['Enter'], () => store.startRound(), KEY_GRACE_MS)
 </script>
 
 <!-- Rounds mode, before the clock runs: who presents, how this round is played, then go. -->

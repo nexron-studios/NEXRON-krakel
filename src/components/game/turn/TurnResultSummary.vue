@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TurnEventCard from '@/components/game/turn/TurnEventCard.vue'
 import TurnKbd from '@/components/game/turn/TurnKbd.vue'
+import TurnNextCountdown from '@/components/game/turn/TurnNextCountdown.vue'
 import TurnTermCard from '@/components/game/turn/TurnTermCard.vue'
 import { Button } from '@/components/ui/button'
 import type { Card, Team, TurnPhase } from '@/types/game.type'
@@ -14,7 +15,8 @@ const {
   teams,
   activeTeamName,
   canUndo = false,
-  canGoOn = false
+  canGoOn = false,
+  clockOffsetMs = 0
 } = defineProps<{
   result: Extract<TurnPhase, { kind: 'result' }>
   card: Card | null
@@ -22,6 +24,7 @@ const {
   activeTeamName: string
   canUndo?: boolean
   canGoOn?: boolean
+  clockOffsetMs?: number
 }>()
 
 const emit = defineEmits<{
@@ -103,6 +106,7 @@ const lines = computed(() => {
       :style="{ '--stagger-index': lines.length }"
     />
 
+    <TurnNextCountdown v-if="canGoOn" :next-at="result.nextAt" :clock-offset-ms />
     <div v-if="canUndo || canGoOn" class="grid gap-3 @md:flex @md:items-center">
       <Button
         v-if="canUndo"

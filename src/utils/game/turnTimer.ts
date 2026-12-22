@@ -1,4 +1,9 @@
 const MS_PER_SECOND = 1000
+/** Long enough to read the result and take a mis-tap back. */
+const RESULT_MS = 10 * MS_PER_SECOND
+
+/** When a result that shows up now passes the turn on by itself. */
+export const resultNextAt = (): number => Date.now() + RESULT_MS
 
 interface TimerState {
   endsAt: number | null
