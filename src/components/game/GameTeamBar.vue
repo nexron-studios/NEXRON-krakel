@@ -73,7 +73,7 @@ const fieldsLeftOf = (team: Team): number => fieldsLeft(team.id, team.position)
     <article
       v-for="team in teams"
       :key="team.id"
-      class="relative flex min-w-0 items-center justify-between gap-3 p-3 lg:gap-6 lg:p-5 lg:pr-8"
+      class="relative flex min-w-0 flex-col gap-2 p-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:p-5 lg:pr-8"
       :aria-current="team.id === activeTeam?.id ? 'true' : undefined"
     >
       <div class="flex min-w-0 flex-col gap-2 lg:gap-3">
@@ -113,9 +113,11 @@ const fieldsLeftOf = (team: Team): number => fieldsLeft(team.id, team.position)
         </ul>
       </div>
 
-      <p class="grid shrink-0 justify-items-center tabular-nums">
+      <p
+        class="flex shrink-0 items-baseline gap-1.5 tabular-nums lg:grid lg:justify-items-center lg:gap-0"
+      >
         <template v-if="isRounds">
-          <span class="font-heading text-4xl leading-none font-bold lg:text-7xl">
+          <span class="font-heading text-3xl leading-none font-bold lg:text-7xl">
             {{ team.score }}
           </span>
           <span class="text-sm font-semibold text-muted-foreground lg:text-lg">
@@ -123,7 +125,7 @@ const fieldsLeftOf = (team: Team): number => fieldsLeft(team.id, team.position)
           </span>
         </template>
         <template v-else-if="fieldsLeftOf(team) > 0">
-          <span class="font-heading text-4xl leading-none font-bold lg:text-7xl">
+          <span class="font-heading text-3xl leading-none font-bold lg:text-7xl">
             {{ fieldsLeftOf(team) }}
           </span>
           <span class="text-sm font-semibold text-muted-foreground lg:text-lg">
@@ -131,7 +133,7 @@ const fieldsLeftOf = (team: Team): number => fieldsLeft(team.id, team.position)
           </span>
         </template>
         <template v-else>
-          <Flag class="size-8 lg:size-14" aria-hidden="true" />
+          <Flag class="size-6 self-center lg:size-14" aria-hidden="true" />
           <span class="text-sm font-semibold text-muted-foreground lg:text-lg">
             {{ t('game.at_goal') }}
           </span>
