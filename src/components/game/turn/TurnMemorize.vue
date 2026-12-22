@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Play, Timer } from '@lucide/vue'
-import { onKeyStroke, useCountdown } from '@vueuse/core'
-import { computed, onMounted, ref } from 'vue'
+import { onKeyStroke } from '@vueuse/core'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TurnHoldReveal from '@/components/game/turn/TurnHoldReveal.vue'
 import TurnKbd from '@/components/game/turn/TurnKbd.vue'
@@ -12,6 +12,7 @@ import TurnPresentationRules from '@/components/game/turn/TurnPresentationRules.
 import TurnTermPicker from '@/components/game/turn/TurnTermPicker.vue'
 import { Button } from '@/components/ui/button'
 import { useLanHost } from '@/composables/useLanHost'
+import { useSecondsUntil } from '@/composables/useSecondsUntil'
 import { useTurnKey } from '@/composables/useTurnKey'
 import { useGameStore } from '@/stores/game'
 import { type Slot, slotList } from '@/types/game.type'
@@ -21,9 +22,7 @@ const isHeld = ref(false)
 
 const store = useGameStore()
 const { t } = useI18n()
-const { remaining, start } = useCountdown(() => store.settings.memorizeSeconds, {
-  onComplete: () => store.expireMemorize()
-})
+const remaining = useSecondsUntil(store.turn.kind === 'memorize' ? store.turn.endsAt : 0)
 const { isPresenterOnPhone } = useLanHost()
 
 const slots = computed(() => fieldSlots(store.fieldSlot))
@@ -56,7 +55,14 @@ onKeyStroke(
 )
 useTurnKey(['Enter'], () => store.startActing())
 
-onMounted(() => start())
+// Immediate: the time may have run out while the rules were open.
+watch(
+  remaining,
+  (seconds) => {
+    if (seconds === 0) store.expireMemorize()
+  },
+  { immediate: true }
+)
 </script>
 
 <template>

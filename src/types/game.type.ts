@@ -99,8 +99,8 @@ export interface MoveEvent {
 
 export type TurnPhase =
   | { kind: 'chooseStack' }
-  /** `slot` is null while the team stands on the start field and has not picked a term yet. */
-  | { kind: 'memorize'; card: CardRef; slot: Slot | null }
+  /** `slot` is null until the presenter has picked a term; at `endsAt` the clock starts anyway. */
+  | { kind: 'memorize'; card: CardRef; slot: Slot | null; endsAt: number }
   /** `endsAt` is null while paused; `remainingMs` then holds the time left. */
   | {
       kind: 'act'
@@ -110,6 +110,8 @@ export type TurnPhase =
       remainingMs: number
       /** The full time this turn started with; the setting may change while it runs. */
       durationMs: number
+      /** Nobody picked in time, so the term was drawn and the presenter has not seen it yet. */
+      isDrawn?: boolean
     }
   | {
       kind: 'result'

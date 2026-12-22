@@ -1,29 +1,32 @@
 <script setup lang="ts">
 import { Play, Timer } from '@lucide/vue'
-import { useCountdown } from '@vueuse/core'
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import TurnOpenBanner from '@/components/game/turn/TurnOpenBanner.vue'
 import TurnPresentationBadge from '@/components/game/turn/TurnPresentationBadge.vue'
 import TurnPresentationRules from '@/components/game/turn/TurnPresentationRules.vue'
 import PlayTermPicker from '@/components/play/PlayTermPicker.vue'
 import { Button } from '@/components/ui/button'
+import { useSecondsUntil } from '@/composables/useSecondsUntil'
 import type { PlayAction } from '@/types/play.type'
 import { fieldSlots } from '@/utils/game/board'
 import type { PlayTurn } from '@/utils/play/turn'
 
-const { turn, memorizeSeconds } = defineProps<{ turn: PlayTurn; memorizeSeconds: number }>()
+const { turn, endsAt, clockOffsetMs } = defineProps<{
+  turn: PlayTurn
+  /** When the clock starts by itself, on the TV's clock. */
+  endsAt: number
+  clockOffsetMs: number
+}>()
 
 const emit = defineEmits<{
   act: [action: PlayAction]
 }>()
 
 const { t } = useI18n()
-const { remaining, start } = useCountdown(() => memorizeSeconds)
+const remaining = useSecondsUntil(endsAt, () => clockOffsetMs)
 
 const canStart = computed(() => turn.slot !== null)
-
-onMounted(() => start())
 </script>
 
 <!-- The term is private on the phone, so it is simply shown: no holding, nobody looks away. -->

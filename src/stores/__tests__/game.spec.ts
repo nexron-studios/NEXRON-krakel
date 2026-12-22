@@ -58,6 +58,7 @@ describe('useGameStore', () => {
     expect(store.turn.kind).toBe('act')
     expect(store.fieldSlot).toBe(4)
     expect(store.currentSlot).toBe(5)
+    expect(store.turn.kind === 'act' && store.turn.isDrawn).toBe(true)
   })
 
   it('should move by the card value, then hand over to the next team and rotate presenters', () => {

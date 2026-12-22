@@ -388,12 +388,15 @@ export const useGameStore = defineStore(
       return decks.value[stack].pop()!
     }
 
+    const memorizeEndsAt = () => Date.now() + settings.value.memorizeSeconds * MS_PER_SECOND
+
     const chooseStack = (stack: StackValue) => {
       if (status.value !== 'playing' || turn.value.kind !== 'chooseStack') return
       turn.value = {
         kind: 'memorize',
         card: { stack, index: drawCard(stack) },
-        slot: null
+        slot: null,
+        endsAt: memorizeEndsAt()
       }
     }
 
@@ -403,7 +406,7 @@ export const useGameStore = defineStore(
       turn.value = { ...turn.value, slot }
     }
 
-    const startActing = () => {
+    const startActing = (isDrawn = false) => {
       if (turn.value.kind !== 'memorize' || turn.value.slot === null) return
       const durationMs = currentTurnSeconds.value * MS_PER_SECOND * timeFactorOf(turnEvent.value)
       turn.value = {
@@ -412,7 +415,8 @@ export const useGameStore = defineStore(
         slot: turn.value.slot,
         endsAt: Date.now() + durationMs,
         remainingMs: durationMs,
-        durationMs
+        durationMs,
+        isDrawn
       }
     }
 
@@ -422,11 +426,12 @@ export const useGameStore = defineStore(
      */
     const expireMemorize = () => {
       if (turn.value.kind !== 'memorize') return
-      if (turn.value.slot === null) {
+      const isDrawn = turn.value.slot === null
+      if (isDrawn) {
         const offered = fieldSlots(fieldSlot.value)
         chooseSlot(offered[Math.floor(Math.random() * offered.length)]!)
       }
-      startActing()
+      startActing(isDrawn)
     }
 
     const pauseTimer = () => {
@@ -548,7 +553,10 @@ export const useGameStore = defineStore(
       const presenterIndex = activeTeam.value?.playerIds.indexOf(snapshot.presenterId ?? '') ?? -1
       if (activeTeam.value && presenterIndex >= 0) activeTeam.value.presenterIndex = presenterIndex
       undoSnapshot.value = snapshot.undo
-      turn.value = snapshot.turn
+      turn.value =
+        snapshot.turn.kind === 'memorize'
+          ? { ...snapshot.turn, endsAt: memorizeEndsAt() }
+          : snapshot.turn
       dropUnofferedTerm()
       repeatSnapshot.value = null
     }
@@ -713,7 +721,10 @@ export const useGameStore = defineStore(
           store.settings.turnSeconds = { draw: seconds, explain: seconds, mime: seconds }
         }
         for (const phase of [store.turn, store.undoSnapshot?.turn]) {
-          if (phase && 'endsAt' in phase) phase.durationMs ??= phase.remainingMs
+          if (phase && 'remainingMs' in phase) phase.durationMs ??= phase.remainingMs
+          if (phase?.kind === 'memorize') {
+            phase.endsAt ??= Date.now() + store.settings.memorizeSeconds * MS_PER_SECOND
+          }
         }
         for (const team of store.teams) team.score ??= 0
       },

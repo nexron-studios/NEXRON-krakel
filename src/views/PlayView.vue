@@ -193,6 +193,7 @@ usePlayAttention(isPresenter)
           :player-id="identity.id"
           :active-team-id="turn.activeTeam?.id ?? null"
           is-playing
+          :is-result="game.turn.kind === 'result'"
           :is-rounds="turn.isRounds"
         />
       </div>

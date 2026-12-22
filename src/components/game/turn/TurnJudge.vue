@@ -5,6 +5,11 @@ import { useTurnKey } from '@/composables/useTurnKey'
 import { useGameStore } from '@/stores/game'
 import type { TurnOutcome } from '@/types/game.type'
 
+/** The clock can start by itself, just as someone presses Enter for "Los"; that press judges nothing. */
+const ENTER_GRACE_MS = 1000
+
+const enterFrom = Date.now() + ENTER_GRACE_MS
+
 const store = useGameStore()
 
 /** Enter judges only where one answer is the obvious one: the own team guessed. */
@@ -14,6 +19,7 @@ const primaryOutcome = computed<TurnOutcome | null>(() => {
 })
 
 useTurnKey(['Enter'], () => {
+  if (Date.now() < enterFrom) return
   if (primaryOutcome.value) store.resolveTurn(primaryOutcome.value)
 })
 </script>

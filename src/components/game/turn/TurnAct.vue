@@ -30,14 +30,20 @@ const layoutClass = computed(() => {
 })
 // Open rounds reveal for the presenter, who has the phone; the opponents' check stays on the TV.
 const isRevealOnPhone = computed(() => store.isOpenRound && isPresenterOnPhone.value)
+// A drawn term is new to the presenter; without a phone this card is where they see it.
+const isDrawnHere = computed(
+  () => store.turn.kind === 'act' && store.turn.isDrawn === true && !isPresenterOnPhone.value
+)
 const revealLabel = computed(() =>
-  store.isOpenRound ? t('turn.hold.label') : t('turn.hold.check')
+  store.isOpenRound || isDrawnHere.value ? t('turn.hold.label') : t('turn.hold.check')
 )
-const revealHint = computed(() =>
-  store.isOpenRound
-    ? t('turn.hold.look_away_open', { name: store.presenter?.name ?? '' })
+const revealHint = computed(() => {
+  const name = store.presenter?.name ?? ''
+  if (isDrawnHere.value) return t('turn.hold.drawn', { name })
+  return store.isOpenRound
+    ? t('turn.hold.look_away_open', { name })
     : t('turn.hold.check_hint', { team: store.activeTeam?.name ?? '' })
-)
+})
 
 const togglePause = () => (isPaused.value ? store.resumeTimer() : store.pauseTimer())
 

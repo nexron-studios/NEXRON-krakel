@@ -61,6 +61,10 @@ export const usePawnSteps = () => {
   }
 
   watch(positionKey, () => play(storePositions()))
+  // A whirlpool can pull a pawn back to where it started, so the positions alone show no change.
+  watch(resultEvents, (events) => {
+    if (events && events.length > 0 && !playedEvents.has(events)) play(storePositions())
+  })
 
   onUnmounted(stop)
 
