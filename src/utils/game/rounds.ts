@@ -64,6 +64,9 @@ export const roundTurnStatus = (
   return behindActive <= doneInRound ? 'done' : 'waiting'
 }
 
-/** Whether the turn on the tally is the last of a round: once counted, every team has played once more. */
+/**
+ * Whether the turn on the tally is the last of a round: once counted, every team has played once
+ * more. A single team (the solo board game) has no rounds to close.
+ */
 export const closesRound = (turnCount: number, teamCount: number): boolean =>
-  teamCount > 0 && (turnCount + 1) % teamCount === 0
+  teamCount > 1 && (turnCount + 1) % teamCount === 0

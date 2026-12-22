@@ -3,10 +3,8 @@ import { computed } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { useProvideLanHost } from '@/composables/useLanHost'
+import { PLAYER_PATH_PREFIX, useProvideLanHost } from '@/composables/useLanHost'
 import { useMusic } from '@/composables/useMusic'
-
-const PLAYER_PATH_PREFIX = '/play'
 
 const route = useRoute()
 // Only the TV plays the theme: a dozen phones playing it out of sync would be noise.

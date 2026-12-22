@@ -9,7 +9,7 @@ import {
 } from '@/data/sounds'
 import { useGameStore } from '@/stores/game'
 import type { Sound } from '@/types/sound.type'
-import { closesRound } from '@/utils/game/rounds'
+import { closesRound, isGameOver } from '@/utils/game/rounds'
 
 /**
  * The sounds of a turn, from the store's phase changes. It reacts to what happens, not to clicks,
@@ -21,8 +21,13 @@ export const useGameSounds = (isWinnerShown: Ref<boolean>) => {
   const { play } = useSound()
 
   // The last team of a round adds the round jingle to its tally; a win gets the fanfare instead.
+  // The board is won on the tally itself, the rounds mode only once the last tally moves on.
   const playTally = (sound: Sound) => {
-    const isRoundDone = closesRound(store.turnCount, store.teams.length) && store.status !== 'won'
+    const teamCount = store.teams.length
+    const isWinningTally =
+      store.status === 'won' ||
+      (store.isRounds && isGameOver(store.turnCount + 1, teamCount, store.settings.roundCount))
+    const isRoundDone = closesRound(store.turnCount, teamCount) && !isWinningTally
     play(isRoundDone ? followedBy(sound, SOUNDS.roundComplete) : sound)
   }
 
