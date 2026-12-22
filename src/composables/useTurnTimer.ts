@@ -1,6 +1,7 @@
 import { useNow } from '@vueuse/core'
 import { computed, watch } from 'vue'
 import { useSound } from '@/composables/useSound'
+import { SOUNDS } from '@/data/sounds'
 import { useGameStore } from '@/stores/game'
 import { fractionLeft, remainingMsAt, secondsLeft } from '@/utils/game/turnTimer'
 
@@ -12,7 +13,7 @@ export const FINAL_SECONDS = 10
 export const useTurnTimer = () => {
   const store = useGameStore()
   const now = useNow()
-  const { playTick, playTimeUp } = useSound()
+  const { play } = useSound()
 
   const remainingMs = computed(() =>
     store.turn.kind === 'act' ? remainingMsAt(store.turn, now.value.getTime()) : 0
@@ -29,8 +30,8 @@ export const useTurnTimer = () => {
   // The leaving act screen stays mounted during its exit, so a judged turn must not count as time up.
   watch(seconds, (current, previous) => {
     if (store.turn.kind !== 'act' || isPaused.value || current >= previous) return
-    if (current === 0) return playTimeUp()
-    if (current <= FINAL_SECONDS) playTick()
+    if (current === 0) return play(SOUNDS.timeUp)
+    if (current <= FINAL_SECONDS) play(current % 2 === 0 ? SOUNDS.tick : SOUNDS.tock)
   })
 
   return { remainingMs, seconds, fraction, isPaused, isTimeUp, isFinal }

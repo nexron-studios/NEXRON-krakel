@@ -8,6 +8,7 @@ import GameMenu from '@/components/game/GameMenu.vue'
 import GameTeamBar from '@/components/game/GameTeamBar.vue'
 import GameTurnPanel from '@/components/game/GameTurnPanel.vue'
 import GameWinnerOverlay from '@/components/game/GameWinnerOverlay.vue'
+import { useGameSounds } from '@/composables/useGameSounds'
 import { usePawnSteps } from '@/composables/usePawnSteps'
 import { useGameStore } from '@/stores/game'
 
@@ -21,6 +22,7 @@ const { positions, knockedTeamIds, isMoving } = usePawnSteps()
 const isDrawing = computed(() => turn.value.kind === 'act' && currentPresentation.value === 'draw')
 // The winner shows once the last pawn has arrived, not while it still walks.
 const isWinnerShown = computed(() => status.value === 'won' && !isMoving.value)
+useGameSounds(isWinnerShown)
 
 // Ending the game anywhere (menu, winner overlay) lands here and returns to setup.
 watch(

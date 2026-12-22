@@ -1,68 +1,95 @@
 import { useGameStore } from '@/stores/game'
-
-interface Tone {
-  frequency: number
-  /** Seconds after the call. */
-  start: number
-  duration: number
-  type?: OscillatorType
-  volume?: number
-}
+import type { Sound, SoundVoice } from '@/types/sound.type'
 
 const DEFAULT_VOLUME = 0.2
 const FADE_OUT_FLOOR = 0.0001
+/** A few milliseconds of fade-in, so no voice starts with a click. */
+const ATTACK_S = 0.005
+const NOISE_SECONDS = 1
+const NOISE_Q = 1.2
 
-const TICK: Tone[] = [{ frequency: 880, start: 0, duration: 0.05, type: 'square', volume: 0.06 }]
-const TIME_UP: Tone[] = [
-  { frequency: 523, start: 0, duration: 0.18, type: 'triangle' },
-  { frequency: 392, start: 0.2, duration: 0.18, type: 'triangle' },
-  { frequency: 262, start: 0.4, duration: 0.45, type: 'triangle' }
-]
-const SUCCESS: Tone[] = [
-  { frequency: 523, start: 0, duration: 0.12 },
-  { frequency: 659, start: 0.1, duration: 0.12 },
-  { frequency: 784, start: 0.2, duration: 0.12 },
-  { frequency: 1047, start: 0.3, duration: 0.3 }
-]
+interface AudioOut {
+  ctx: AudioContext
+  out: AudioNode
+  noise: AudioBuffer
+}
 
 // One context for the whole app: browsers cap how many may exist, and it is a device handle, not
 // game state, so it does not belong in the store.
-let context: AudioContext | null = null
+let audio: AudioOut | null = null
 
-const audioContext = (): AudioContext => {
-  context ??= new AudioContext()
-  if (context.state === 'suspended') void context.resume()
-  return context
+const audioOut = (): AudioOut => {
+  if (!audio) {
+    const ctx = new AudioContext()
+    // Several voices at once would clip; the compressor keeps the sum clean.
+    const out = ctx.createDynamicsCompressor()
+    out.connect(ctx.destination)
+    const noise = ctx.createBuffer(1, ctx.sampleRate * NOISE_SECONDS, ctx.sampleRate)
+    const samples = noise.getChannelData(0)
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
+    audio = { ctx, out, noise }
+  }
+  if (audio.ctx.state === 'suspended') void audio.ctx.resume()
+  return audio
 }
 
-const playTones = (tones: Tone[]) => {
-  const ctx = audioContext()
-  for (const tone of tones) {
-    const at = ctx.currentTime + tone.start
-    const oscillator = ctx.createOscillator()
-    const gain = ctx.createGain()
-    oscillator.type = tone.type ?? 'sine'
-    oscillator.frequency.value = tone.frequency
-    gain.gain.setValueAtTime(tone.volume ?? DEFAULT_VOLUME, at)
-    gain.gain.exponentialRampToValueAtTime(FADE_OUT_FLOOR, at + tone.duration)
-    oscillator.connect(gain).connect(ctx.destination)
-    oscillator.start(at)
-    oscillator.stop(at + tone.duration)
+const sourceOf = ({ ctx, noise }: AudioOut, voice: SoundVoice, at: number, end: number) => {
+  if (voice.wave === 'noise') {
+    const source = ctx.createBufferSource()
+    source.buffer = noise
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.Q.value = NOISE_Q
+    filter.frequency.setValueAtTime(voice.frequency, at)
+    if (voice.to) filter.frequency.exponentialRampToValueAtTime(voice.to, end)
+    source.connect(filter)
+    return { source, node: filter as AudioNode }
+  }
+  const source = ctx.createOscillator()
+  source.type = voice.wave
+  source.frequency.setValueAtTime(voice.frequency, at)
+  if (voice.to) source.frequency.exponentialRampToValueAtTime(voice.to, end)
+  if (voice.vibrato) {
+    const lfo = ctx.createOscillator()
+    const depth = ctx.createGain()
+    lfo.frequency.value = voice.vibrato.rate
+    depth.gain.value = voice.vibrato.depth
+    lfo.connect(depth).connect(source.frequency)
+    lfo.start(at)
+    lfo.stop(end)
+  }
+  if (!voice.lowpass) return { source, node: source as AudioNode }
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'lowpass'
+  filter.frequency.value = voice.lowpass
+  source.connect(filter)
+  return { source, node: filter as AudioNode }
+}
+
+const playSound = (sound: Sound) => {
+  const output = audioOut()
+  for (const voice of sound) {
+    const at = output.ctx.currentTime + voice.start
+    const end = at + voice.duration
+    const gain = output.ctx.createGain()
+    gain.gain.setValueAtTime(FADE_OUT_FLOOR, at)
+    gain.gain.exponentialRampToValueAtTime(voice.volume ?? DEFAULT_VOLUME, at + ATTACK_S)
+    gain.gain.exponentialRampToValueAtTime(FADE_OUT_FLOOR, end)
+    const { source, node } = sourceOf(output, voice, at, end)
+    node.connect(gain).connect(output.out)
+    source.start(at)
+    source.stop(end)
   }
 }
 
-/** Short synthesized cues for the turn; silent while the sound setting is off. */
+/** Plays the toy-box sounds from `@/data/sounds`; silent while the sound setting is off. */
 export const useSound = () => {
   const store = useGameStore()
 
-  const play = (tones: Tone[]) => {
+  const play = (sound: Sound) => {
     if (!store.settings.isSoundOn) return
-    playTones(tones)
+    playSound(sound)
   }
 
-  return {
-    playTick: () => play(TICK),
-    playTimeUp: () => play(TIME_UP),
-    playSuccess: () => play(SUCCESS)
-  }
+  return { play }
 }
