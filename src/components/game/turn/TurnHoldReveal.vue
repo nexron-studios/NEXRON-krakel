@@ -73,12 +73,10 @@ useEventListener(document, 'visibilitychange', cover)
   <button
     type="button"
     data-turn-keys
-    class="motion-press grid w-full touch-none place-items-center rounded-2xl border-2 p-4 text-center select-none [-webkit-touch-callout:none] focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:outline-hidden"
+    class="motion-press grid w-full touch-none rounded-2xl border-2 text-center select-none [-webkit-touch-callout:none] focus-visible:ring-4 focus-visible:ring-ring/50 focus-visible:outline-hidden"
     :class="[
       isCompact ? 'min-h-28' : 'min-h-56',
-      isHeld
-        ? 'border-primary bg-card shadow-md'
-        : 'border-dashed border-primary/40 bg-accent/60 hover:bg-accent'
+      isHeld ? 'border-transparent' : 'border-dashed border-primary/40 bg-accent/60 hover:bg-accent'
     ]"
     :aria-pressed="isHeld"
     @pointerdown="handlePointerDown"
@@ -90,10 +88,20 @@ useEventListener(document, 'visibilitychange', cover)
     @blur="cover"
     @contextmenu.prevent
   >
-    <span v-if="isHeld" class="grid w-full gap-3">
+    <!-- Both faces share one cell and the hidden one keeps its room, so holding never resizes the
+         button and nothing below it jumps. -->
+    <span
+      class="grid h-full w-full gap-3 [grid-area:1/1]"
+      :class="{ invisible: !isHeld }"
+      :aria-hidden="!isHeld"
+    >
       <slot />
     </span>
-    <span v-else class="grid justify-items-center gap-2 text-accent-foreground">
+    <span
+      class="grid content-center justify-items-center gap-2 p-4 text-accent-foreground [grid-area:1/1]"
+      :class="{ invisible: isHeld }"
+      :aria-hidden="isHeld"
+    >
       <Eye :class="isCompact ? 'size-7' : 'size-10'" aria-hidden="true" />
       <span class="font-heading text-xl font-semibold">{{ label }}</span>
       <span class="inline-flex items-center gap-1.5 text-sm pointer-coarse:hidden">

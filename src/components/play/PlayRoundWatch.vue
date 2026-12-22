@@ -32,6 +32,8 @@ const { seconds, fraction, isPaused, isTimeUp, isFinal } = usePlayTimer(
 
 const acting = computed(() => (game.turn.kind === 'roundAct' ? game.turn : null))
 const result = computed(() => (game.turn.kind === 'roundResult' ? game.turn : null))
+/** Before the clock runs there is little to show, so the screen centres who is up next. */
+const isWaiting = computed(() => game.turn.kind === 'roundReady')
 const statusLine = computed(() => {
   const name = turn.presenter?.name ?? ''
   if (game.turn.kind === 'roundReady') return t('play.round.ready_watch', { name })
@@ -44,8 +46,11 @@ const statusLine = computed(() => {
 
 <!-- Someone else presents a rounds turn: who, the clock, the live count, and for opponents the term. -->
 <template>
-  <div class="flex flex-col gap-6">
-    <div class="grid gap-4">
+  <div
+    class="flex flex-col justify-center gap-6"
+    :class="{ 'items-center text-center': isWaiting }"
+  >
+    <div class="grid gap-4" :class="{ 'justify-items-center': isWaiting }">
       <PlayTurnHeader
         v-if="turn.activeTeam"
         :color="turn.activeTeam.color"

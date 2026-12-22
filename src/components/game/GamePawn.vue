@@ -12,8 +12,7 @@ const {
   stackIndex,
   stackCount,
   isActive = false,
-  isKnocked = false,
-  isCompact = false
+  isKnocked = false
 } = defineProps<{
   color: number
   cell: GridCell
@@ -24,7 +23,6 @@ const {
   stackCount: number
   isActive?: boolean
   isKnocked?: boolean
-  isCompact?: boolean
 }>()
 
 // Offsets in pawn widths, so several pawns on one field stand side by side.
@@ -59,8 +57,7 @@ const offset = computed(() => {
     }"
   >
     <div
-      class="absolute top-1/2 left-1/2 aspect-square transition-transform duration-(--duration-spring-smooth) ease-(--ease-spring-smooth)"
-      :class="isCompact ? 'w-5 lg:w-7' : 'w-[38%]'"
+      class="absolute top-1/2 left-1/2 aspect-square w-[38%] transition-transform duration-(--duration-spring-smooth) ease-(--ease-spring-smooth)"
       :style="{ transform: offset }"
     >
       <div class="size-full" :class="{ 'motion-shake': isKnocked }">

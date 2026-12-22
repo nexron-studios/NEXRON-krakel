@@ -11,7 +11,7 @@ import turn from '@/i18n/locales/de/turn'
 // One file per feature namespace, so parallel work on two screens never edits the same file.
 export default {
   app: {
-    name: 'Krake'
+    name: 'Krakel'
   },
   errors: {
     unexpected: 'Da ist etwas schiefgelaufen. Lade die Seite neu, der Spielstand bleibt erhalten.'

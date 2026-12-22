@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import GameBoard from '@/components/game/GameBoard.vue'
 import GameMenu from '@/components/game/GameMenu.vue'
+import GameProgressStrip from '@/components/game/GameProgressStrip.vue'
 import GameScoreboard from '@/components/game/GameScoreboard.vue'
 import GameTeamBar from '@/components/game/GameTeamBar.vue'
 import GameTurnPanel from '@/components/game/GameTurnPanel.vue'
@@ -27,7 +28,7 @@ const isDrawing = computed(
 )
 const layoutClass = computed(() => {
   if (!isDrawing.value) {
-    return 'lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-rows-[minmax(0,1fr)]'
+    return 'lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)]'
   }
   // The team bar already shows the points, so drawing in the rounds mode needs no scoreboard.
   return isRounds.value ? 'grid-rows-[minmax(0,1fr)]' : 'grid-rows-[auto_minmax(0,1fr)]'
@@ -61,13 +62,8 @@ watch(
       <template v-if="isRounds">
         <GameScoreboard v-if="!isDrawing" class="order-last lg:order-none" />
       </template>
-      <GameBoard
-        v-else
-        :positions
-        :knocked-team-ids
-        :is-compact="isDrawing"
-        :class="{ 'order-last lg:order-none': !isDrawing }"
-      />
+      <GameProgressStrip v-else-if="isDrawing" :positions />
+      <GameBoard v-else class="order-last lg:order-none" :positions :knocked-team-ids />
       <div class="flex min-h-0 flex-col lg:overflow-y-auto">
         <GameTurnPanel />
       </div>
