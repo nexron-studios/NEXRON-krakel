@@ -42,6 +42,8 @@ const isSlotKnown = computed(
 const isGuessing = computed(
   () => phase.value === 'act' && (turn.role === 'teammate' || turn.role === 'openGuesser')
 )
+/** Before the clock runs there is little to show, so the screen centres who is up next. */
+const isWaiting = computed(() => phase.value === 'chooseStack' || phase.value === 'memorize')
 const statusLine = computed(() => {
   const name = presenterName.value
   if (phase.value === 'chooseStack') return t('play.watch.choosing', { name })
@@ -55,7 +57,10 @@ const statusLine = computed(() => {
 
 <!-- Someone else presents: who, the timer, and for opponents the term behind a hold. -->
 <template>
-  <div class="flex flex-col gap-6">
+  <div
+    class="flex flex-col justify-center gap-6"
+    :class="{ 'items-center text-center': isWaiting }"
+  >
     <PlayTurnHeader
       v-if="turn.activeTeam"
       :color="turn.activeTeam.color"
