@@ -69,23 +69,28 @@ const fieldsLeft = (team: Team): number => GOAL_POSITION - team.position
           </span>
         </span>
         <span
-          v-if="isPlaying"
-          class="tabular-nums"
-          :class="
-            isRounds
-              ? 'font-heading text-xl font-bold'
-              : 'text-sm font-semibold text-muted-foreground'
-          "
+          v-if="isPlaying && !isRounds && fieldsLeft(team) <= 0"
+          class="row-span-2 font-heading text-lg font-bold"
         >
-          <template v-if="isRounds">{{ t('global.points', team.score) }}</template>
-          <template v-else>
+          {{ t('game.at_goal') }}
+        </span>
+        <span v-else-if="isPlaying" class="row-span-2 grid justify-items-end">
+          <span class="font-heading text-3xl leading-none font-bold tabular-nums">
+            {{ isRounds ? team.score : fieldsLeft(team) }}
+          </span>
+          <span class="text-sm text-muted-foreground">
             {{
-              fieldsLeft(team) <= 0 ? t('game.at_goal') : t('game.fields_left', fieldsLeft(team))
+              isRounds
+                ? t('rounds.points_unit', team.score)
+                : t('game.fields_unit', fieldsLeft(team))
             }}
-          </template>
+          </span>
         </span>
         <span v-else />
-        <p class="col-start-2 col-end-4 text-sm break-words text-muted-foreground">
+        <p
+          class="text-sm break-words text-muted-foreground"
+          :class="isPlaying ? 'col-start-2' : 'col-start-2 col-end-4'"
+        >
           {{ team.playerIds.map(memberName).join(', ') || t('play.join.nobody_yet') }}
         </p>
       </li>

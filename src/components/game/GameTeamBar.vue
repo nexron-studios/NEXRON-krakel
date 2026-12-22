@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Megaphone } from '@lucide/vue'
+import { Flag, Megaphone } from '@lucide/vue'
 import { useMediaQuery } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
@@ -40,10 +40,7 @@ const isPresenting = (teamId: string, playerId: string): boolean =>
 const fieldsLeft = (teamId: string, fallback: number): number =>
   GOAL_POSITION - (positions[teamId] ?? fallback)
 
-const wayToGoal = (team: Team): string => {
-  const left = fieldsLeft(team.id, team.position)
-  return left === 0 ? t('game.at_goal') : t('game.fields_left', left)
-}
+const fieldsLeftOf = (team: Team): number => fieldsLeft(team.id, team.position)
 </script>
 
 <!-- One marker card glides to the active team on the spring instead of each card lighting up. -->
@@ -91,12 +88,6 @@ const wayToGoal = (team: Team): string => {
             aria-hidden="true"
           />
           <h2 class="truncate font-heading text-lg font-bold lg:text-2xl">{{ team.name }}</h2>
-          <span
-            v-if="!isRounds"
-            class="col-start-2 text-sm font-semibold text-muted-foreground tabular-nums lg:text-lg"
-          >
-            {{ wayToGoal(team) }}
-          </span>
         </div>
 
         <ul v-if="!isSolo" class="flex flex-wrap gap-1.5">
@@ -122,13 +113,29 @@ const wayToGoal = (team: Team): string => {
         </ul>
       </div>
 
-      <p v-if="isRounds" class="grid shrink-0 justify-items-center tabular-nums">
-        <span class="font-heading text-4xl leading-none font-bold lg:text-7xl">
-          {{ team.score }}
-        </span>
-        <span class="text-sm font-semibold text-muted-foreground lg:text-lg">
-          {{ t('rounds.points_unit', team.score) }}
-        </span>
+      <p class="grid shrink-0 justify-items-center tabular-nums">
+        <template v-if="isRounds">
+          <span class="font-heading text-4xl leading-none font-bold lg:text-7xl">
+            {{ team.score }}
+          </span>
+          <span class="text-sm font-semibold text-muted-foreground lg:text-lg">
+            {{ t('rounds.points_unit', team.score) }}
+          </span>
+        </template>
+        <template v-else-if="fieldsLeftOf(team) > 0">
+          <span class="font-heading text-4xl leading-none font-bold lg:text-7xl">
+            {{ fieldsLeftOf(team) }}
+          </span>
+          <span class="text-sm font-semibold text-muted-foreground lg:text-lg">
+            {{ t('game.fields_unit', fieldsLeftOf(team)) }}
+          </span>
+        </template>
+        <template v-else>
+          <Flag class="size-8 lg:size-14" aria-hidden="true" />
+          <span class="text-sm font-semibold text-muted-foreground lg:text-lg">
+            {{ t('game.at_goal') }}
+          </span>
+        </template>
       </p>
     </article>
   </section>

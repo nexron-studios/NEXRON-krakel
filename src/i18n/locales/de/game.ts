@@ -3,8 +3,9 @@ export default {
   teams: 'Teams',
   start: 'Start',
   goal: 'Ziel',
-  fields_left: 'noch {n} Feld | noch {n} Felder',
   at_goal: 'im Ziel',
+  /** Under the big number of fields a team still has to go. */
+  fields_unit: 'Feld übrig | Felder übrig',
   presenting: 'stellt dar',
   menu: 'Menü',
   admin: 'Admin',
