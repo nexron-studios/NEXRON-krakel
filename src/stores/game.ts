@@ -60,7 +60,7 @@ const MS_PER_SECOND = 1000
 
 export const DEFAULT_SETTINGS: Settings = {
   turnSeconds: { draw: 60, explain: 60, mime: 60 },
-  memorizeSeconds: 15,
+  pickSeconds: 25,
   valueOffset: 0,
   isSoundOn: true,
   isMusicOn: true,
@@ -389,7 +389,7 @@ export const useGameStore = defineStore(
       return decks.value[stack].pop()!
     }
 
-    const memorizeEndsAt = () => Date.now() + settings.value.memorizeSeconds * MS_PER_SECOND
+    const memorizeEndsAt = () => Date.now() + settings.value.pickSeconds * MS_PER_SECOND
 
     const chooseStack = (stack: StackValue) => {
       if (status.value !== 'playing' || turn.value.kind !== 'chooseStack') return
@@ -729,7 +729,7 @@ export const useGameStore = defineStore(
         for (const phase of [store.turn, store.undoSnapshot?.turn]) {
           if (phase && 'remainingMs' in phase) phase.durationMs ??= phase.remainingMs
           if (phase?.kind === 'memorize') {
-            phase.endsAt ??= Date.now() + store.settings.memorizeSeconds * MS_PER_SECOND
+            phase.endsAt ??= Date.now() + store.settings.pickSeconds * MS_PER_SECOND
           }
           if (phase?.kind === 'result' || phase?.kind === 'roundResult') {
             phase.nextAt ??= resultNextAt()

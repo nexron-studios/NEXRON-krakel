@@ -18,7 +18,7 @@ const game = (turnCount: number, teamCount: number, roundCount: number): GameSna
   teams: Array.from({ length: teamCount }, (_, i) => team(`t${i}`, 0)),
   settings: {
     turnSeconds: { draw: 60, explain: 60, mime: 60 },
-    memorizeSeconds: 10,
+    pickSeconds: 10,
     valueOffset: 0,
     isSoundOn: true,
     isMusicOn: true,

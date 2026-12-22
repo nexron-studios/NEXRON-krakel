@@ -11,7 +11,7 @@ import { useGameStore } from '@/stores/game'
 import type { GameMode } from '@/types/game.type'
 import { ROUND_COUNT_OPTIONS } from '@/utils/game/rounds'
 
-const MEMORIZE_SECONDS = [5, 10, 15, 20]
+const PICK_SECONDS = [10, 15, 20, 25]
 const VALUE_OFFSETS = [-2, -1, 0, 1, 2]
 
 const store = useGameStore()
@@ -35,7 +35,7 @@ const modeOptions = computed(() => [
 ])
 const roundCountOptions = ROUND_COUNT_OPTIONS.map((value) => ({ value, label: String(value) }))
 const memorizeOptions = computed(() =>
-  MEMORIZE_SECONDS.map((value) => ({ value, label: t('setup.seconds', { n: value }) }))
+  PICK_SECONDS.map((value) => ({ value, label: t('setup.seconds', { n: value }) }))
 )
 const offsetOptions = computed(() =>
   VALUE_OFFSETS.map((value) => ({ value, label: offsetLabel(value) }))
@@ -53,9 +53,9 @@ const roundCount = computed({
   get: () => store.settings.roundCount,
   set: (roundCount: number) => store.updateSettings({ roundCount })
 })
-const memorizeSeconds = computed({
-  get: () => store.settings.memorizeSeconds,
-  set: (memorizeSeconds: number) => store.updateSettings({ memorizeSeconds })
+const pickSeconds = computed({
+  get: () => store.settings.pickSeconds,
+  set: (pickSeconds: number) => store.updateSettings({ pickSeconds })
 })
 const valueOffset = computed({
   get: () => store.settings.valueOffset,
@@ -117,7 +117,7 @@ const valueOffset = computed({
         {{ t('setup.memorize_seconds') }}
       </p>
       <SetupSegmented
-        v-model="memorizeSeconds"
+        v-model="pickSeconds"
         :options="memorizeOptions"
         :label="t('setup.memorize_seconds')"
       />
