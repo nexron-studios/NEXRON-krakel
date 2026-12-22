@@ -3,18 +3,18 @@
     "terms": [
       "Kirschblüte",
       "Neuanfang",
-      "Dirigentenstab",
+      "Lügendetektor",
       "Zuckerhut",
-      "Pfennigfuchser",
-      "Fallschirmsprung"
+      "Kreisverkehr",
+      "Abschlussball"
     ],
     "open": 5
   },
   {
     "terms": [
-      "Teelicht",
-      "Schubladendenken",
-      "Pfannenwender",
+      "Hosenträger",
+      "Lebenskünstler",
+      "Schornsteinfeger",
       "Schweineohr",
       "Hausmannskost",
       "Regentanz"
@@ -25,21 +25,21 @@
     "terms": [
       "Gänsefüßchen",
       "Prüfungsangst",
-      "Daumenlutschen",
+      "Klapperschlange",
       "Falltür",
-      "Ehrenrunde",
+      "Winterschlaf",
       "Wellenreiten"
     ],
     "open": 5
   },
   {
     "terms": [
-      "Eisberg",
-      "Schwiegermutter",
-      "Haarewaschen",
+      "Kalorienbombe",
+      "Fehlkauf",
+      "Mutprobe",
       "Bärentatze",
       "Warteschlange",
-      "Fingerschnippen"
+      "Hindernislauf"
     ],
     "open": 4
   },
@@ -47,20 +47,20 @@
     "terms": [
       "Kuhfladen",
       "Sonntagsbraten",
-      "Händeklatschen",
-      "Türklinke",
-      "Wolkenkuckucksheim",
+      "Wichtelgeschenk",
+      "Zickzackkurs",
+      "Fremdsprache",
       "Schattenspiel"
     ],
     "open": 2
   },
   {
     "terms": [
-      "Pferdeschwanz",
+      "Holzklasse",
       "Ruhestand",
       "Schulterklopfen",
-      "Rote Karte",
-      "Wartebank",
+      "Pfeffermühle",
+      "Nachzügler",
       "Wasserratte"
     ],
     "open": 3
@@ -78,11 +78,11 @@
   },
   {
     "terms": [
-      "Pfauenauge",
+      "Krabbelgruppe",
       "Silberhochzeit",
       "Stelzenlauf",
-      "Maiskolben",
-      "Kuckucksei",
+      "Glaskugel",
+      "Eifersucht",
       "Kartentrick"
     ],
     "open": 3
@@ -92,18 +92,18 @@
       "Straußenei",
       "Doppelpass",
       "Großmaul",
-      "Krebsschere",
+      "Rumpelkammer",
       "Halbzeitpause",
-      "Daumendrücken"
+      "Segelflugzeug"
     ],
     "open": 0
   },
   {
     "terms": [
       "Goldbarren",
-      "Quasselstrippe",
+      "Frühaufsteher",
       "Hütchenspieler",
-      "Weltkarte",
+      "Wetterhahn",
       "Sonnenanbeter",
       "Elfmeterschießen"
     ],
@@ -113,28 +113,28 @@
     "terms": [
       "Ringfinger",
       "Kurzurlaub",
-      "Enterhaken",
+      "Volltreffer",
       "Eckfahne",
-      "Katzenjammer",
+      "Nachtmensch",
       "Schuhplattler"
     ],
     "open": 5
   },
   {
     "terms": [
-      "Eierschale",
+      "Hexenhaus",
       "Hauptgewinn",
       "Schlangenbeschwörer",
       "Scherenschnitt",
-      "Grundstein",
-      "Schneeschippen"
+      "Einzelgänger",
+      "Sterngucker"
     ],
     "open": 5
   },
   {
     "terms": [
       "Schmetterlingsnetz",
-      "Drahtzieher",
+      "Denkpause",
       "Wahrsagerin",
       "Hummerschere",
       "Dauerwelle",
@@ -143,7 +143,7 @@
     "open": 2
   },
   {
-    "terms": ["Dominostein", "Wechselgeld", "Hofnarr", "Sternbild", "Zeitzone", "Karateschlag"],
+    "terms": ["Dominostein", "Ehrenwort", "Hofnarr", "Sternbild", "Zeitzone", "Karateschlag"],
     "open": 0
   },
   {
@@ -151,7 +151,7 @@
       "Fliegenfänger",
       "Nieselregen",
       "Kartenlegerin",
-      "Luftmatratze",
+      "Stempeluhr",
       "Hausordnung",
       "Naschkatze"
     ],
@@ -159,33 +159,26 @@
   },
   {
     "terms": [
-      "Ausrufezeichen",
+      "Sicherheitsnadel",
       "Winterspeck",
       "Sterndeuter",
       "Flohzirkus",
-      "Eiertanz",
+      "Lampenfieber",
       "Traumdeuter"
     ],
     "open": 0
   },
   {
-    "terms": [
-      "Schultüte",
-      "Staubfänger",
-      "Wünschelrute",
-      "Gepäckträger",
-      "Affenzahn",
-      "Bankräuber"
-    ],
+    "terms": ["Testbild", "Staubfänger", "Wünschelrute", "Gepäckträger", "Affenzahn", "Bankräuber"],
     "open": 3
   },
   {
     "terms": [
       "Schlafwagen",
-      "Meilenstein",
+      "Lebensfreude",
       "Puppenspieler",
       "Honigtopf",
-      "Schnapsidee",
+      "Gastfreundschaft",
       "Goldwäscher"
     ],
     "open": 3
@@ -202,14 +195,7 @@
     "open": 1
   },
   {
-    "terms": [
-      "Hasenohren",
-      "Rohrkrepierer",
-      "Lupenglas",
-      "Nasenbär",
-      "Höhepunkt",
-      "Schaumschläger"
-    ],
+    "terms": ["Hasenohren", "Kuddelmuddel", "Sonnenstich", "Nasenbär", "Höhepunkt", "Seifenkiste"],
     "open": 3
   },
   {
@@ -218,7 +204,7 @@
       "Schlusslicht",
       "Schlagzeugsolo",
       "Mückenschwarm",
-      "Galgenhumor",
+      "Fundbüro",
       "Schlafmütze"
     ],
     "open": 5
@@ -236,11 +222,11 @@
   },
   {
     "terms": [
-      "Lesezeichen",
-      "Schweinehund",
+      "Fußstapfen",
+      "Familienrat",
       "Schlafwandler",
       "Eisvogel",
-      "Hängepartie",
+      "Homeoffice",
       "Perlentaucher"
     ],
     "open": 5
@@ -251,7 +237,7 @@
       "Kabelsalat",
       "Tiefseetaucher",
       "Räuchermännchen",
-      "Gedankensprung",
+      "Wohnungsbesichtigung",
       "Krippenspiel"
     ],
     "open": 4
@@ -271,22 +257,22 @@
     "terms": [
       "Glockenturm",
       "Nachschlag",
-      "Teigkneten",
+      "Bauchredner",
       "Fuchsschwanz",
-      "Bauchgefühl",
+      "Telefonbuch",
       "Synchronschwimmen"
     ],
     "open": 4
   },
   {
-    "terms": ["Schlafsack", "Tiefpunkt", "Hundepaddeln", "Piratenflagge", "Hintertür", "Parklücke"],
+    "terms": ["Feigenblatt", "Tiefpunkt", "Hundepaddeln", "Adamsapfel", "Hintertür", "Parklücke"],
     "open": 2
   },
   {
     "terms": [
-      "Vogelhäuschen",
+      "Seifenspender",
       "Nervenkitzel",
-      "Rollkoffer",
+      "Möbelrücken",
       "Affenschaukel",
       "Wollmaus",
       "Wassertreten"
@@ -295,18 +281,18 @@
   },
   {
     "terms": [
-      "Elefantenfuß",
-      "Teufelskreis",
+      "Honigkuchenpferd",
+      "Traumjob",
       "Fallrückzieher",
       "Löwenmähne",
-      "Zeitungsente",
-      "Stricknadel"
+      "Glücksgefühl",
+      "Tanzmuffel"
     ],
     "open": 0
   },
   {
     "terms": [
-      "Zebrafell",
+      "Wolkenbruch",
       "Morgengrauen",
       "Saunagang",
       "Schlangenlinie",
@@ -316,7 +302,7 @@
     "open": 5
   },
   {
-    "terms": ["Tintenklecks", "Heimspiel", "Spaßvogel", "Sternwarte", "Eigentor", "Handschlag"],
+    "terms": ["Tintenklecks", "Heimspiel", "Spaßvogel", "Sternwarte", "Eigentor", "Wäscheberg"],
     "open": 2
   },
   {
@@ -326,19 +312,26 @@
       "Eisbaden",
       "Katzenauge",
       "Zielgerade",
-      "Wechseldusche"
+      "Freudentränen"
     ],
     "open": 4
   },
   {
-    "terms": ["Kürbiskopf", "Kaffeepause", "Pechvogel", "Hasenpfote", "Rückenwind", "Dehnübung"],
+    "terms": [
+      "Kulleraugen",
+      "Lebenslauf",
+      "Pechvogel",
+      "Wendeltreppe",
+      "Rückenwind",
+      "Ferienlager"
+    ],
     "open": 4
   },
   {
     "terms": [
-      "Hundeschnauze",
-      "Lockvogel",
-      "Kreidestrich",
+      "Übergepäck",
+      "Geschmackssache",
+      "Drachenflieger",
       "Ziegenbart",
       "Pauschalreise",
       "Rückwärtsrolle"
@@ -347,11 +340,11 @@
   },
   {
     "terms": [
-      "Hahnenschrei",
-      "Gutschein",
-      "Gewichtheber",
+      "Zuckerdose",
+      "Waffenstillstand",
+      "Geisterstunde",
       "Milchstraße",
-      "Katzentisch",
+      "Aussteiger",
       "Schüttelfrost"
     ],
     "open": 2
@@ -359,11 +352,11 @@
   {
     "terms": [
       "Stadtmauer",
-      "Notgroschen",
+      "Wunderkind",
       "Ziehharmonika",
-      "Entenschnabel",
+      "Sendeschluss",
       "Lückentext",
-      "Frühsport"
+      "Mädelsabend"
     ],
     "open": 4
   },
@@ -372,7 +365,7 @@
       "Storchennest",
       "Heuschnupfen",
       "Sonnengruß",
-      "Storchenbein",
+      "Ohrläppchen",
       "Frühjahrsmüdigkeit",
       "Schneidersitz"
     ],
@@ -382,7 +375,7 @@
     "terms": [
       "Heiligenschein",
       "Katzensprung",
-      "Plaudertasche",
+      "Schreibmaschine",
       "Fischschwarm",
       "Steuererklärung",
       "Lotussitz"
@@ -390,15 +383,29 @@
     "open": 1
   },
   {
-    "terms": ["Fischauge", "Krebsgang", "Burgfräulein", "Nadelöhr", "Flugangst", "Kniebeuge"],
+    "terms": [
+      "Kopfsteinpflaster",
+      "Rätselraten",
+      "Burgfräulein",
+      "Nadelöhr",
+      "Flugangst",
+      "Glockenspiel"
+    ],
     "open": 1
   },
   {
-    "terms": ["Sägezahn", "Augapfel", "Kusshand", "Haifischzahn", "Schneckentempo", "Haarspray"],
+    "terms": [
+      "Sägezahn",
+      "Augapfel",
+      "Schraubstock",
+      "Haifischzahn",
+      "Schneckentempo",
+      "Selbstauslöser"
+    ],
     "open": 4
   },
   {
-    "terms": ["Pottwal", "Prügelknabe", "Kniefall", "Drahtesel", "Klassensprecher", "Floßfahrt"],
+    "terms": ["Pottwal", "Postleitzahl", "Kniefall", "Drahtesel", "Klassensprecher", "Floßfahrt"],
     "open": 1
   },
   {
@@ -414,71 +421,57 @@
   },
   {
     "terms": [
-      "Zahnrad",
+      "Bauchladen",
       "Spitzenreiter",
-      "Staubwischen",
+      "Gegenwind",
       "Buckelwal",
-      "Zitterpartie",
-      "Verbeugung"
+      "Stammbaum",
+      "Schäfchenzählen"
     ],
     "open": 1
   },
   {
     "terms": [
       "Holzhammer",
-      "Elfenbeinturm",
-      "Kratzfuß",
+      "Kassenzettel",
+      "Hundeschlitten",
       "Vorschlaghammer",
       "Sparstrumpf",
-      "Drachensteigen"
+      "Aprilscherz"
     ],
     "open": 4
   },
   {
-    "terms": [
-      "Drahtseil",
-      "Kaffeesatz",
-      "Zähneknirschen",
-      "Murmelbahn",
-      "Löwenanteil",
-      "Treueschwur"
-    ],
+    "terms": ["Drahtseil", "Kaffeesatz", "Zähneknirschen", "Murmelbahn", "Zugvogel", "Wasserwaage"],
     "open": 1
   },
   {
-    "terms": ["Hochseil", "Trauzeuge", "Schwurfinger", "Ampelmännchen", "Faulpelz", "Kinnhaken"],
+    "terms": ["Hochseil", "Trauzeuge", "Salatschleuder", "Ampelmännchen", "Faulpelz", "Kinnhaken"],
     "open": 1
   },
   {
     "terms": [
       "Kapitänsmütze",
-      "Paradiesvogel",
+      "Biotonne",
       "Trapezkünstler",
       "Schlepplift",
-      "Einzelkind",
+      "Feierlaune",
       "Gänsemarsch"
     ],
     "open": 0
   },
   {
-    "terms": [
-      "Schneekugel",
-      "Funkloch",
-      "Hammerwurf",
-      "Goldmedaille",
-      "Verkaufsschlager",
-      "Polonäse"
-    ],
+    "terms": ["Augenringe", "Funkloch", "Hammerwurf", "Dachrinne", "Verkaufsschlager", "Polonäse"],
     "open": 3
   },
   {
     "terms": [
       "Hagelkorn",
       "Hinterhof",
-      "Leberhaken",
+      "Daumenkino",
       "Ankerkette",
       "Hundewetter",
-      "Magenschwinger"
+      "Kaninchenstall"
     ],
     "open": 2
   },
@@ -486,9 +479,9 @@
     "terms": [
       "Schneebrille",
       "Zeitumstellung",
-      "Schienbeintritt",
+      "Poltergeist",
       "Zwiebelturm",
-      "Hausaufgaben",
+      "Gehirnjogging",
       "Flaschendrehen"
     ],
     "open": 1
@@ -496,11 +489,11 @@
   {
     "terms": [
       "Tauchermaske",
-      "Trittbrettfahrer",
+      "Selbstgespräch",
       "Bauchlandung",
       "Bommelmütze",
       "Mittagstief",
-      "Bruchlandung"
+      "Verdauungsspaziergang"
     ],
     "open": 5
   },
@@ -510,60 +503,60 @@
       "Pechsträhne",
       "Notlandung",
       "Fausthandschuh",
-      "Feuerprobe",
-      "Schwerelosigkeit"
+      "Hitzewelle",
+      "Lichthupe"
     ],
     "open": 0
   },
   {
-    "terms": ["Latzhose", "Logenplatz", "Rückenlage", "Frostbeule", "Luftschloss", "Notausgang"],
+    "terms": ["Latzhose", "Logenplatz", "Opernsänger", "Frostbeule", "Jugendherberge", "Witzbold"],
     "open": 2
   },
   {
-    "terms": [
-      "Lederhose",
-      "Speckgürtel",
-      "Hufschmied",
-      "Fuchsbau",
-      "Wissensdurst",
-      "Schwarzfahrer"
-    ],
+    "terms": ["Lederhose", "Blind Date", "Hufschmied", "Fuchsbau", "Lehrerzimmer", "Schwarzfahrer"],
     "open": 5
   },
   {
-    "terms": ["Heuhaufen", "Sprachrohr", "Miesepeter", "Hosenboden", "Donnerwetter", "Seitenlage"],
+    "terms": [
+      "Lockenwickler",
+      "Schulleiter",
+      "Miesepeter",
+      "Glücksbringer",
+      "Donnerwetter",
+      "Großeinkauf"
+    ],
     "open": 3
   },
   {
     "terms": [
-      "Hemdsärmel",
+      "Sorgenfalten",
       "Herzschmerz",
-      "Lockenkopf",
-      "Schulterpolster",
-      "Kirchenmaus",
+      "Sekundenschlaf",
+      "Kriechspur",
+      "Tagtraum",
       "Hechtsprung"
     ],
     "open": 3
   },
   {
     "terms": [
-      "Fingerabdruck",
+      "Zaunkönig",
       "Tarnkappe",
       "Passkontrolle",
       "Haifischflosse",
       "Nachspielzeit",
-      "Pizzabote"
+      "Kettenhund"
     ],
     "open": 4
   },
   {
     "terms": [
-      "Nackenrolle",
+      "Nikolausstiefel",
       "Dauerkarte",
       "Sicherheitskontrolle",
       "Flaschenschiff",
       "Frühjahrsputz",
-      "Kopfschütteln"
+      "Heimwerker"
     ],
     "open": 3
   },
@@ -572,20 +565,20 @@
       "Ohrensessel",
       "Wiegenlied",
       "Sternsinger",
-      "Melkschemel",
-      "Schattenseite",
+      "Aktenberg",
+      "Gewohnheitstier",
       "Flickflack"
     ],
     "open": 4
   },
   {
-    "terms": ["Kuhfuß", "Ladenhüter", "Vollbremsung", "Pferdeapfel", "Warmduscher", "Radschlag"],
+    "terms": ["Dachboden", "Erzfeind", "Vollbremsung", "Pferdeapfel", "Musterschüler", "Radschlag"],
     "open": 1
   },
   {
     "terms": [
       "Granatapfel",
-      "Luftnummer",
+      "Einbahnstraße",
       "Bodenturnen",
       "Schildkrötenpanzer",
       "Schmerzensgeld",
@@ -596,21 +589,21 @@
   {
     "terms": [
       "Mausloch",
-      "Papiertiger",
+      "Alleskönner",
       "Tellerwäscher",
       "Steuerrad",
       "Gedächtnislücke",
-      "Seilspringen"
+      "Walross"
     ],
     "open": 0
   },
   {
     "terms": [
       "Milchzahn",
-      "Sitzplatz",
-      "Saftpresse",
+      "Lottogewinn",
+      "Nachtwanderung",
       "Bratapfel",
-      "Bananenrepublik",
+      "Anfängerglück",
       "Augenrollen"
     ],
     "open": 0
@@ -618,8 +611,8 @@
   {
     "terms": [
       "Zitronenfalter",
-      "Tatendrang",
-      "Wettrennen",
+      "Visitenkarte",
+      "Ameisenbär",
       "Zitronenpresse",
       "Wackelkontakt",
       "Fahrradpumpe"
@@ -627,14 +620,14 @@
     "open": 2
   },
   {
-    "terms": ["Pfauenrad", "Saustall", "Wettessen", "Fliegengitter", "Bärendienst", "Fingerhakeln"],
+    "terms": ["Gewächshaus", "Saustall", "Wettessen", "Fliegengitter", "Glatteis", "Fingerhakeln"],
     "open": 0
   },
   {
     "terms": [
       "Tausendfüßler",
       "Herzensbrecher",
-      "Schlagloch",
+      "Junggesellenabschied",
       "Papierdrache",
       "Spritztour",
       "Eierwerfen"
@@ -645,7 +638,7 @@
     "terms": [
       "Brombeerhecke",
       "Besserwisser",
-      "Bettenmachen",
+      "Dudelsack",
       "Anführungszeichen",
       "Wühltisch",
       "Bockspringen"
@@ -654,19 +647,19 @@
   },
   {
     "terms": [
-      "Halbmond",
+      "Dreckspatz",
       "Bruchrechnung",
-      "Rasenmähen",
+      "Völlegefühl",
       "Maulwurfshügel",
       "Sahnehäubchen",
-      "Nähmaschine"
+      "Handlesen"
     ],
     "open": 3
   },
   {
     "terms": [
       "Osternest",
-      "Pferdefuß",
+      "Selbstvertrauen",
       "Mondlandung",
       "Feuersalamander",
       "Katerfrühstück",
@@ -680,7 +673,7 @@
       "Fehlstart",
       "Apfeltauchen",
       "Dornenhecke",
-      "Gassenhauer",
+      "Strafzettel",
       "Baumstammwerfen"
     ],
     "open": 1
@@ -689,19 +682,19 @@
     "terms": [
       "Rosendorn",
       "Glückssträhne",
-      "Holzhacken",
+      "Umzugschaos",
       "Kaktusstachel",
       "Ohrenschmaus",
-      "Klimmzug"
+      "Seepferdchen"
     ],
     "open": 4
   },
   {
     "terms": [
-      "Angelhaken",
+      "Strafarbeit",
       "Irrfahrt",
-      "Bohrhammer",
-      "Schlüsselloch",
+      "Hängebrücke",
+      "Fensterladen",
       "Nebelbank",
       "Presslufthammer"
     ],
@@ -733,7 +726,7 @@
     "terms": [
       "Sonnenblumenkern",
       "Endspurt",
-      "Achselzucken",
+      "Schnarchnase",
       "Blindschleiche",
       "Doppelkinn",
       "Fliesenleger"
@@ -742,7 +735,7 @@
   },
   {
     "terms": [
-      "Kürbiskern",
+      "Käseglocke",
       "Affentheater",
       "Hüftschwung",
       "Doppelpunkt",
@@ -753,9 +746,9 @@
   },
   {
     "terms": [
-      "Pflaumenkern",
+      "Kuckucksuhr",
       "Muntermacher",
-      "Fensterleder",
+      "Teppichklopfer",
       "Schiffsschraube",
       "Seifenoper",
       "Werwolf"
@@ -766,28 +759,21 @@
     "terms": [
       "Zuckerrohr",
       "Liebeskummer",
-      "Wäscheschleuder",
+      "Klingelstreich",
       "Bierdeckel",
-      "Höhenangst",
-      "Schleudergang"
+      "Langschläfer",
+      "Gleitschirm"
     ],
     "open": 0
   },
   {
-    "terms": [
-      "Kartoffelsack",
-      "Wandertag",
-      "Handbremse",
-      "Trauerweide",
-      "Elefantengedächtnis",
-      "Pizzabäcker"
-    ],
+    "terms": ["Kartoffelsack", "Wandertag", "Handbremse", "Trauerweide", "Rückfall", "Pizzabäcker"],
     "open": 1
   },
   {
     "terms": [
-      "Fragezeichen",
-      "Hexenkessel",
+      "Stoßdämpfer",
+      "Spätzünder",
       "Föhnfrisur",
       "Sonnenstrahl",
       "Schlaumeier",
@@ -798,8 +784,8 @@
   {
     "terms": [
       "Wagenheber",
-      "Schreibtischtäter",
-      "Liegestuhl",
+      "Streitschlichter",
+      "Juckpulver",
       "Schwebebalken",
       "Spickzettel",
       "Tankwart"
@@ -807,7 +793,7 @@
     "open": 2
   },
   {
-    "terms": ["Maßkrug", "Henkersmahlzeit", "Sonnenliege", "Geodreieck", "Holzweg", "Einradfahrer"],
+    "terms": ["Maßkrug", "Fehlalarm", "Kontrabass", "Geodreieck", "Glücksfall", "Einradfahrer"],
     "open": 3
   },
   {
@@ -817,7 +803,7 @@
       "Sauerstoffmaske",
       "Käseloch",
       "Streithahn",
-      "Stoßstange"
+      "Siegerpose"
     ],
     "open": 4
   },
@@ -825,7 +811,7 @@
     "terms": [
       "Steckbrief",
       "Brieffreund",
-      "Trillerpfeife",
+      "Weinprobe",
       "Drachenschwanz",
       "Einmaleins",
       "Tandemsprung"
@@ -836,8 +822,8 @@
     "terms": [
       "Kartoffelnase",
       "Orangenhaut",
-      "Huckepack",
-      "Knollennase",
+      "Wimpernklimpern",
+      "Wespentaille",
       "Falschgeld",
       "Rückenmassage"
     ],
@@ -845,7 +831,7 @@
   },
   {
     "terms": [
-      "Hakennase",
+      "Fieberthermometer",
       "Ziegenpeter",
       "Feuerschlucker",
       "Stupsnase",
@@ -858,8 +844,8 @@
     "terms": [
       "Spitzbart",
       "Kaffeekränzchen",
-      "Roboterarm",
-      "Schnauzbart",
+      "Frechdachs",
+      "Blitzableiter",
       "Vorfreude",
       "Schulterwurf"
     ],
@@ -867,9 +853,9 @@
   },
   {
     "terms": [
-      "Zielscheibe",
+      "Plattfuß",
       "Spurensuche",
-      "Badeente",
+      "Mülltrennung",
       "Fernsehturm",
       "Spaßbremse",
       "Faschingsumzug"
@@ -878,12 +864,12 @@
   },
   {
     "terms": [
-      "Bartstoppeln",
+      "Flimmerkiste",
       "Schokoladenseite",
       "Schultersieg",
-      "Topfschnitt",
+      "Schäfchenwolken",
       "Sackgasse",
-      "Händchenhalten"
+      "Partnerlook"
     ],
     "open": 4
   },
@@ -891,25 +877,25 @@
     "terms": [
       "Wuschelkopf",
       "Trostpreis",
-      "Wasserbombe",
-      "Pferdegebiss",
+      "Stuhlkreis",
+      "Hühnerleiter",
       "Schienenersatzverkehr",
       "Gruppenkuscheln"
     ],
     "open": 4
   },
   {
-    "terms": ["Hasenzähne", "Auswärtsspiel", "Spieluhr", "Goldzahn", "Lügenmärchen", "Passfoto"],
+    "terms": ["Hasenzähne", "Auswärtsspiel", "Nachsitzen", "Goldzahn", "Lügenmärchen", "Drehtür"],
     "open": 3
   },
   {
     "terms": [
-      "Schatztruhe",
+      "Blaumann",
       "Kinderkrankheit",
       "Schnitzeljagd",
-      "Schneidezahn",
+      "Doppeldecker",
       "Platzangst",
-      "Brummkreisel"
+      "Achterbahn"
     ],
     "open": 5
   },
@@ -917,32 +903,39 @@
     "terms": [
       "Marmorkuchen",
       "Zwischenmahlzeit",
-      "Gruppenfoto",
+      "Schlusspfiff",
       "Spukschloss",
-      "Kuhhandel",
-      "Reifenschaukel"
+      "Fernbeziehung",
+      "Rückwärtsgang"
     ],
     "open": 5
   },
   {
     "terms": [
-      "Backenzahn",
+      "Pilzkopf",
       "Abseitsfalle",
       "Ritterschlag",
       "Dornenkrone",
-      "Werbepause",
+      "Freundschaftsdienst",
       "Wackelzahn"
     ],
     "open": 3
   },
   {
-    "terms": ["Sonnenuhr", "Geistesblitz", "Duschhaube", "Kronkorken", "Zankapfel", "Schwimmweste"],
+    "terms": [
+      "Sonnenuhr",
+      "Geistesblitz",
+      "Kaffeeklatsch",
+      "Kronkorken",
+      "Generalprobe",
+      "Feinschmecker"
+    ],
     "open": 4
   },
   {
     "terms": [
       "Heuschrecke",
-      "Fettnäpfchen",
+      "Jetlag",
       "Geisterfahrer",
       "Notenschlüssel",
       "Kettenbrief",
@@ -951,15 +944,22 @@
     "open": 0
   },
   {
-    "terms": ["Etagenbett", "Windstille", "Stirnband", "Topfdeckel", "Probezeit", "Morgenmuffel"],
+    "terms": [
+      "Freischwimmer",
+      "Windstille",
+      "Kegelbahn",
+      "Tante-Emma-Laden",
+      "Probezeit",
+      "Morgenmuffel"
+    ],
     "open": 4
   },
   {
     "terms": [
       "Schwertfisch",
       "Kältewelle",
-      "Schweißband",
-      "Würfelzucker",
+      "Wattwanderung",
+      "Rettungsanker",
       "Gruselkabinett",
       "Hupkonzert"
     ],
@@ -980,9 +980,9 @@
     "terms": [
       "Gipfelkreuz",
       "Treuepunkte",
-      "Strippenzieher",
+      "Murmeltier",
       "Bahnschranke",
-      "Gedankenblitz",
+      "Pfandflasche",
       "Hitzkopf"
     ],
     "open": 0
@@ -1004,9 +1004,9 @@
   },
   {
     "terms": [
-      "Schulranzen",
+      "Leitplanke",
       "Zungenbrecher",
-      "Zwiebelschneiden",
+      "Fahrgemeinschaft",
       "Sektkorken",
       "Zeitdruck",
       "Schweißausbruch"
@@ -1016,7 +1016,7 @@
   {
     "terms": [
       "Hammerhai",
-      "Marktlücke",
+      "Lebenstraum",
       "Nachtwächter",
       "Eierkopf",
       "Papierkram",
@@ -1025,17 +1025,17 @@
     "open": 4
   },
   {
-    "terms": ["Eieruhr", "Brotzeit", "Geizhals", "Küchenrolle", "Fernweh", "Spielverderber"],
+    "terms": ["Ladebalken", "Brotzeit", "Geizhals", "Traumfänger", "Wanderlust", "Spielverderber"],
     "open": 0
   },
   {
     "terms": [
-      "Klingelschild",
-      "Flaschenhals",
+      "Handynacken",
+      "Familienmensch",
       "Bungeesprung",
-      "Stöckelschuh",
+      "Sicherheitsnetz",
       "Zeitlupe",
-      "Wangenkuss"
+      "Falschparker"
     ],
     "open": 4
   },
@@ -1043,7 +1043,7 @@
     "terms": [
       "Leuchtboje",
       "Bundesjugendspiele",
-      "Lachkrampf",
+      "Kneipentour",
       "Wasserbüffel",
       "Lachfalten",
       "Spitzentanz"
@@ -1051,14 +1051,14 @@
     "open": 1
   },
   {
-    "terms": ["Abflussrohr", "Patenonkel", "Höhlenmensch", "Rohrzange", "Lösegeld", "Skilanglauf"],
+    "terms": ["Fingerhut", "Patenonkel", "Höhlenmensch", "Schutzengel", "Lösegeld", "Skilanglauf"],
     "open": 0
   },
   {
     "terms": [
-      "Pusteblume",
-      "Wasserträger",
-      "Wichtigtuer",
+      "Wurstfinger",
+      "Nachrichtensprecher",
+      "Bärenhunger",
       "Sicherungskasten",
       "Leibgericht",
       "Startschuss"
@@ -1067,19 +1067,19 @@
   },
   {
     "terms": [
-      "Stromzähler",
+      "Bohnenstange",
       "Bücherwurm",
-      "Nägelkauen",
+      "Plappermaul",
       "Kanonenkugel",
       "Suppenkasper",
-      "Kochmütze"
+      "Kaulquappe"
     ],
     "open": 0
   },
   {
     "terms": [
       "Pinnwand",
-      "Gruppenzwang",
+      "Weltenbummler",
       "Unkrautjäten",
       "Brillenschlange",
       "Geheimratsecken",
@@ -1092,7 +1092,7 @@
       "Reißzwecke",
       "Schnäppchenjäger",
       "Backpfeife",
-      "Zeigefinger",
+      "Kerzenständer",
       "Leserbrief",
       "Tanzkurs"
     ],
@@ -1100,7 +1100,7 @@
   },
   {
     "terms": [
-      "Sprossenwand",
+      "Kaiserwetter",
       "Polterabend",
       "Tanzbär",
       "Stachelschwein",
@@ -1115,24 +1115,17 @@
       "Großraumbüro",
       "Türsteher",
       "Kronleuchter",
-      "Pausenhof",
-      "Pantoffelheld"
+      "Muttersprache",
+      "Rasenmäher"
     ],
     "open": 5
   },
   {
-    "terms": [
-      "Heftklammer",
-      "Zeitreise",
-      "Paukenschlag",
-      "Himmelbett",
-      "Brückenschlag",
-      "Diskuswurf"
-    ],
+    "terms": ["Eiszeit", "Zeitreise", "Paukenschlag", "Himmelbett", "Reinfall", "Diskuswurf"],
     "open": 4
   },
   {
-    "terms": ["Bindfaden", "Putzteufel", "Ententanz", "Abendrot", "Schwarzmarkt", "Zähneklappern"],
+    "terms": ["Papierstau", "Putzteufel", "Ententanz", "Abendrot", "Lebensgefährte", "Kehrwoche"],
     "open": 2
   },
   {
@@ -1141,7 +1134,7 @@
       "Stille Post",
       "Fassadenkletterer",
       "Gummibaum",
-      "Amtsschimmel",
+      "Elternabend",
       "Limbotanz"
     ],
     "open": 1
@@ -1152,18 +1145,18 @@
       "Schnapszahl",
       "Ringelreihen",
       "Kompassnadel",
-      "Taubenschlag",
-      "Kniereiter"
+      "Albtraum",
+      "Brieftaube"
     ],
     "open": 4
   },
   {
     "terms": [
       "Gefrierfach",
-      "Trinkgeld",
-      "Wassereimer",
+      "Kostprobe",
+      "Strickleiter",
       "Eiswaffel",
-      "Bewährungsprobe",
+      "Sicherheitsabstand",
       "Reifenpanne"
     ],
     "open": 5
@@ -1174,16 +1167,16 @@
       "Kaufrausch",
       "Eimerkette",
       "Waffeleisen",
-      "Klatschpresse",
-      "Menschenkette"
+      "Nachbarschaftshilfe",
+      "Hungerstreik"
     ],
     "open": 1
   },
   {
     "terms": [
       "Spitztüte",
-      "Faustregel",
-      "Watschelgang",
+      "Schnickschnack",
+      "Maskenball",
       "Weihnachtsstern",
       "Waschbrettbauch",
       "Sonntagsfahrer"
@@ -1191,37 +1184,44 @@
     "open": 2
   },
   {
-    "terms": ["Brotdose", "Erbstück", "Lagerfeuerlied", "Thermoskanne", "Hitzefrei", "Entengang"],
+    "terms": [
+      "Haarnadelkurve",
+      "Erbstück",
+      "Lagerfeuerlied",
+      "Thermoskanne",
+      "Verlobung",
+      "Entengang"
+    ],
     "open": 0
   },
   {
     "terms": [
       "Hafenkran",
       "Kleinanzeige",
-      "Ohrfeige",
+      "Gürteltier",
       "Giraffenhals",
       "Hamsterkauf",
-      "Zähneputzen"
+      "Seekrankheit"
     ],
     "open": 1
   },
   {
     "terms": [
       "Jutebeutel",
-      "Hasenfuß",
-      "Kartoffelschälen",
+      "Rückblick",
+      "Ohnmachtsanfall",
       "Schlüsselanhänger",
-      "Kummerspeck",
+      "Altenheim",
       "Laternenumzug"
     ],
     "open": 3
   },
   {
     "terms": [
-      "Christbaumkugel",
-      "Augenweide",
+      "Mottenkiste",
+      "Wortspiel",
       "Katzenbuckel",
-      "Schlüsselbrett",
+      "Nadelstich",
       "Betriebsausflug",
       "Freudentanz"
     ],
@@ -1230,37 +1230,37 @@
   {
     "terms": [
       "Schirmständer",
-      "Fingerzeig",
+      "Jugendliebe",
       "Zauberkünstler",
-      "Stiefelknecht",
+      "Fotofinish",
       "Rucksacktourist",
       "Waschstraße"
     ],
     "open": 3
   },
   {
-    "terms": ["Krähennest", "Dreisatz", "Dackelblick", "Ausstechform", "Augenmaß", "Windsurfen"],
+    "terms": ["Krähennest", "Dreisatz", "Dackelblick", "Ausstechform", "Gänsehaut", "Windsurfen"],
     "open": 4
   },
   {
     "terms": [
-      "Schuhlöffel",
-      "Kinderstube",
+      "Buchstabensuppe",
+      "Kreuzworträtsel",
       "Fahrkartenkontrolle",
-      "Plateauschuh",
+      "Knopfloch",
       "Wohngemeinschaft",
       "Haareraufen"
     ],
     "open": 2
   },
   {
-    "terms": ["Schulbank", "Brückentag", "Leseratte", "Holzschuh", "Trostpflaster", "Torjubel"],
+    "terms": ["Schulbank", "Brückentag", "Leseratte", "Holzschuh", "Sprechstunde", "Spürhund"],
     "open": 5
   },
   {
     "terms": [
-      "Pfotenabdruck",
-      "Zerreißprobe",
+      "Zollstock",
+      "Stromausfall",
       "Schuhputzer",
       "Zapfsäule",
       "Sturmflut",
@@ -1269,21 +1269,14 @@
     "open": 5
   },
   {
-    "terms": [
-      "Schneepflug",
-      "Märchenstunde",
-      "Nervensäge",
-      "Bierbauch",
-      "Eintagsfliege",
-      "Ziellinie"
-    ],
+    "terms": ["Schneepflug", "Märchenstunde", "Nervensäge", "Bierbauch", "Zauberwort", "Ziellinie"],
     "open": 2
   },
   {
     "terms": [
-      "Meerjungfrau",
-      "Kopfkino",
-      "Kopfnicken",
+      "Vogelscheuche",
+      "Heldentat",
+      "Vielfraß",
       "Gartenteich",
       "Bildschirmschoner",
       "Stirnrunzeln"
@@ -1291,12 +1284,19 @@
     "open": 2
   },
   {
-    "terms": ["Fernrohr", "Klassenclown", "Schwertschlucker", "Sehrohr", "Lästermaul", "Boxkampf"],
+    "terms": [
+      "Warteschleife",
+      "Klassenclown",
+      "Schwertschlucker",
+      "Sehrohr",
+      "Lästermaul",
+      "Taktstock"
+    ],
     "open": 2
   },
   {
     "terms": [
-      "Raumanzug",
+      "Tortendiagramm",
       "Schlüsselbein",
       "Ringkampf",
       "Mondfinsternis",
@@ -1307,17 +1307,17 @@
   },
   {
     "terms": [
-      "Hörrohr",
+      "Tauwetter",
       "Pferdekuss",
       "Drachentöter",
-      "Duschkopf",
+      "Eisbrecher",
       "Vogelperspektive",
       "Straßenmusiker"
     ],
     "open": 0
   },
   {
-    "terms": ["Burggraben", "Ersatzbank", "Messerwerfer", "Seerose", "Stehplatz", "Hantelbank"],
+    "terms": ["Burggraben", "Ersatzbank", "Messerwerfer", "Seerose", "Stehplatz", "Kaffeefahrt"],
     "open": 5
   },
   {
@@ -1326,15 +1326,15 @@
       "Stammgast",
       "Pflastermaler",
       "Hahnenkampf",
-      "Bildungslücke",
-      "Tischdecken"
+      "Weichspüler",
+      "Telefonzelle"
     ],
     "open": 2
   },
   {
     "terms": [
-      "Papierschiff",
-      "Sommerloch",
+      "Treibsand",
+      "Sitzenbleiber",
       "Nachteule",
       "Wetterfahne",
       "Klassenbuch",
@@ -1346,17 +1346,17 @@
     "terms": [
       "Nussknacker",
       "Froschperspektive",
-      "Lautsprecher",
+      "Flugbegleiter",
       "Weißwurst",
       "Nesthäkchen",
-      "Salzteig"
+      "Feierabendbier"
     ],
     "open": 3
   },
   {
     "terms": [
       "Sprungturm",
-      "Gießkannenprinzip",
+      "Bedenkzeit",
       "Brautstrauß",
       "Laugenbrezel",
       "Krähenfüße",
@@ -1368,9 +1368,9 @@
     "terms": [
       "Perlenkette",
       "Schaufensterbummel",
-      "Muskelspiel",
+      "Stinkbombe",
       "Hahnenkamm",
-      "Kehrtwende",
+      "Heimweh",
       "Pfeifkonzert"
     ],
     "open": 4
@@ -1381,20 +1381,20 @@
       "Wetterfrosch",
       "Kopfwäsche",
       "Fahnenstange",
-      "Altweibersommer",
-      "Ohrenputzen"
+      "Elternzeit",
+      "Scherzartikel"
     ],
     "open": 2
   },
   {
-    "terms": ["Herzdame", "Sommerhit", "Nasenputzen", "Feuerleiter", "Notlüge", "Sumoringer"],
+    "terms": ["Herzdame", "Sommerhit", "Tischmanieren", "Feuerleiter", "Notlüge", "Sumoringer"],
     "open": 5
   },
   {
     "terms": [
-      "Taschenmesser",
-      "Sündenbock",
-      "Bierdusche",
+      "Raumstation",
+      "Missverständnis",
+      "Bescherung",
       "Rauchzeichen",
       "Seitenstechen",
       "Sektdusche"
@@ -1405,9 +1405,9 @@
     "terms": [
       "Rauchwolke",
       "Rabattmarke",
-      "Augenzwinkern",
+      "Wickeltisch",
       "Rückspiegel",
-      "Spatzenhirn",
+      "Abenteuerlust",
       "Konfettikanone"
     ],
     "open": 1
@@ -1416,7 +1416,7 @@
     "terms": [
       "Litfaßsäule",
       "Fallobst",
-      "Blitzlicht",
+      "Parkplatzsuche",
       "Schnabeltier",
       "Überstunden",
       "Wadenkrampf"
@@ -1429,7 +1429,7 @@
       "Termindruck",
       "Nasenrümpfen",
       "Rauchschwalbe",
-      "Weltschmerz",
+      "Zwangspause",
       "Seifenrutsche"
     ],
     "open": 2
@@ -1437,8 +1437,8 @@
   {
     "terms": [
       "Schießbude",
-      "Muttersöhnchen",
-      "Händeschütteln",
+      "Hokuspokus",
+      "Zirkusdirektor",
       "Poesiealbum",
       "Notbremse",
       "Dreisprung"
@@ -1449,15 +1449,15 @@
     "terms": [
       "Kachelofen",
       "Schaltjahr",
-      "Karussellfahrt",
+      "Geigenbogen",
       "Mohnbrötchen",
       "Sommerschlussverkauf",
-      "Fingerpuppe"
+      "Holzbein"
     ],
     "open": 1
   },
   {
-    "terms": ["Glücksrad", "Rabenmutter", "Blindekuh", "Hefezopf", "Liebesbrief", "Handpuppe"],
+    "terms": ["Glücksrad", "Störenfried", "Löwenbändiger", "Hefezopf", "Kinderkram", "Heulsuse"],
     "open": 0
   }
 ]
