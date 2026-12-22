@@ -6,18 +6,33 @@ import TurnAct from '@/components/game/turn/TurnAct.vue'
 import TurnChooseStack from '@/components/game/turn/TurnChooseStack.vue'
 import TurnMemorize from '@/components/game/turn/TurnMemorize.vue'
 import TurnResult from '@/components/game/turn/TurnResult.vue'
+import TurnRoundAct from '@/components/game/turn/TurnRoundAct.vue'
+import TurnRoundReady from '@/components/game/turn/TurnRoundReady.vue'
+import TurnRoundResult from '@/components/game/turn/TurnRoundResult.vue'
 import LanPhoneMark from '@/components/lan/LanPhoneMark.vue'
 import { useLanHost } from '@/composables/useLanHost'
 import { useGameStore } from '@/stores/game'
 import type { TurnPhase } from '@/types/game.type'
 
-const PHASE_ORDER: TurnPhase['kind'][] = ['chooseStack', 'memorize', 'act', 'result']
+// One mode only ever uses its own phases, so the two sequences share one order.
+const PHASE_ORDER: TurnPhase['kind'][] = [
+  'chooseStack',
+  'memorize',
+  'act',
+  'result',
+  'roundReady',
+  'roundAct',
+  'roundResult'
+]
 const PHASE_VIEW = {
   chooseStack: TurnChooseStack,
   memorize: TurnMemorize,
   act: TurnAct,
-  result: TurnResult
-} as const
+  result: TurnResult,
+  roundReady: TurnRoundReady,
+  roundAct: TurnRoundAct,
+  roundResult: TurnRoundResult
+} as const satisfies Record<TurnPhase['kind'], unknown>
 
 /** 1 = a step forward (enters from the right), -1 = back by undo. */
 const direction = ref(1)

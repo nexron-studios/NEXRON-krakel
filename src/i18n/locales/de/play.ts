@@ -53,5 +53,12 @@ export default {
   won: {
     title: '{team} gewinnt!',
     hint: 'Eine neue Runde startet am Fernseher.'
+  },
+  round: {
+    ready_hint:
+      'So viele Begriffe wie möglich in {n} Sekunden. Jeder erratene zählt einen Punkt, Überspringen kostet nur Zeit.',
+    ready_watch: '{name} macht sich bereit.',
+    fix_hint: 'Falsch getippt? Am Fernseher lässt sich jeder Begriff umschalten.',
+    won_hint: 'Ein neues Spiel startet am Fernseher.'
   }
 }

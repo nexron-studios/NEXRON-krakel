@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { Eye, Layers, Settings2, Timer, Volume2 } from '@lucide/vue'
+import { Eye, Gamepad2, Layers, Repeat, Settings2, Timer, Volume2 } from '@lucide/vue'
 import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SetupSegmented from '@/components/setup/SetupSegmented.vue'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { useGameStore } from '@/stores/game'
+import type { GameMode } from '@/types/game.type'
+import { ROUND_COUNT_OPTIONS } from '@/utils/game/rounds'
 
 const TURN_SECONDS = [30, 45, 60, 90, 120]
 const MEMORIZE_SECONDS = [5, 10, 15, 20]
@@ -26,12 +28,29 @@ const offsetLabel = (offset: number): string => {
   return '0'
 }
 
+const modeOptions = computed(() => [
+  { value: 'board' as const, label: t('rounds.mode_board') },
+  { value: 'rounds' as const, label: t('rounds.mode_rounds') }
+])
+const roundCountOptions = ROUND_COUNT_OPTIONS.map((value) => ({ value, label: String(value) }))
 const turnOptions = computed(() => secondOptions(TURN_SECONDS))
 const memorizeOptions = computed(() => secondOptions(MEMORIZE_SECONDS))
 const offsetOptions = computed(() =>
   VALUE_OFFSETS.map((value) => ({ value, label: offsetLabel(value) }))
 )
 
+const isRounds = computed(() => store.isRounds)
+// The store keeps mode and round count while a game runs; the controls say so instead of failing.
+const isLocked = computed(() => store.status !== 'setup')
+
+const mode = computed({
+  get: () => store.settings.mode,
+  set: (mode: GameMode) => store.updateSettings({ mode })
+})
+const roundCount = computed({
+  get: () => store.settings.roundCount,
+  set: (roundCount: number) => store.updateSettings({ roundCount })
+})
 const turnSeconds = computed({
   get: () => store.settings.turnSeconds,
   set: (turnSeconds: number) => store.updateSettings({ turnSeconds })
@@ -58,6 +77,36 @@ const valueOffset = computed({
 
     <div class="flex flex-col gap-2">
       <p class="flex items-center gap-2 text-lg font-semibold">
+        <Gamepad2 class="size-5 text-muted-foreground" aria-hidden="true" />
+        {{ t('rounds.mode') }}
+      </p>
+      <SetupSegmented
+        v-model="mode"
+        :options="modeOptions"
+        :label="t('rounds.mode')"
+        :disabled="isLocked"
+      />
+      <p class="text-sm text-pretty text-muted-foreground">
+        {{ isRounds ? t('rounds.mode_rounds_hint') : t('rounds.mode_board_hint') }}
+        <template v-if="isLocked">{{ t('rounds.locked_hint') }}</template>
+      </p>
+    </div>
+
+    <div v-if="isRounds" class="flex flex-col gap-2">
+      <p class="flex items-center gap-2 text-lg font-semibold">
+        <Repeat class="size-5 text-muted-foreground" aria-hidden="true" />
+        {{ t('rounds.round_count') }}
+      </p>
+      <SetupSegmented
+        v-model="roundCount"
+        :options="roundCountOptions"
+        :label="t('rounds.round_count')"
+        :disabled="isLocked"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <p class="flex items-center gap-2 text-lg font-semibold">
         <Timer class="size-5 text-muted-foreground" aria-hidden="true" />
         {{ t('setup.turn_seconds') }}
       </p>
@@ -68,7 +117,7 @@ const valueOffset = computed({
       />
     </div>
 
-    <div class="flex flex-col gap-2">
+    <div v-if="!isRounds" class="flex flex-col gap-2">
       <p class="flex items-center gap-2 text-lg font-semibold">
         <Eye class="size-5 text-muted-foreground" aria-hidden="true" />
         {{ t('setup.memorize_seconds') }}
@@ -80,7 +129,7 @@ const valueOffset = computed({
       />
     </div>
 
-    <div class="flex flex-col gap-2">
+    <div v-if="!isRounds" class="flex flex-col gap-2">
       <p class="flex items-center gap-2 text-lg font-semibold">
         <Layers class="size-5 text-muted-foreground" aria-hidden="true" />
         {{ t('setup.value_offset') }}

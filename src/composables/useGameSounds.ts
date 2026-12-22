@@ -1,6 +1,6 @@
 import { type Ref, watch } from 'vue'
 import { useSound } from '@/composables/useSound'
-import { SOUNDS, soundForOutcome } from '@/data/sounds'
+import { SOUNDS, soundForOutcome, soundForRoundResult, soundForRoundStep } from '@/data/sounds'
 import { useGameStore } from '@/stores/game'
 
 /**
@@ -19,8 +19,22 @@ export const useGameSounds = (isWinnerShown: Ref<boolean>) => {
       if (kind === 'act' && previous === 'memorize') {
         return play(store.isOpenRound ? SOUNDS.openRound : SOUNDS.go)
       }
+      if (kind === 'roundAct' && previous === 'roundReady') return play(SOUNDS.go)
+      if (store.turn.kind === 'roundResult' && previous === 'roundAct') {
+        return play(soundForRoundResult(store.turn.guessed.length))
+      }
       if (store.turn.kind === 'result' && previous === 'act')
         play(soundForOutcome(store.turn.outcome))
+    }
+  )
+
+  // Every dealt term in the rounds mode: the store replaces the phase, so old and new compare.
+  watch(
+    () => store.turn,
+    (turn, previous) => {
+      if (turn.kind !== 'roundAct' || previous.kind !== 'roundAct') return
+      const sound = soundForRoundStep(previous, turn)
+      if (sound) play(sound)
     }
   )
 

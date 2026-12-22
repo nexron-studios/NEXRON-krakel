@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import type { Team } from '@/types/game.type'
 import {
   isGameOver,
+  placeOf,
   ranking,
   roundIndexOf,
   roundPresentation,
+  roundTurnStatus,
   roundWinnerId,
   slotsFor
 } from '../rounds'
@@ -49,5 +51,21 @@ describe('rounds', () => {
   it('should rank by score and keep the playing order on equal scores', () => {
     const order = ranking([team('a', 3), team('b', 5), team('c', 3)]).map((t) => t.id)
     expect(order).toEqual(['b', 'a', 'c'])
+  })
+
+  it('should give equal scores the same place', () => {
+    const teams = [team('a', 7), team('b', 7), team('c', 3)]
+    expect(teams.map((t) => placeOf(teams, t.score))).toEqual([1, 1, 3])
+  })
+
+  it('should tell which teams presented in this round and which still come', () => {
+    // Four teams, the round began with team 2, two turns done: 2 and 3 played, 0 is on.
+    expect([0, 1, 2, 3].map((index) => roundTurnStatus(index, 0, 4, 6))).toEqual([
+      'active',
+      'waiting',
+      'done',
+      'done'
+    ])
+    expect([0, 1].map((index) => roundTurnStatus(index, 1, 2, 2))).toEqual(['waiting', 'active'])
   })
 })

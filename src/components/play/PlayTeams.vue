@@ -10,7 +10,8 @@ const {
   players,
   playerId,
   activeTeamId = null,
-  isPlaying = false
+  isPlaying = false,
+  isRounds = false
 } = defineProps<{
   teams: Team[]
   players: Player[]
@@ -19,6 +20,8 @@ const {
   activeTeamId?: string | null
   /** Shows the fields left and who is on turn. */
   isPlaying?: boolean
+  /** Shows points instead of the fields left. */
+  isRounds?: boolean
 }>()
 
 const { t } = useI18n()
@@ -33,7 +36,7 @@ const memberName = (id: string): string => {
 const fieldsLeft = (team: Team): number => GOAL_POSITION - team.position
 </script>
 
-<!-- The teams with their people; while playing also how far each team still has to go. -->
+<!-- The teams with their people; while playing also how far each team still has to go, or its points. -->
 <template>
   <section class="grid gap-3" aria-labelledby="play-teams-heading">
     <h2 id="play-teams-heading" class="font-heading text-xl font-semibold">
@@ -66,7 +69,12 @@ const fieldsLeft = (team: Team): number => GOAL_POSITION - team.position
           </span>
         </span>
         <span v-if="isPlaying" class="text-sm font-semibold text-muted-foreground tabular-nums">
-          {{ fieldsLeft(team) <= 0 ? t('game.at_goal') : t('game.fields_left', fieldsLeft(team)) }}
+          <template v-if="isRounds">{{ t('global.points', team.score) }}</template>
+          <template v-else>
+            {{
+              fieldsLeft(team) <= 0 ? t('game.at_goal') : t('game.fields_left', fieldsLeft(team))
+            }}
+          </template>
         </span>
         <span v-else />
         <p class="col-start-2 col-end-4 text-sm break-words text-muted-foreground">

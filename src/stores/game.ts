@@ -429,10 +429,9 @@ export const useGameStore = defineStore(
       const team = activeTeam.value
       const isDone = turn.value.kind === 'result' || turn.value.kind === 'roundResult'
       if (status.value !== 'playing' || !isDone || !team) return
-      team.presenterIndex = (team.presenterIndex + 1) % team.playerIds.length
-      activeTeamIndex.value = (activeTeamIndex.value + 1) % teams.value.length
       undoSnapshot.value = null
       turnCount.value++
+      // The last tally stays behind the final ranking, so the turn does not move on to a team.
       if (
         isRounds.value &&
         isGameOver(turnCount.value, teams.value.length, settings.value.roundCount)
@@ -441,6 +440,8 @@ export const useGameStore = defineStore(
         status.value = 'won'
         return
       }
+      team.presenterIndex = (team.presenterIndex + 1) % team.playerIds.length
+      activeTeamIndex.value = (activeTeamIndex.value + 1) % teams.value.length
       turn.value = firstPhase()
     }
 

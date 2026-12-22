@@ -42,3 +42,24 @@ export const ranking = (teams: Team[]): Team[] =>
     .map(({ team }) => team)
 
 export const termOf = (ref: TermRef): string => DECKS[ref.stack][ref.index]!.terms[ref.slot]
+
+/** Equal scores share a place: 7, 7, 3 is 1st, 1st, 3rd. */
+export const placeOf = (teams: Team[], score: number): number =>
+  1 + teams.filter((team) => team.score > score).length
+
+export const roundTurnStatusList = ['done', 'active', 'waiting'] as const
+export type RoundTurnStatus = (typeof roundTurnStatusList)[number]
+
+/** Whether a team already presented in the current round, presents now or still comes. */
+export const roundTurnStatus = (
+  teamIndex: number,
+  activeIndex: number,
+  teamCount: number,
+  turnCount: number
+): RoundTurnStatus => {
+  // Turns run in team order from the round's first team, so the distance behind it decides.
+  const doneInRound = turnCount % teamCount
+  const behindActive = (activeIndex - teamIndex + teamCount) % teamCount
+  if (behindActive === 0) return 'active'
+  return behindActive <= doneInRound ? 'done' : 'waiting'
+}
