@@ -3,6 +3,7 @@ import {
   BookOpen,
   Flag,
   Menu,
+  Moon,
   Music,
   RotateCcw,
   ShieldCheck,
@@ -43,6 +44,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import { useDarkMode } from '@/composables/useDarkMode'
 import { useGameStore } from '@/stores/game'
 
 const isAdminOpen = ref(false)
@@ -52,6 +54,7 @@ const isEndOpen = ref(false)
 const { t } = useI18n()
 const store = useGameStore()
 const { settings } = storeToRefs(store)
+const isDark = useDarkMode()
 
 const repeatTurn = () => {
   store.repeatTurn()
@@ -115,6 +118,14 @@ const endGame = () => store.endGame()
       >
         <Music class="size-5" aria-hidden="true" />
         {{ t('game.music') }}
+      </DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem
+        v-model="isDark"
+        class="gap-2.5 py-2 pl-2.5 text-base"
+        @select.prevent
+      >
+        <Moon class="size-5" aria-hidden="true" />
+        {{ t('global.dark_mode') }}
       </DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem

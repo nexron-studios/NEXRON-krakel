@@ -6,6 +6,9 @@
 @import './transitions.css';
 @import './debug.css';
 
+/* The switch decides, not the system: without this `dark:` would follow prefers-color-scheme. */
+@custom-variant dark (&:is(.dark *));
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

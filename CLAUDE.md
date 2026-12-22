@@ -15,7 +15,9 @@ a TV. Concept and the rule-to-code map: `docs/CONCEPT.md`. Research: `docs/resea
 - **No backend, no TanStack Query, no axios.** The store persists to localStorage. The only server
   part is the LAN relay in `server/` (a Vite plugin, dev and preview): it forwards messages, the TV
   stays the authority over the game.
-- **One light theme.** Played on a TV in a lit room, where a dark UI washes out.
+- **Dark mode is per device** (Jonas, 22.12.2026; before that light only). It follows the system until
+  the switch on the TV is used. It is not a game setting, because those go to every phone. The
+  drawing pad stays light, since strokes are shared in their final colour.
 - **The card terms are written by us**, never copied from the real game.
 - **Hard offset "sticker" shadows are the theme**, so the design gate ignores
   `hard-offset-shadow` (`.impeccable/config.json`).

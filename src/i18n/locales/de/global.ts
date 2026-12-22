@@ -9,5 +9,6 @@ export default {
   fields: '{n} Feld | {n} Felder',
   cancel: 'Abbrechen',
   close: 'Schließen',
-  undo: 'Rückgängig'
+  undo: 'Rückgängig',
+  dark_mode: 'Dunkler Modus'
 }

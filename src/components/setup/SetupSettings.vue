@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Eye, Gamepad2, Layers, Music, Repeat, Settings2, Timer, Volume2 } from '@lucide/vue'
+import { Eye, Gamepad2, Layers, Moon, Music, Repeat, Settings2, Timer, Volume2 } from '@lucide/vue'
 import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SetupSegmented from '@/components/setup/SetupSegmented.vue'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
+import { useDarkMode } from '@/composables/useDarkMode'
 import { useGameStore } from '@/stores/game'
 import type { GameMode } from '@/types/game.type'
 import { ROUND_COUNT_OPTIONS } from '@/utils/game/rounds'
@@ -18,6 +19,8 @@ const { t } = useI18n()
 const titleId = useId()
 const soundId = useId()
 const musicId = useId()
+const darkId = useId()
+const isDark = useDarkMode()
 
 const secondOptions = (values: number[]) =>
   values.map((value) => ({ value, label: t('setup.seconds', { n: value }) }))
@@ -167,6 +170,14 @@ const valueOffset = computed({
         class="mr-2 origin-right scale-125"
         @update:model-value="store.updateSettings({ isMusicOn: $event })"
       />
+    </div>
+
+    <div class="flex items-center justify-between gap-4">
+      <Label :for="darkId" class="flex items-center gap-2 text-lg font-semibold">
+        <Moon class="size-5 text-muted-foreground" aria-hidden="true" />
+        {{ t('global.dark_mode') }}
+      </Label>
+      <Switch :id="darkId" v-model="isDark" class="mr-2 origin-right scale-125" />
     </div>
   </section>
 </template>
