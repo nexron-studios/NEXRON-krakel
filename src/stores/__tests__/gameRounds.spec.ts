@@ -151,6 +151,27 @@ describe('rounds mode', () => {
     expect(store.players.map((player) => player.turns)).toEqual([1, 0, 0, 0])
   })
 
+  it('should bring back the same presenter although a teammate left after the repeat', () => {
+    const store = startRoundsGame()
+    const [annaId, benId] = store.teams[0]!.playerIds
+    store.setPresenter(benId!)
+    store.startRound()
+    store.repeatTurn()
+    store.addPlayer(store.teams[0]!.id, 'Eva')
+    store.removePlayer(annaId!)
+    store.undoRepeatTurn()
+    expect(store.presenter!.name).toBe('Ben')
+  })
+
+  it('should put someone who switches teams level with the new team', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.endRound()
+    store.nextTurn()
+    store.movePlayer(store.teams[0]!.playerIds[0]!, store.teams[1]!.id)
+    expect(store.players[0]).toMatchObject({ name: 'Anna', turns: 0 })
+  })
+
   it('should count a repeated turn once', () => {
     const store = startRoundsGame()
     store.startRound()

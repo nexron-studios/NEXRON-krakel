@@ -64,7 +64,7 @@ interface RepeatSnapshot {
   turn: TurnPhase
   positions: Record<string, number>
   scores: Record<string, number>
-  presenterIndex: number
+  presenterId: string | null
   undo: UndoSnapshot | null
 }
 
@@ -209,6 +209,12 @@ export const useGameStore = defineStore(
       if (team && trimmed) team.name = trimmed
     }
 
+    /** Whoever joins a team starts level with it, not with every missed turn to catch up on. */
+    const fewestTurnsOf = (team: Team): number =>
+      team.playerIds.length === 0
+        ? 0
+        : Math.min(...team.playerIds.map((id) => playerById.value.get(id)?.turns ?? 0))
+
     /** A phone brings its own `id`; joining twice keeps the first entry. */
     const addPlayer = (teamId: string, name: string, id?: string): Player | null => {
       const existing = id ? playerById.value.get(id) : undefined
@@ -218,12 +224,7 @@ export const useGameStore = defineStore(
       if (!team || !trimmed) return null
       // A fourth person would turn a running three-player game into team rules mid-game.
       if (status.value !== 'setup' && isSolo.value) return null
-      // Joining mid-game starts level with the team, not with every missed turn to catch up on.
-      const turns = Math.min(
-        ...team.playerIds.map((mate) => playerById.value.get(mate)?.turns ?? 0)
-      )
-      const player: Player = { id: id ?? newId(), name: trimmed }
-      if (status.value !== 'setup' && Number.isFinite(turns)) player.turns = turns
+      const player: Player = { id: id ?? newId(), name: trimmed, turns: fewestTurnsOf(team) }
       players.value.push(player)
       team.playerIds.push(player.id)
       return player
@@ -284,6 +285,7 @@ export const useGameStore = defineStore(
       const to = teamById.value.get(targetTeamId)
       if (!from || !to || from === to || !canLeaveTeam(playerId)) return false
       dropFromTeam(from, playerId)
+      playerById.value.get(playerId)!.turns = fewestTurnsOf(to)
       to.playerIds.push(playerId)
       return true
     }
@@ -485,7 +487,7 @@ export const useGameStore = defineStore(
         turn: phase,
         positions: Object.fromEntries(teams.value.map((t) => [t.id, t.position])),
         scores: Object.fromEntries(teams.value.map((t) => [t.id, t.score])),
-        presenterIndex: activeTeam.value?.presenterIndex ?? 0,
+        presenterId: presenter.value?.id ?? null,
         undo: undoSnapshot.value
       }
       if (phase.kind === 'result' && undoSnapshot.value) restorePositions(undoSnapshot.value)
@@ -504,7 +506,9 @@ export const useGameStore = defineStore(
         t.position = onBoard(snapshot.positions[t.id] ?? t.position)
         t.score = snapshot.scores[t.id] ?? t.score
       }
-      if (activeTeam.value) activeTeam.value.presenterIndex = snapshot.presenterIndex
+      // By id: the team may have changed since. Whoever left stays gone.
+      const presenterIndex = activeTeam.value?.playerIds.indexOf(snapshot.presenterId ?? '') ?? -1
+      if (activeTeam.value && presenterIndex >= 0) activeTeam.value.presenterIndex = presenterIndex
       undoSnapshot.value = snapshot.undo
       turn.value = snapshot.turn
       fillSlotFromField()
