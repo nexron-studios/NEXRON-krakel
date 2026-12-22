@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import TurnKbd from '@/components/game/turn/TurnKbd.vue'
 import { type StackValue, stackValueList } from '@/types/game.type'
 import { cardValue } from '@/utils/game/moves'
 
@@ -53,7 +52,6 @@ const stacks = computed(() =>
       <span v-if="item.value !== item.stack" class="text-sm text-muted-foreground">
         {{ t('turn.stack_counts', { value: item.value }) }}
       </span>
-      <TurnKbd class="mt-1">{{ item.stack }}</TurnKbd>
     </button>
   </div>
 </template>

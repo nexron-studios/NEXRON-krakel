@@ -20,6 +20,7 @@ export default {
     keys: 'halten geht auch',
     look_away: 'Alle außer {name} schauen weg.',
     look_away_open: 'Offene Runde: nur {name} schaut hin.',
+    drawn: 'Der Zufall hat gezogen. {name} schaut nach, alle anderen schauen weg.',
     check: 'Begriff prüfen',
     check_hint: 'Die Gegner dürfen nachsehen. {team} schaut weg.',
     pick_hint: 'Halten, auf einen Begriff ziehen und loslassen. Oder beim Halten 1 bis {n} drücken.'

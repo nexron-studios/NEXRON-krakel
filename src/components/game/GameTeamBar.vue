@@ -21,7 +21,7 @@ const { positions } = defineProps<{
 const isWide = useMediaQuery('(min-width: 1024px)')
 const { t } = useI18n()
 const store = useGameStore()
-const { teams, activeTeam, activeTeamIndex, presenter, isSolo, isRounds, playerById } =
+const { teams, activeTeam, activeTeamIndex, presenter, isSolo, isRounds, playerById, turn } =
   storeToRefs(store)
 const { connectedPlayerIds } = useLanHost()
 
@@ -34,6 +34,13 @@ const markerTransform = computed(() => {
   const row = Math.floor(activeTeamIndex.value / columns.value)
   return `translate(${column * 100}%, ${row * 100}%)`
 })
+
+/** The event a team carries into its next turn; used up once the active team's result shows. */
+const pendingEvent = (team: Team) => {
+  if (isRounds.value) return null
+  if (turn.value.kind === 'result' && team.id === activeTeam.value?.id) return null
+  return team.nextTurnEvent ?? null
+}
 
 const isPresenting = (teamId: string, playerId: string): boolean =>
   teamId === activeTeam.value?.id && playerId === presenter.value?.id
@@ -91,7 +98,7 @@ const fieldsLeftOf = (team: Team): number => fieldsLeft(team.id, team.position)
           <h2 class="truncate font-heading text-lg font-bold lg:text-2xl">{{ team.name }}</h2>
         </div>
 
-        <div v-if="!isSolo || team.nextTurnEvent" class="flex flex-wrap items-center gap-1.5">
+        <div v-if="!isSolo || pendingEvent(team)" class="flex flex-wrap items-center gap-1.5">
           <ul v-if="!isSolo" class="flex flex-wrap gap-1.5">
             <li
               v-for="playerId in team.playerIds"
@@ -113,7 +120,7 @@ const fieldsLeftOf = (team: Team): number => fieldsLeft(team.id, team.position)
               </span>
             </li>
           </ul>
-          <TurnEventChip v-if="!isRounds && team.nextTurnEvent" :event="team.nextTurnEvent" />
+          <TurnEventChip v-if="pendingEvent(team)" :event="pendingEvent(team)!" />
         </div>
       </div>
 

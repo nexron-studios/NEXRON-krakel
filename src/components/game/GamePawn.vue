@@ -28,14 +28,14 @@ const {
 // Offsets in pawn widths, so several pawns on one field stand side by side.
 const SINGLE = [[0, 0]]
 const PAIR = [
-  [-0.55, 0],
-  [0.55, 0]
+  [-0.7, 0],
+  [0.7, 0]
 ]
 const SQUARE = [
-  [-0.55, -0.55],
-  [0.55, -0.55],
-  [-0.55, 0.55],
-  [0.55, 0.55]
+  [-0.7, -0.7],
+  [0.7, -0.7],
+  [-0.7, 0.7],
+  [0.7, 0.7]
 ]
 
 const offset = computed(() => {
@@ -45,7 +45,10 @@ const offset = computed(() => {
 })
 </script>
 
-<!-- The wrapper is one cell in size, so translating it by 100 % moves the pawn one field. -->
+<!--
+  The wrapper is one cell in size, so translating it by 100 % moves the pawn one field. The light rim
+  and dark outline keep a pawn readable on a field of its own colour.
+-->
 <template>
   <div
     class="pointer-events-none absolute top-0 left-0 transition-transform duration-(--duration-spring-snappy) ease-(--ease-spring-snappy)"
@@ -57,16 +60,17 @@ const offset = computed(() => {
     }"
   >
     <div
-      class="absolute top-1/2 left-1/2 aspect-square w-[38%] transition-transform duration-(--duration-spring-smooth) ease-(--ease-spring-smooth)"
+      class="absolute top-1/2 left-1/2 aspect-square transition-transform duration-(--duration-spring-smooth) ease-(--ease-spring-smooth)"
+      :class="stackCount === 1 ? 'w-[42%]' : 'w-[29%]'"
       :style="{ transform: offset }"
     >
       <div class="size-full" :class="{ 'motion-shake': isKnocked }">
         <div
           :class="
             cn(
-              'size-full rounded-full shadow-md ring-card transition-transform duration-(--duration-spring-snappy) ease-(--ease-spring-snappy)',
+              'size-full rounded-full shadow-md ring-2 ring-card outline-2 outline-offset-2 outline-foreground transition-transform duration-(--duration-spring-snappy) ease-(--ease-spring-snappy) lg:ring-4 lg:outline-3 lg:outline-offset-4',
               TEAM_BG_CLASS[color],
-              isActive ? 'scale-115 ring-4' : 'ring-2'
+              isActive && stackCount === 1 ? 'scale-115' : ''
             )
           "
         />

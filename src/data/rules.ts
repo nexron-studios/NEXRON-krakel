@@ -35,7 +35,7 @@ export interface PresentationRule {
 }
 
 export const RULES_INTRO =
-  'Krake folgt dem Brettspiel Activity Original von Piatnik, Spielregel von 2015.'
+  'Krakel folgt dem Brettspiel Activity Original von Piatnik, Spielregel von 2015.'
 
 export const GOAL_SECTION: RuleSection = {
   id: 'goal',
@@ -82,7 +82,7 @@ export const TURN_SECTION: RuleSection = {
     'Auf jeder Karte stehen sechs Begriffe, je zwei zum Zeichnen, Erklären und Vorspielen. Jedes Feld zeigt zwei Symbole: Von den vier Begriffen dazu sucht sich einen aus, wer darstellt.',
     'Steht eure Figur noch auf dem Start, habt ihr alle sechs Begriffe zur Wahl. Das Symbol neben dem Begriff sagt, wie er dargestellt wird.',
     'Den Begriff sieht, wer darstellt: Knopf gedrückt halten, alle anderen schauen weg. In einer normalen Runde dürfen die anderen Teams ihn danach auch ansehen, um die Regeln zu prüfen.',
-    'Etwa 10 Sekunden zum Einprägen. Dann läuft die Sanduhr. Wie lange, stellt ihr für Zeichnen, Erklären und Pantomime einzeln ein, auch im Spielmenü.',
+    '15 Sekunden zum Aussuchen und Einprägen. Danach läuft die Sanduhr von selbst los, und wer nichts gewählt hat, bekommt einen zufälligen Begriff. Wie lange, stellt ihr für Zeichnen, Erklären und Pantomime einzeln ein, auch im Spielmenü.',
     'Erraten in der Zeit: Eure Figur zieht so viele Felder, wie die Karte wert ist.',
     'Nicht erraten: Die Figur bleibt stehen.',
     'Regel gebrochen: Die Figur bleibt stehen, auch wenn noch richtig geraten wird.',
@@ -151,7 +151,7 @@ export const MORE_SECTIONS: RuleSection[] = [
     title: 'Ereignisfelder',
     icon: Anchor,
     intro:
-      'Die gibt es bei Activity nicht, sie sind eine Erfindung von Krake. Acht Felder tragen ein Ereignis. Es wirkt, wenn eure Figur in eurem Zug dort stehen bleibt.',
+      'Die gibt es bei Activity nicht, sie sind eine Erfindung von Krakel. Acht Felder tragen ein Ereignis. Es wirkt, wenn eure Figur in eurem Zug dort stehen bleibt.',
     points: [
       'Strömung: Ihr treibt zwei Felder vor.',
       'Strudel: Ihr müsst zwei Felder zurück.',
@@ -192,13 +192,13 @@ export const MORE_SECTIONS: RuleSection[] = [
     title: 'Hausregel: Auswahl auf jedem Feld',
     icon: ListChecks,
     intro:
-      'In der Anleitung gibt das Feld genau einen Begriff vor. Bei Krake habt ihr auf jedem Feld vier zur Wahl, damit niemand an einem unbekannten Wort hängen bleibt.'
+      'In der Anleitung gibt das Feld genau einen Begriff vor. Bei Krakel habt ihr auf jedem Feld vier zur Wahl, damit niemand an einem unbekannten Wort hängen bleibt.'
   },
   {
     id: 'decided',
     title: 'Was die Anleitung offen lässt',
     icon: Scale,
-    intro: 'Für diese Fälle sagt die Anleitung nichts. So macht es Krake:',
+    intro: 'Für diese Fälle sagt die Anleitung nichts. So macht es Krakel:',
     points: [
       'Erreichen in einer offenen Runde zwei Teams gleichzeitig das Ziel, gewinnt das Team, das geraten hat. Es zieht zuerst.',
       'Wählt niemand ein Startteam, entscheidet der Zufall.',

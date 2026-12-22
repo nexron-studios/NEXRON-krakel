@@ -12,6 +12,7 @@ const {
   playerId,
   activeTeamId = null,
   isPlaying = false,
+  isResult = false,
   isRounds = false
 } = defineProps<{
   teams: Team[]
@@ -21,6 +22,8 @@ const {
   activeTeamId?: string | null
   /** Shows the fields left and who is on turn. */
   isPlaying?: boolean
+  /** The event of the active team is used up once its result shows. */
+  isResult?: boolean
   /** Shows points instead of the fields left. */
   isRounds?: boolean
 }>()
@@ -89,7 +92,9 @@ const fieldsLeft = (team: Team): number => GOAL_POSITION - team.position
         </span>
         <span v-else />
         <TurnEventChip
-          v-if="isPlaying && !isRounds && team.nextTurnEvent"
+          v-if="
+            isPlaying && !isRounds && team.nextTurnEvent && !(isResult && team.id === activeTeamId)
+          "
           :event="team.nextTurnEvent"
           class="col-start-2"
         />
