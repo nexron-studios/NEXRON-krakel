@@ -27,6 +27,14 @@ import {
 import { createRoundActions } from './gameRounds'
 
 export const MIN_TEAMS = 2
+/** Phases a turn can be started over from: a card or the clock is out, or its tally is shown. */
+const REPEATABLE_KINDS: TurnPhase['kind'][] = [
+  'memorize',
+  'act',
+  'result',
+  'roundAct',
+  'roundResult'
+]
 /** Four pawns in the box. */
 export const MAX_TEAMS = 4
 export const MIN_PLAYERS_PER_TEAM = 2
@@ -415,15 +423,35 @@ export const useGameStore = defineStore(
       status.value = 'won'
     }
 
+    const restorePositions = (snapshot: UndoSnapshot) => {
+      for (const t of teams.value) t.position = snapshot.positions[t.id] ?? t.position
+    }
+
     /** Takes back a mis-tapped result; the turn returns to judging with the timer at zero. */
     const undoLastTurn = () => {
       const snapshot = undoSnapshot.value
       if (!snapshot || turn.value.kind !== 'result') return
-      for (const t of teams.value) t.position = snapshot.positions[t.id] ?? t.position
+      restorePositions(snapshot)
       turn.value = snapshot.turn
       winnerId.value = null
       status.value = 'playing'
       undoSnapshot.value = null
+    }
+
+    const canRepeatTurn = computed(
+      () => status.value === 'playing' && REPEATABLE_KINDS.includes(turn.value.kind)
+    )
+
+    /** Something went wrong: the same team and presenter start the turn over, nothing counts. */
+    const repeatTurn = () => {
+      const phase = turn.value
+      if (!canRepeatTurn.value) return
+      if (phase.kind === 'result' && undoSnapshot.value) restorePositions(undoSnapshot.value)
+      if (phase.kind === 'roundResult' && activeTeam.value) {
+        activeTeam.value.score -= phase.guessed.length
+      }
+      undoSnapshot.value = null
+      turn.value = firstPhase()
     }
 
     const nextTurn = () => {
@@ -508,6 +536,8 @@ export const useGameStore = defineStore(
       isOutcomeAllowed,
       resolveTurn,
       undoLastTurn,
+      canRepeatTurn,
+      repeatTurn,
       nextTurn,
       endGame,
       ...rounds

@@ -105,15 +105,24 @@ watch(isTimeUp, (isUp) => {
           <dd class="font-heading text-3xl leading-none font-semibold">{{ skippedCount }}</dd>
         </div>
       </dl>
-      <Button
-        v-if="!isTimeUp"
-        variant="outline"
-        class="motion-press h-11 touch-manipulation gap-2 rounded-full px-5 text-base"
-        @click="togglePause"
-      >
-        <component :is="isPaused ? Play : Pause" class="size-5" aria-hidden="true" />
-        {{ isPaused ? t('turn.act.resume') : t('turn.act.pause') }}
-      </Button>
+      <div v-if="!isTimeUp" class="flex flex-wrap justify-center gap-2">
+        <Button
+          variant="outline"
+          class="motion-press h-11 touch-manipulation gap-2 rounded-full px-5 text-base"
+          @click="togglePause"
+        >
+          <component :is="isPaused ? Play : Pause" class="size-5" aria-hidden="true" />
+          {{ isPaused ? t('turn.act.resume') : t('turn.act.pause') }}
+        </Button>
+        <Button
+          variant="outline"
+          class="motion-press h-11 touch-manipulation gap-2 rounded-full px-5 text-base"
+          @click="clickThen($event, store.endRound)"
+        >
+          <Flag class="size-5" aria-hidden="true" />
+          {{ t('rounds.act.end') }}
+        </Button>
+      </div>
     </div>
 
     <div v-if="isDrawing" class="flex min-h-0 flex-col gap-3 [grid-area:pad]">

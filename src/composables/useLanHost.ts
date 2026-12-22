@@ -2,6 +2,7 @@ import { createInjectionState, useWebSocket, watchThrottled } from '@vueuse/core
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useGameStore } from '@/stores/game'
+import type { TurnPhase } from '@/types/game.type'
 import {
   type GameSnapshot,
   type HostToPlayers,
@@ -17,6 +18,7 @@ const RETRY_BASE_MS = 1000
 const RETRY_MAX_MS = 30_000
 /** The phone page connects as a player; it must never act as the TV. */
 const PLAYER_PATH_PREFIX = '/play'
+const TURN_START_KINDS: TurnPhase['kind'][] = ['chooseStack', 'roundReady']
 
 /**
  * The TV's side of phone play: connects to the relay, broadcasts the game and runs the phones'
@@ -90,7 +92,11 @@ const [useProvideLanHost, useInjectedLanHost] = createInjectionState(() => {
   const dealtTerms = computed(() =>
     store.turn.kind === 'roundAct' ? store.turn.guessed.length + store.turn.skipped.length : 0
   )
-  watch([() => store.turnCount, () => store.status, dealtTerms], () => (sharedStrokes.value = []))
+  // A repeated turn keeps the turn count, so going back to its first phase clears the sheet too.
+  const isTurnStart = computed(() => TURN_START_KINDS.includes(store.turn.kind))
+  watch([() => store.turnCount, () => store.status, dealtTerms, isTurnStart], () => {
+    sharedStrokes.value = []
+  })
   watch(
     isHostPage,
     (isHost) => {

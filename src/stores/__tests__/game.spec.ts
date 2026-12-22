@@ -68,6 +68,16 @@ describe('useGameStore', () => {
     expect(store.turn.kind).toBe('act')
   })
 
+  it('should repeat a judged turn for the same team without moving the pawn', () => {
+    const store = setUpTwoTeams()
+    playTurn(store, 'guessed')
+    store.repeatTurn()
+    expect(store.teams[0]!.position).toBe(0)
+    expect(store.turn.kind).toBe('chooseStack')
+    expect(store.activeTeam!.name).toBe(store.teams[0]!.name)
+    expect(store.presenter!.name).toBe('Anna')
+  })
+
   it('should keep the last player of a team during a game', () => {
     const store = setUpTwoTeams()
     const [annaId, benId] = store.teams[0]!.playerIds

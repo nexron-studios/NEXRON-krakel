@@ -87,15 +87,24 @@ watch(isTimeUp, (isUp) => {
         <p class="font-heading text-2xl font-semibold tabular-nums" aria-live="polite">
           {{ t('rounds.act.guessed_count', phase.guessed.length) }}
         </p>
-        <Button
-          v-if="!isTimeUp"
-          variant="outline"
-          class="motion-press h-11 touch-manipulation gap-2 rounded-full px-5 text-base"
-          @click="togglePause"
-        >
-          <component :is="isPaused ? Play : Pause" class="size-5" aria-hidden="true" />
-          {{ isPaused ? t('turn.act.resume') : t('turn.act.pause') }}
-        </Button>
+        <div v-if="!isTimeUp" class="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            class="motion-press h-11 touch-manipulation gap-2 rounded-full px-4 text-base"
+            @click="togglePause"
+          >
+            <component :is="isPaused ? Play : Pause" class="size-5" aria-hidden="true" />
+            {{ isPaused ? t('turn.act.resume') : t('turn.act.pause') }}
+          </Button>
+          <Button
+            variant="outline"
+            class="motion-press h-11 touch-manipulation gap-2 rounded-full px-4 text-base"
+            @click="emit('act', { kind: 'endRound' })"
+          >
+            <Flag class="size-5" aria-hidden="true" />
+            {{ t('rounds.act.end') }}
+          </Button>
+        </div>
       </div>
     </div>
 

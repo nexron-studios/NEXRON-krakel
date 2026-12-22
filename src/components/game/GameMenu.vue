@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BookOpen, Flag, Menu, Smartphone, Users, Volume2, VolumeX } from '@lucide/vue'
+import { BookOpen, Flag, Menu, RotateCcw, Smartphone, Users, Volume2, VolumeX } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -56,6 +56,15 @@ const endGame = () => store.endGame()
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end" class="w-64 p-1.5">
+      <DropdownMenuItem
+        class="gap-2.5 px-2.5 py-2 text-base"
+        :disabled="!store.canRepeatTurn"
+        @select="store.repeatTurn()"
+      >
+        <RotateCcw class="size-5" aria-hidden="true" />
+        {{ t('game.repeat_turn') }}
+      </DropdownMenuItem>
+      <DropdownMenuSeparator />
       <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isTeamsOpen = true">
         <Users class="size-5" aria-hidden="true" />
         {{ t('game.edit_teams') }}

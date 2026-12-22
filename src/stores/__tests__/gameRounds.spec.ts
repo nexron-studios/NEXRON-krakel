@@ -60,6 +60,27 @@ describe('rounds mode', () => {
     expect(store.turn.kind).toBe('roundReady')
   })
 
+  it('should repeat a tallied turn for the same team and take its points back', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.guessTerm()
+    store.guessTerm()
+    store.endRound()
+    store.repeatTurn()
+    expect(store.turn.kind).toBe('roundReady')
+    expect(store.teams[0]!.score).toBe(0)
+    expect(store.activeTeamIndex).toBe(0)
+  })
+
+  it('should end a turn before the time is up', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.guessTerm()
+    store.endRound()
+    expect(store.turn.kind).toBe('roundResult')
+    expect(store.teams[0]!.score).toBe(1)
+  })
+
   it('should fix a mis-tap on the tally', () => {
     const store = startRoundsGame()
     store.startRound()
