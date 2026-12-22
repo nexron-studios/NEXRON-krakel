@@ -8,6 +8,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Smartphone,
+  Timer,
   Volume2,
   VolumeX
 } from '@lucide/vue'
@@ -18,6 +19,7 @@ import { RouterLink } from 'vue-router'
 import { toast } from 'vue-sonner'
 import LanJoinCode from '@/components/lan/LanJoinCode.vue'
 import SetupTeamsEditor from '@/components/setup/SetupTeamsEditor.vue'
+import SetupTurnTimes from '@/components/setup/SetupTurnTimes.vue'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -48,6 +50,7 @@ import { useDarkMode } from '@/composables/useDarkMode'
 import { useGameStore } from '@/stores/game'
 
 const isAdminOpen = ref(false)
+const isTimesOpen = ref(false)
 const isJoinOpen = ref(false)
 const isEndOpen = ref(false)
 
@@ -89,6 +92,10 @@ const endGame = () => store.endGame()
       <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isAdminOpen = true">
         <ShieldCheck class="size-5" aria-hidden="true" />
         {{ t('game.admin') }}
+      </DropdownMenuItem>
+      <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isTimesOpen = true">
+        <Timer class="size-5" aria-hidden="true" />
+        {{ t('setup.turn_seconds') }}
       </DropdownMenuItem>
       <DropdownMenuItem class="gap-2.5 px-2.5 py-2 text-base" @select="isJoinOpen = true">
         <Smartphone class="size-5" aria-hidden="true" />
@@ -146,6 +153,16 @@ const endGame = () => store.endGame()
         <DialogDescription>{{ t('game.admin_hint') }}</DialogDescription>
       </DialogHeader>
       <SetupTeamsEditor />
+    </DialogContent>
+  </Dialog>
+
+  <Dialog v-model:open="isTimesOpen">
+    <DialogContent class="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+      <DialogHeader>
+        <DialogTitle class="font-heading text-xl">{{ t('setup.turn_seconds') }}</DialogTitle>
+        <DialogDescription>{{ t('game.times_hint') }}</DialogDescription>
+      </DialogHeader>
+      <SetupTurnTimes />
     </DialogContent>
   </Dialog>
 

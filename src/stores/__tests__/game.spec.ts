@@ -1,5 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { fieldSlots } from '@/utils/game/board'
 import { useGameStore } from '../game'
 
 const setUpTwoTeams = () => {
@@ -16,7 +17,7 @@ const setUpTwoTeams = () => {
 
 const playTurn = (store: ReturnType<typeof useGameStore>, kind: 'guessed' | 'missed') => {
   store.chooseStack(3)
-  if (store.fieldSlot === null) store.chooseSlot(store.currentCard!.open === 0 ? 1 : 0)
+  store.chooseSlot(fieldSlots(store.fieldSlot).find((slot) => slot !== store.currentCard!.open)!)
   store.startActing()
   store.resolveTurn(
     store.isOpenRound ? (kind === 'guessed' ? { kind: 'openOwn' } : { kind: 'missed' }) : { kind }
@@ -48,13 +49,15 @@ describe('useGameStore', () => {
     expect(store.currentPresentation).toBe('mime')
   })
 
-  it('should draw a random term and start the clock when the memorize time runs out', () => {
+  it('should draw a random term the field offers and start the clock when the memorize time runs out', () => {
     const store = setUpTwoTeams()
+    store.teams[0]!.position = 1
     store.chooseStack(4)
-    vi.spyOn(Math, 'random').mockReturnValue(0.5)
+    vi.spyOn(Math, 'random').mockReturnValue(0.99)
     store.expireMemorize()
     expect(store.turn.kind).toBe('act')
-    expect(store.currentSlot).toBe(3)
+    expect(store.fieldSlot).toBe(4)
+    expect(store.currentSlot).toBe(5)
   })
 
   it('should move by the card value, then hand over to the next team and rotate presenters', () => {
@@ -120,6 +123,7 @@ describe('useGameStore', () => {
     store.repeatTurn()
     store.adjustTeam(store.teams[0]!.id, 1)
     store.undoRepeatTurn()
+    store.chooseSlot(fieldSlots(store.fieldSlot)[0]!)
     store.startActing()
     expect(store.turn.kind).toBe('act')
   })
@@ -131,13 +135,36 @@ describe('useGameStore', () => {
     expect(store.status).toBe('playing')
   })
 
-  it('should give the open card a term when a pawn is moved off the start field', () => {
+  it('should offer the terms of two presentations on a field and refuse the third', () => {
     const store = setUpTwoTeams()
-    store.chooseStack(3)
+    // Field 1 is slot 4, explain; the next presentation is mime.
     store.adjustTeam(store.teams[0]!.id, 1)
-    expect(store.currentSlot).toBe(store.fieldSlot)
+    store.chooseStack(3)
+    store.chooseSlot(0)
+    expect(store.currentSlot).toBeNull()
+    store.chooseSlot(5)
+    expect(store.currentPresentation).toBe('mime')
+  })
+
+  it('should ask for a new term when the pawn is moved to a field without the picked one', () => {
+    const store = setUpTwoTeams()
+    store.adjustTeam(store.teams[0]!.id, 1)
+    store.chooseStack(3)
+    store.chooseSlot(4)
+    // Field 2 is slot 5: mime and draw, no explaining.
+    store.adjustTeam(store.teams[0]!.id, 1)
+    expect(store.currentSlot).toBeNull()
     store.startActing()
-    expect(store.turn.kind).toBe('act')
+    expect(store.turn.kind).toBe('memorize')
+  })
+
+  it('should run the clock of the presentation the presenter picked', () => {
+    const store = setUpTwoTeams()
+    store.updateSettings({ turnSeconds: { draw: 90, explain: 30, mime: 45 } })
+    store.chooseStack(3)
+    store.chooseSlot(1)
+    store.startActing()
+    expect(store.turn).toMatchObject({ kind: 'act', remainingMs: 30_000, durationMs: 30_000 })
   })
 
   it('should keep the last player of a team during a game', () => {

@@ -22,7 +22,7 @@ export default {
     look_away_open: 'Offene Runde: nur {name} schaut hin.',
     check: 'Begriff prüfen',
     check_hint: 'Die Gegner dürfen nachsehen. {team} schaut weg.',
-    pick_hint: 'Halten, auf einen Begriff ziehen und loslassen. Oder beim Halten 1 bis 6 drücken.'
+    pick_hint: 'Halten, auf einen Begriff ziehen und loslassen. Oder beim Halten 1 bis {n} drücken.'
   },
   open: {
     title: 'Offene Runde: alle raten mit',
@@ -48,7 +48,7 @@ export default {
   },
   memorize: {
     countdown: 'Noch {n} Sekunde, dann läuft die Uhr. | Noch {n} Sekunden, dann läuft die Uhr.',
-    /** Start field: without a pick, a random term is drawn when the memorize time runs out. */
+    /** Without a pick, a random term of the field is drawn when the memorize time runs out. */
     pick_first:
       'Wähl einen Begriff. In {n} Sekunde entscheidet der Zufall. | Wähl einen Begriff. In {n} Sekunden entscheidet der Zufall.',
     go: 'Los'

@@ -49,7 +49,7 @@ const nextLabel = computed(() =>
           :round-count="game.settings.roundCount"
         />
         <p class="text-lg text-pretty">
-          {{ t('play.round.ready_hint', { n: game.settings.turnSeconds }) }}
+          {{ t('play.round.ready_hint', { n: turn.turnSeconds }) }}
         </p>
       </div>
       <TurnPresentationRules :presentation="turn.presentation" />
