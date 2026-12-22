@@ -9,6 +9,7 @@ export default {
   menu: 'Menü',
   edit_teams: 'Teams bearbeiten',
   repeat_turn: 'Zug wiederholen',
+  turn_repeated: 'Der Zug fängt von vorn an. Nichts davon zählt.',
   edit_teams_hint: 'Holt Leute dazu, benennt sie um oder schiebt sie in ein anderes Team.',
   rules: 'Regeln',
   sound: 'Ton',

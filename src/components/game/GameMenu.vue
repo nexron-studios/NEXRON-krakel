@@ -14,6 +14,7 @@ import { storeToRefs } from 'pinia'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import { toast } from 'vue-sonner'
 import LanJoinCode from '@/components/lan/LanJoinCode.vue'
 import SetupTeamsEditor from '@/components/setup/SetupTeamsEditor.vue'
 import {
@@ -52,6 +53,12 @@ const { t } = useI18n()
 const store = useGameStore()
 const { settings } = storeToRefs(store)
 
+const repeatTurn = () => {
+  store.repeatTurn()
+  toast(t('game.turn_repeated'), {
+    action: { label: t('global.undo'), onClick: store.undoRepeatTurn }
+  })
+}
 const setSound = (isSoundOn: boolean) => store.updateSettings({ isSoundOn })
 const setMusic = (isMusicOn: boolean) => store.updateSettings({ isMusicOn })
 // GameView sends everyone back to setup as soon as the status says so.
@@ -70,7 +77,7 @@ const endGame = () => store.endGame()
       <DropdownMenuItem
         class="gap-2.5 px-2.5 py-2 text-base"
         :disabled="!store.canRepeatTurn"
-        @select="store.repeatTurn()"
+        @select="repeatTurn"
       >
         <RotateCcw class="size-5" aria-hidden="true" />
         {{ t('game.repeat_turn') }}

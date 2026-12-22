@@ -72,6 +72,17 @@ describe('rounds mode', () => {
     expect(store.activeTeamIndex).toBe(0)
   })
 
+  it('should bring a repeated turn and its points back with undo', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.guessTerm()
+    store.endRound()
+    store.repeatTurn()
+    store.undoRepeatTurn()
+    expect(store.turn.kind).toBe('roundResult')
+    expect(store.teams[0]!.score).toBe(1)
+  })
+
   it('should end a turn before the time is up', () => {
     const store = startRoundsGame()
     store.startRound()
