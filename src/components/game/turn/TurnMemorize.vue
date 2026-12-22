@@ -6,11 +6,13 @@ import { useI18n } from 'vue-i18n'
 import TurnHoldReveal from '@/components/game/turn/TurnHoldReveal.vue'
 import TurnKbd from '@/components/game/turn/TurnKbd.vue'
 import TurnOpenBanner from '@/components/game/turn/TurnOpenBanner.vue'
+import TurnPhoneNotice from '@/components/game/turn/TurnPhoneNotice.vue'
 import TurnPresentationBadge from '@/components/game/turn/TurnPresentationBadge.vue'
 import TurnPresentationRules from '@/components/game/turn/TurnPresentationRules.vue'
 import TurnTermCard from '@/components/game/turn/TurnTermCard.vue'
 import TurnTermPicker from '@/components/game/turn/TurnTermPicker.vue'
 import { Button } from '@/components/ui/button'
+import { useLanHost } from '@/composables/useLanHost'
 import { useTurnKey } from '@/composables/useTurnKey'
 import { useGameStore } from '@/stores/game'
 import { type Slot, slotList } from '@/types/game.type'
@@ -20,6 +22,7 @@ const isHeld = ref(false)
 const store = useGameStore()
 const { t } = useI18n()
 const { remaining, start } = useCountdown(() => store.settings.memorizeSeconds)
+const { isPresenterOnPhone } = useLanHost()
 
 const isStartField = computed(() => store.fieldSlot === null)
 const canStart = computed(() => store.currentSlot !== null)
@@ -54,14 +57,21 @@ onMounted(() => start())
 
 <template>
   <div class="flex flex-col gap-6">
-    <TurnOpenBanner v-if="canStart && store.isOpenRound" />
+    <TurnOpenBanner v-if="canStart && store.isOpenRound" :is-solo="store.isSolo" />
 
     <div v-if="store.currentPresentation" class="grid gap-3">
       <TurnPresentationBadge :presentation="store.currentPresentation" />
       <TurnPresentationRules :presentation="store.currentPresentation" />
     </div>
 
-    <TurnHoldReveal v-model:held="isHeld" :label="t('turn.hold.label')" :hint @release="pickAt">
+    <TurnPhoneNotice v-if="isPresenterOnPhone" />
+    <TurnHoldReveal
+      v-else
+      v-model:held="isHeld"
+      :label="t('turn.hold.label')"
+      :hint
+      @release="pickAt"
+    >
       <TurnTermPicker
         v-if="isStartField && store.currentCard"
         :card="store.currentCard"

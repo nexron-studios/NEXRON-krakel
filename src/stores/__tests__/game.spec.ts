@@ -75,6 +75,27 @@ describe('useGameStore', () => {
     expect(store.removePlayer(benId!)).toBe(false)
   })
 
+  it('should add a phone player under its own id only once', () => {
+    const store = useGameStore()
+    store.ensureDefaultTeams()
+    const [a, b] = store.teams
+    store.addPlayer(a!.id, 'Anna', 'phone-1')
+    store.addPlayer(b!.id, 'Anna again', 'phone-1')
+    expect(store.players).toEqual([{ id: 'phone-1', name: 'Anna' }])
+    expect(store.teams.map((team) => team.playerIds)).toEqual([['phone-1'], []])
+  })
+
+  it('should refuse an outcome the judge does not offer', () => {
+    const store = setUpTwoTeams()
+    store.chooseStack(3)
+    store.chooseSlot(store.currentCard!.open === 0 ? 1 : 0)
+    store.startActing()
+    store.resolveTurn({ kind: 'openOther', teamId: 'nobody' })
+    expect(store.turn.kind).toBe('act')
+    store.resolveTurn({ kind: 'missed' })
+    expect(store.turn.kind).toBe('result')
+  })
+
   it('should switch to the three-player game with one pawn each', () => {
     const store = useGameStore()
     store.ensureDefaultTeams()

@@ -12,8 +12,9 @@ a TV. Concept and the rule-to-code map: `docs/CONCEPT.md`. Research: `docs/resea
 
 - **German only.** The terms are German, so another UI language would not make the game playable.
   vue-i18n stays for structure; locale namespaces are split into `src/i18n/locales/de/*.ts`.
-- **No server, no TanStack Query, no axios.** Everything is local; the store persists to
-  localStorage.
+- **No backend, no TanStack Query, no axios.** The store persists to localStorage. The only server
+  part is the LAN relay in `server/` (a Vite plugin, dev and preview): it forwards messages, the TV
+  stays the authority over the game.
 - **One light theme.** Played on a TV in a lit room, where a dark UI washes out.
 - **The card terms are written by us**, never copied from the real game.
 - **Hard offset "sticker" shadows are the theme**, so the design gate ignores

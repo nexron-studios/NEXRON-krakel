@@ -2,6 +2,7 @@
 import { BookOpen } from '@lucide/vue'
 import { onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LanJoinPanel from '@/components/lan/LanJoinPanel.vue'
 import SetupRunningGame from '@/components/setup/SetupRunningGame.vue'
 import SetupSettings from '@/components/setup/SetupSettings.vue'
 import SetupStartPanel from '@/components/setup/SetupStartPanel.vue'
@@ -36,11 +37,11 @@ onMounted(() => store.ensureDefaultTeams())
 
     <SetupRunningGame v-if="store.status !== 'setup'" class="motion-stagger" />
 
-    <!-- Phone order: teams, settings, start. Wide: start sits under the teams it completes. -->
+    <!-- Phone order: teams, settings, start, phones. Wide: start and phones sit under the teams. -->
     <div class="grid items-start gap-8 @7xl:grid-cols-[minmax(0,1fr)_24rem]">
       <SetupTeamsEditor class="@7xl:col-start-1 @7xl:row-start-1" />
       <SetupSettings
-        class="motion-stagger @7xl:col-start-2 @7xl:row-span-2 @7xl:row-start-1"
+        class="motion-stagger @7xl:col-start-2 @7xl:row-span-3 @7xl:row-start-1"
         :style="{ '--stagger-index': 2 }"
       />
       <SetupStartPanel
@@ -48,6 +49,7 @@ onMounted(() => store.ensureDefaultTeams())
         class="motion-stagger @7xl:col-start-1 @7xl:row-start-2"
         :style="{ '--stagger-index': 3 }"
       />
+      <LanJoinPanel class="motion-stagger @7xl:col-start-1" :style="{ '--stagger-index': 4 }" />
     </div>
   </div>
 </template>

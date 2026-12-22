@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Users } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
-import { useGameStore } from '@/stores/game'
 
-const store = useGameStore()
+/** Three players: everyone who guesses moves along with the presenter. */
+const { isSolo = false } = defineProps<{ isSolo?: boolean }>()
+
 const { t } = useI18n()
 </script>
 
@@ -15,7 +16,7 @@ const { t } = useI18n()
     <Users class="mt-0.5 size-6 shrink-0" aria-hidden="true" />
     <div class="grid gap-0.5">
       <p class="font-heading text-xl font-semibold">{{ t('turn.open.title') }}</p>
-      <p class="text-base">{{ store.isSolo ? t('turn.open.solo_hint') : t('turn.open.hint') }}</p>
+      <p class="text-base">{{ isSolo ? t('turn.open.solo_hint') : t('turn.open.hint') }}</p>
     </div>
   </div>
 </template>

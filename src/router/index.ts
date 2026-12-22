@@ -9,6 +9,7 @@ const router = createRouter({
     { path: '/', name: 'setup', component: () => import('@/views/SetupView.vue') },
     { path: '/game', name: 'game', component: () => import('@/views/GameView.vue') },
     { path: '/rules', name: 'rules', component: () => import('@/views/RulesView.vue') },
+    { path: '/play', name: 'play', component: () => import('@/views/PlayView.vue') },
     { path: '/:pathMatch(.*)*', redirect: { name: 'setup' } }
   ]
 })

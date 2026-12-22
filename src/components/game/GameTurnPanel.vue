@@ -6,6 +6,8 @@ import TurnAct from '@/components/game/turn/TurnAct.vue'
 import TurnChooseStack from '@/components/game/turn/TurnChooseStack.vue'
 import TurnMemorize from '@/components/game/turn/TurnMemorize.vue'
 import TurnResult from '@/components/game/turn/TurnResult.vue'
+import LanPhoneMark from '@/components/lan/LanPhoneMark.vue'
+import { useLanHost } from '@/composables/useLanHost'
 import { useGameStore } from '@/stores/game'
 import type { TurnPhase } from '@/types/game.type'
 
@@ -22,6 +24,7 @@ const direction = ref(1)
 
 const store = useGameStore()
 const { t } = useI18n()
+const { isPresenterOnPhone } = useLanHost()
 
 const step = computed(
   () => store.turnCount * PHASE_ORDER.length + PHASE_ORDER.indexOf(store.turn.kind)
@@ -56,6 +59,7 @@ watch(step, (current, previous) => {
         >
           <Megaphone class="size-4 shrink-0" aria-hidden="true" />
           {{ t('turn.presenter_is', { name: store.presenter.name }) }}
+          <LanPhoneMark v-if="isPresenterOnPhone" />
         </p>
       </div>
     </header>

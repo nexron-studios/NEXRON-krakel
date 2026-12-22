@@ -4,6 +4,8 @@ import { useMediaQuery } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LanPhoneMark from '@/components/lan/LanPhoneMark.vue'
+import { useLanHost } from '@/composables/useLanHost'
 import { cn } from '@/lib/utils'
 import { useGameStore } from '@/stores/game'
 import { GOAL_POSITION } from '@/utils/game/board'
@@ -18,6 +20,7 @@ const isWide = useMediaQuery('(min-width: 1024px)')
 const { t } = useI18n()
 const store = useGameStore()
 const { teams, activeTeam, activeTeamIndex, presenter, isSolo, playerById } = storeToRefs(store)
+const { connectedPlayerIds } = useLanHost()
 
 const columns = computed(() =>
   isWide.value ? teams.value.length : Math.min(2, teams.value.length)
@@ -106,6 +109,7 @@ const fieldsLeft = (teamId: string, fallback: number): number =>
         >
           <Megaphone v-if="isPresenting(team.id, playerId)" class="size-4" aria-hidden="true" />
           <span class="truncate">{{ playerById.get(playerId)?.name }}</span>
+          <LanPhoneMark v-if="connectedPlayerIds.includes(playerId)" />
           <span v-if="isPresenting(team.id, playerId)" class="sr-only">
             {{ t('game.presenting') }}
           </span>

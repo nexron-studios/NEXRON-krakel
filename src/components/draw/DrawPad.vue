@@ -1,12 +1,32 @@
 <script setup lang="ts">
 import { onKeyStroke } from '@vueuse/core'
+import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DrawCanvas from '@/components/draw/DrawCanvas.vue'
 import DrawToolbar from '@/components/draw/DrawToolbar.vue'
 import { useProvideDrawing } from '@/composables/useDrawing'
+import type { SharedStroke } from '@/types/lan.type'
 
 // The drawing pad of a "Zeichnen" turn: toolbar above a white sheet that fills its container.
 // It holds its own state, so each mount (each turn) starts with an empty sheet.
+const {
+  readonly = false,
+  strokes,
+  isShared = false
+} = defineProps<{
+  /** Shows `strokes` only: no toolbar, no input. */
+  readonly?: boolean
+  /** Painted instead of the pad's own drawing. */
+  strokes?: SharedStroke[]
+  /** A square sheet, so a drawing sent between phone and TV keeps its proportions. */
+  isShared?: boolean
+}>()
+
+const emit = defineEmits<{
+  /** The whole drawing after every stroke, erase, undo, redo or clear. */
+  change: [strokes: SharedStroke[]]
+}>()
+
 const { t } = useI18n()
 const drawing = useProvideDrawing()
 
@@ -19,6 +39,7 @@ const isTyping = (target: EventTarget | null) =>
 
 // Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes; a text field keeps its own undo.
 onKeyStroke((event) => {
+  if (readonly) return
   if (!(event.ctrlKey || event.metaKey) || event.altKey || isTyping(event.target)) return
   const key = event.key.toLowerCase()
   if (key !== 'z' && key !== 'y') return
@@ -26,15 +47,24 @@ onKeyStroke((event) => {
   if (key === 'y' || event.shiftKey) drawing.redo()
   else drawing.undo()
 })
+
+watch(drawing.strokes, (next) => emit('change', [...next]))
 </script>
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-3">
-    <DrawToolbar :mod-key />
+    <DrawToolbar v-if="!readonly" :mod-key />
+    <!-- Square: the largest square that fits, measured with container units. -->
     <div
-      class="relative min-h-64 flex-1 overflow-hidden rounded-2xl border border-border bg-pad shadow-sm"
+      class="relative min-h-64 flex-1"
+      :class="{ '[container-type:size] grid place-items-center': isShared || readonly }"
     >
-      <DrawCanvas />
+      <div
+        class="overflow-hidden rounded-2xl border border-border bg-pad shadow-sm"
+        :class="isShared || readonly ? 'relative size-[min(100cqw,100cqh)]' : 'absolute inset-0'"
+      >
+        <DrawCanvas :strokes :readonly />
+      </div>
     </div>
   </div>
 </template>

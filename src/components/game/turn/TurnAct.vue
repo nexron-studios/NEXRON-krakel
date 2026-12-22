@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import { Pause, Play } from '@lucide/vue'
+import { Pause, Play, Smartphone } from '@lucide/vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DrawPad from '@/components/draw/DrawPad.vue'
 import TurnHoldReveal from '@/components/game/turn/TurnHoldReveal.vue'
 import TurnJudge from '@/components/game/turn/TurnJudge.vue'
 import TurnOpenBanner from '@/components/game/turn/TurnOpenBanner.vue'
+import TurnPhoneNotice from '@/components/game/turn/TurnPhoneNotice.vue'
 import TurnPresentationBadge from '@/components/game/turn/TurnPresentationBadge.vue'
 import TurnTermCard from '@/components/game/turn/TurnTermCard.vue'
 import TurnTimerRing from '@/components/game/turn/TurnTimerRing.vue'
 import { Button } from '@/components/ui/button'
+import { useLanHost } from '@/composables/useLanHost'
 import { useTurnTimer } from '@/composables/useTurnTimer'
 import { useGameStore } from '@/stores/game'
 
@@ -25,8 +27,11 @@ const isShaking = ref(false)
 const store = useGameStore()
 const { t } = useI18n()
 const { seconds, fraction, isPaused, isTimeUp, isFinal } = useTurnTimer()
+const { isPresenterOnPhone, sharedStrokes } = useLanHost()
 
 const isDrawing = computed(() => store.currentPresentation === 'draw')
+// Open rounds reveal for the presenter, who has the phone; the opponents' check stays on the TV.
+const isRevealOnPhone = computed(() => store.isOpenRound && isPresenterOnPhone.value)
 const revealLabel = computed(() =>
   store.isOpenRound ? t('turn.hold.label') : t('turn.hold.check')
 )
@@ -87,13 +92,21 @@ watch(isTimeUp, (isUp) => {
       </Button>
     </div>
 
-    <div v-if="isDrawing" class="flex min-h-0 flex-col [grid-area:pad]">
-      <DrawPad />
+    <div v-if="isDrawing" class="flex min-h-0 flex-col gap-3 [grid-area:pad]">
+      <template v-if="isPresenterOnPhone">
+        <p class="flex items-center gap-2 text-base font-semibold">
+          <Smartphone class="size-5 shrink-0" aria-hidden="true" />
+          {{ t('lan.drawing_live', { name: store.presenter?.name ?? '' }) }}
+        </p>
+        <DrawPad readonly :strokes="sharedStrokes" />
+      </template>
+      <DrawPad v-else />
     </div>
 
     <div class="flex flex-col gap-5" :class="{ '[grid-area:rest]': isDrawing }">
-      <TurnOpenBanner v-if="store.isOpenRound" />
-      <TurnHoldReveal :label="revealLabel" :hint="revealHint" is-compact>
+      <TurnOpenBanner v-if="store.isOpenRound" :is-solo="store.isSolo" />
+      <TurnPhoneNotice v-if="isRevealOnPhone" is-compact />
+      <TurnHoldReveal v-else :label="revealLabel" :hint="revealHint" is-compact>
         <TurnTermCard
           v-if="store.currentTerm && store.currentSlot !== null"
           :term="store.currentTerm"

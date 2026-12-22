@@ -2,6 +2,10 @@
 import { RouterView } from 'vue-router'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { useProvideLanHost } from '@/composables/useLanHost'
+
+// The TV talks to the phones from here, so the connection survives switching views.
+useProvideLanHost()
 </script>
 
 <template>
