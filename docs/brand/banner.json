@@ -1,0 +1,9 @@
+{
+  "name": "Krake",
+  "tagline": "Draw, explain and mime with your friends on one screen",
+  "glyph": "mark.svg",
+  "brand": "#7457d1",
+  "brand_light": "#50349c",
+  "pattern": "grid",
+  "out": "."
+}

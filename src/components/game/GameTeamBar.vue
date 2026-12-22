@@ -1,0 +1,116 @@
+<script setup lang="ts">
+import { Megaphone } from '@lucide/vue'
+import { useMediaQuery } from '@vueuse/core'
+import { storeToRefs } from 'pinia'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { cn } from '@/lib/utils'
+import { useGameStore } from '@/stores/game'
+import { GOAL_POSITION } from '@/utils/game/board'
+import { TEAM_BG_CLASS, TEAM_RING_CLASS } from '@/utils/game/colorClass'
+
+const { positions } = defineProps<{
+  /** The positions the board shows, so the numbers count along with the pawns. */
+  positions: Record<string, number>
+}>()
+
+const isWide = useMediaQuery('(min-width: 1024px)')
+const { t } = useI18n()
+const store = useGameStore()
+const { teams, activeTeam, activeTeamIndex, presenter, isSolo, playerById } = storeToRefs(store)
+
+const columns = computed(() =>
+  isWide.value ? teams.value.length : Math.min(2, teams.value.length)
+)
+const rows = computed(() => Math.ceil(teams.value.length / columns.value))
+const markerTransform = computed(() => {
+  const column = activeTeamIndex.value % columns.value
+  const row = Math.floor(activeTeamIndex.value / columns.value)
+  return `translate(${column * 100}%, ${row * 100}%)`
+})
+
+const isPresenting = (teamId: string, playerId: string): boolean =>
+  teamId === activeTeam.value?.id && playerId === presenter.value?.id
+
+const fieldsLeft = (teamId: string, fallback: number): number =>
+  GOAL_POSITION - (positions[teamId] ?? fallback)
+</script>
+
+<!-- One marker card glides to the active team on the spring instead of each card lighting up. -->
+<template>
+  <section
+    class="relative grid"
+    :aria-label="t('game.teams')"
+    :style="{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }"
+  >
+    <div
+      v-if="activeTeam"
+      class="pointer-events-none absolute top-0 left-0 p-1 transition-transform duration-(--duration-spring-smooth) ease-(--ease-spring-smooth)"
+      :style="{
+        width: `${100 / columns}%`,
+        height: `${100 / rows}%`,
+        transform: markerTransform
+      }"
+      aria-hidden="true"
+    >
+      <div
+        :class="
+          cn(
+            'size-full rounded-2xl bg-card shadow-md ring-4 transition-shadow duration-(--duration-ui)',
+            TEAM_RING_CLASS[activeTeam.color]
+          )
+        "
+      />
+    </div>
+
+    <article
+      v-for="team in teams"
+      :key="team.id"
+      class="relative flex min-w-0 flex-col gap-2 p-3 lg:gap-3 lg:p-5"
+      :aria-current="team.id === activeTeam?.id ? 'true' : undefined"
+    >
+      <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 lg:gap-x-3">
+        <span
+          :class="
+            cn(
+              'size-4 shrink-0 rounded-full shadow-sm ring-2 ring-card lg:size-6',
+              TEAM_BG_CLASS[team.color]
+            )
+          "
+          aria-hidden="true"
+        />
+        <h2 class="truncate font-heading text-lg font-bold lg:text-2xl">{{ team.name }}</h2>
+        <span
+          class="col-start-2 text-sm font-semibold text-muted-foreground tabular-nums lg:text-lg"
+        >
+          {{
+            fieldsLeft(team.id, team.position) === 0
+              ? t('game.at_goal')
+              : t('game.fields_left', fieldsLeft(team.id, team.position))
+          }}
+        </span>
+      </div>
+
+      <ul v-if="!isSolo" class="flex flex-wrap gap-1.5">
+        <li
+          v-for="playerId in team.playerIds"
+          :key="playerId"
+          :class="
+            cn(
+              'flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm lg:text-base',
+              isPresenting(team.id, playerId)
+                ? 'bg-foreground font-bold text-background shadow-sm'
+                : 'bg-muted text-muted-foreground'
+            )
+          "
+        >
+          <Megaphone v-if="isPresenting(team.id, playerId)" class="size-4" aria-hidden="true" />
+          <span class="truncate">{{ playerById.get(playerId)?.name }}</span>
+          <span v-if="isPresenting(team.id, playerId)" class="sr-only">
+            {{ t('game.presenting') }}
+          </span>
+        </li>
+      </ul>
+    </article>
+  </section>
+</template>

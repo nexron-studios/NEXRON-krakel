@@ -1,0 +1,1246 @@
+[
+  {
+    "terms": [
+      "Sommersprosse",
+      "Jahrmarkt",
+      "Schlittschuh",
+      "Fischernetz",
+      "Wohnzimmer",
+      "Geigenbogen"
+    ],
+    "open": 3
+  },
+  {
+    "terms": ["Blumentopf", "Rauchmelder", "Gleitschirm", "Hundeknochen", "Mülltonne", "Eishockey"],
+    "open": 2
+  },
+  {
+    "terms": ["Fledermaus", "Lokführer", "Eisbecher", "Flugzeug", "Kinderarzt", "Clownsnase"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Federmäppchen",
+      "Skifahrer",
+      "Liegestütz",
+      "Rathaus",
+      "Zwillingsbruder",
+      "Hürdenlauf"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Spülmaschine",
+      "Arbeitsplatz",
+      "Paddelboot",
+      "Gießkanne",
+      "Wanderweg",
+      "Opernsänger"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Zebrastreifen",
+      "Landstraße",
+      "Wasserrutsche",
+      "Bahnhof",
+      "Bergsteiger",
+      "Rockkonzert"
+    ],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Doppeldecker",
+      "Stromausfall",
+      "Lachanfall",
+      "Lockenwickler",
+      "Taschentuch",
+      "Surfbrett"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Blumenwiese",
+      "Mittagspause",
+      "Armdrücken",
+      "Ameisenhaufen",
+      "Beifahrer",
+      "Zauberhut"
+    ],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Sicherheitsnadel",
+      "Reisepass",
+      "Purzelbaum",
+      "Stoppschild",
+      "Raststätte",
+      "Schildkröte"
+    ],
+    "open": 5
+  },
+  {
+    "terms": ["Erdbeere", "Schreibtisch", "Minigolf", "Sonnenschirm", "Birnbaum", "Elfmeter"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Bushaltestelle",
+      "Badezimmer",
+      "Taucheranzug",
+      "Sanduhr",
+      "Goldhamster",
+      "Kettenkarussell"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Schneidebrett",
+      "Campingplatz",
+      "Sonnenbad",
+      "Schnürsenkel",
+      "Meerschweinchen",
+      "Stehleiter"
+    ],
+    "open": 3
+  },
+  {
+    "terms": ["Fingerhut", "Hausschuh", "Wasserpistole", "Kochtopf", "Leberwurst", "Zirkuspferd"],
+    "open": 3
+  },
+  {
+    "terms": ["Wäscheleine", "Rührei", "Eierlauf", "Orangensaft", "Versteckspiel", "Kontrabass"],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Wäschekorb",
+      "Sicherheitsgurt",
+      "Kettenhund",
+      "Geburtstagskerze",
+      "Winterurlaub",
+      "Wutanfall"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Briefkasten",
+      "Klassenfahrt",
+      "Kinderschminke",
+      "Türschloss",
+      "Getränkemarkt",
+      "Suppenkelle"
+    ],
+    "open": 4
+  },
+  {
+    "terms": ["Schubkarre", "Hackfleisch", "Feldmaus", "Fensterbank", "Schulweg", "Gutenachtkuss"],
+    "open": 0
+  },
+  {
+    "terms": ["Wetterhahn", "Gemüsebeet", "Gürteltier", "Steckdose", "Schafwolle", "Trommelwirbel"],
+    "open": 1
+  },
+  {
+    "terms": ["Ritterburg", "Möbelhaus", "Faultier", "Wollknäuel", "Lederjacke", "Drehtür"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Waschmaschine",
+      "Blumenbeet",
+      "Rolltreppe",
+      "Schuhkarton",
+      "Klassenarbeit",
+      "Handball"
+    ],
+    "open": 5
+  },
+  {
+    "terms": ["Bierkrug", "Altenheim", "Telefonzelle", "Polizeiauto", "Zirkuszelt", "Holzbein"],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Sahnetorte",
+      "Blindenhund",
+      "Staubwedel",
+      "Planschbecken",
+      "Kindersitz",
+      "Rollschuh"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Teekanne",
+      "Bürostuhl",
+      "Bastelschere",
+      "Teelöffel",
+      "Weihnachtsgeschenk",
+      "Rennwagen"
+    ],
+    "open": 3
+  },
+  {
+    "terms": ["Krankenwagen", "Flohmarkt", "Eiskugel", "Glühbirne", "Urwald", "Lippenstift"],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Kaffeetasse",
+      "Führerschein",
+      "Kehrschaufel",
+      "Sonnenuntergang",
+      "Wartezimmer",
+      "Salatschleuder"
+    ],
+    "open": 4
+  },
+  {
+    "terms": ["Pudelmütze", "Wildschwein", "Kopfhörer", "Kochbuch", "Zahnschmerzen", "Blumenkranz"],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Gartentor",
+      "Bauchschmerzen",
+      "Kugelstoßen",
+      "Bleistift",
+      "Regenschauer",
+      "Feuerwehrmann"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Gummistiefel",
+      "Stubenfliege",
+      "Klebeband",
+      "Schornstein",
+      "Flughafen",
+      "Fernbedienung"
+    ],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Bienenstock",
+      "Sportplatz",
+      "Wimperntusche",
+      "Pfannkuchen",
+      "Katzenklo",
+      "Dartscheibe"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Ziegelstein",
+      "Wochenmarkt",
+      "Tretboot",
+      "Tischdecke",
+      "Kirschbaum",
+      "Löwenbändiger"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Seestern",
+      "Kreuzworträtsel",
+      "Torwart",
+      "Regentropfen",
+      "Computerspiel",
+      "Mistgabel"
+    ],
+    "open": 1
+  },
+  {
+    "terms": ["Schulbus", "Wachhund", "Hubschrauber", "Lagerfeuer", "Tierheim", "Rennpferd"],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Piratenschiff",
+      "Pfandflasche",
+      "Schneeengel",
+      "Löwenzahn",
+      "Großeltern",
+      "Spraydose"
+    ],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Klobürste",
+      "Nachrichtensprecher",
+      "Wasserschlacht",
+      "Ohrläppchen",
+      "Fußgängerzone",
+      "Mundharmonika"
+    ],
+    "open": 5
+  },
+  {
+    "terms": ["Essiggurke", "Obstgarten", "Zahnstocher", "Fußball", "Wörterbuch", "Federball"],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Papierflieger",
+      "Laubbaum",
+      "Rasierschaum",
+      "Tintenfisch",
+      "Grillabend",
+      "Staubsauger"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Kuhglocke",
+      "Theaterstück",
+      "Fingerfarbe",
+      "Blitzableiter",
+      "Hausaufgabe",
+      "Kissenschlacht"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Pferdestall",
+      "Rosenstrauch",
+      "Nasenbluten",
+      "Badewanne",
+      "Tierpfleger",
+      "Schlauchboot"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Kopfkissen",
+      "Kartenspiel",
+      "Videoanruf",
+      "Regenwurm",
+      "Sonnenbrand",
+      "Fliegenklatsche"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Walnuss",
+      "Augenarzt",
+      "Zirkusdirektor",
+      "Fingernagel",
+      "Gummibärchen",
+      "Tortenheber"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Gartenschlauch",
+      "Hühnersuppe",
+      "Bogenschießen",
+      "Butterbrot",
+      "Sonnenschein",
+      "Pferdekutsche"
+    ],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Zuckerstange",
+      "Eintrittskarte",
+      "Brotmesser",
+      "Kuchengabel",
+      "Geldautomat",
+      "Schiebetür"
+    ],
+    "open": 1
+  },
+  {
+    "terms": ["Teebeutel", "Kleingeld", "Laubfrosch", "Hufeisen", "Mittagessen", "Gewichtheben"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Wohnwagen",
+      "Fußballverein",
+      "Spürhund",
+      "Geschenkpapier",
+      "Fitnessstudio",
+      "Fallschirm"
+    ],
+    "open": 0
+  },
+  {
+    "terms": ["Ruderboot", "Rollstuhl", "Cowboyhut", "Baumstamm", "Visitenkarte", "Stabhochsprung"],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Schaukelpferd",
+      "Schlafzimmer",
+      "Taschenlampe",
+      "Bücherregal",
+      "Hühnerstall",
+      "Kopfstand"
+    ],
+    "open": 4
+  },
+  {
+    "terms": ["Fußabdruck", "Notarzt", "Brieftaube", "Hundehütte", "Spielkonsole", "Eiskunstlauf"],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Knopfloch",
+      "Feueralarm",
+      "Gartenschaukel",
+      "Edelstein",
+      "Wohnmobil",
+      "Ritterrüstung"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Käsekuchen",
+      "Handgepäck",
+      "Golfschläger",
+      "Wollsocke",
+      "Musikschule",
+      "Autoscooter"
+    ],
+    "open": 1
+  },
+  {
+    "terms": ["Klopapier", "Kindergarten", "Geschirrtuch", "Parkbank", "Schulhof", "Kopfsprung"],
+    "open": 4
+  },
+  {
+    "terms": ["Zahnpasta", "Eisbahn", "Kuscheldecke", "Gummiente", "Nasenspray", "Zahnfee"],
+    "open": 0
+  },
+  {
+    "terms": ["Bananenschale", "Hallenbad", "Schlagzeug", "Apfelkern", "Hundeleine", "Dosenöffner"],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Raumstation",
+      "Haustürschlüssel",
+      "Taktstock",
+      "Sandburg",
+      "Hauskatze",
+      "Teppichklopfer"
+    ],
+    "open": 2
+  },
+  {
+    "terms": ["Haustür", "Klingelton", "Springseil", "Strandkorb", "Muttertag", "Luftgitarre"],
+    "open": 5
+  },
+  {
+    "terms": ["Buntstift", "Radweg", "Staffellauf", "Goldfisch", "Musiklehrer", "Seehund"],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Hosentasche",
+      "Wetterbericht",
+      "Fallschirmspringer",
+      "Turnschuh",
+      "Buntspecht",
+      "Handstand"
+    ],
+    "open": 3
+  },
+  {
+    "terms": ["Backofen", "Kindergeburtstag", "Seifenkiste", "Fischgräte", "Fahrschule", "Fußbad"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Heftpflaster",
+      "Geburtstagsfeier",
+      "Duschvorhang",
+      "Heuballen",
+      "Kopfschmerzen",
+      "Hundeschlitten"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Wassermelone",
+      "Spülmittel",
+      "Klapperschlange",
+      "Bettdecke",
+      "Weihnachtslied",
+      "Billardtisch"
+    ],
+    "open": 4
+  },
+  {
+    "terms": ["Armbanduhr", "Abendessen", "Augentropfen", "Skistock", "Badehose", "Boxhandschuh"],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Nikolausstiefel",
+      "Schlaflied",
+      "Muskelkater",
+      "Tannenzapfen",
+      "Autofahrer",
+      "Bauchredner"
+    ],
+    "open": 1
+  },
+  {
+    "terms": ["Stecknadel", "Tanzschule", "Ladekabel", "Wäscheklammer", "Glatteis", "Wickeltisch"],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Bauklotz",
+      "Schäferhund",
+      "Kaninchenstall",
+      "Lebkuchenherz",
+      "Waschmittel",
+      "Weitsprung"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Milchflasche",
+      "Kräutergarten",
+      "Schwertkampf",
+      "Puppenhaus",
+      "Stundenplan",
+      "Augenklappe"
+    ],
+    "open": 2
+  },
+  {
+    "terms": ["Erdnuss", "Blumenladen", "Seifenschaum", "Vogelfeder", "Hochzeitstag", "Dachdecker"],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Zuckerdose",
+      "Vogelkäfig",
+      "Speerwurf",
+      "Eisenbahn",
+      "Telefonnummer",
+      "Bowlingkugel"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Hochbett",
+      "Fahrradklingel",
+      "Wasserball",
+      "Geburtstagskuchen",
+      "Wellensittich",
+      "Reitstiefel"
+    ],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Farbeimer",
+      "Fahrkarte",
+      "Vergrößerungsglas",
+      "Kartenhaus",
+      "Buchladen",
+      "Kletterseil"
+    ],
+    "open": 3
+  },
+  {
+    "terms": ["Parkhaus", "Pflaumenkuchen", "Dreirad", "Teddybär", "Eisdiele", "Duschgel"],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Lichtschalter",
+      "Mückenstich",
+      "Schiedsrichter",
+      "Feuerwehrauto",
+      "Parkuhr",
+      "Bügeleisen"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Schneeball",
+      "Autoschlüssel",
+      "Wattestäbchen",
+      "Sternschnuppe",
+      "Frühaufsteher",
+      "Nagellack"
+    ],
+    "open": 5
+  },
+  {
+    "terms": ["Partyhut", "Turnhalle", "Telefonhörer", "Baumhaus", "Zaubertrick", "Heugabel"],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Kokosnuss",
+      "Honigbiene",
+      "Wäscheständer",
+      "Bohrmaschine",
+      "Kaufhaus",
+      "Kletterwand"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Türklingel",
+      "Sonnencreme",
+      "Radrennen",
+      "Schneemann",
+      "Kuscheltier",
+      "Flaschenöffner"
+    ],
+    "open": 0
+  },
+  {
+    "terms": ["Armband", "Obstsalat", "Zahnbürste", "Luftballon", "Pyjamaparty", "Seelöwe"],
+    "open": 2
+  },
+  {
+    "terms": ["Windrad", "Frühstück", "Pferderennen", "Papierkorb", "Stadtfest", "Kettensäge"],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Fensterladen",
+      "Rindfleisch",
+      "Truthahn",
+      "Schiffsanker",
+      "Wettervorhersage",
+      "Sonnenhut"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Gewitterwolke",
+      "Fernsehprogramm",
+      "Essstäbchen",
+      "Halskette",
+      "Müllabfuhr",
+      "Hängematte"
+    ],
+    "open": 1
+  },
+  {
+    "terms": ["Ohrring", "Apfelmus", "Ponyhof", "Eierbecher", "Kasperletheater", "Heckenschere"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Handtuch",
+      "Feuerlöscher",
+      "Schlittenfahrt",
+      "Regenbogen",
+      "Gartenparty",
+      "Putzlappen"
+    ],
+    "open": 3
+  },
+  {
+    "terms": ["Erdkugel", "Holzfäller", "Luftsprung", "Fensterscheibe", "Notruf", "Schaukelstuhl"],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Schwimmflügel",
+      "Radfahrer",
+      "Seepferdchen",
+      "Dampflok",
+      "Tageszeitung",
+      "Handmixer"
+    ],
+    "open": 2
+  },
+  {
+    "terms": ["Wendeltreppe", "Bahnsteig", "Handsäge", "Adventskranz", "Sprechstunde", "Einrad"],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Fischstäbchen",
+      "Skipiste",
+      "Nähnadel",
+      "Autoreifen",
+      "Kreisverkehr",
+      "Gummihandschuh"
+    ],
+    "open": 0
+  },
+  {
+    "terms": ["Schachbrett", "Rücksitz", "Besenstiel", "Taschenrechner", "Postkarte", "Malerrolle"],
+    "open": 4
+  },
+  {
+    "terms": ["Osterei", "Vatertag", "Bauchklatscher", "Seifenblase", "Rotkehlchen", "Babyflasche"],
+    "open": 3
+  },
+  {
+    "terms": ["Lastwagen", "Zugvogel", "Wanderschuh", "Strohhalm", "Hausarzt", "Skispringen"],
+    "open": 1
+  },
+  {
+    "terms": ["Brathähnchen", "Taxifahrer", "Nilpferd", "Sprungbrett", "Nadelwald", "Kopfsalat"],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Honigglas",
+      "Stadtbibliothek",
+      "Völkerball",
+      "Zuckerwatte",
+      "Gutenachtgeschichte",
+      "Schneebesen"
+    ],
+    "open": 0
+  },
+  {
+    "terms": ["Mondsichel", "Unterhose", "Wasserski", "Tagebuch", "Winterschlaf", "Kaffeemühle"],
+    "open": 5
+  },
+  {
+    "terms": ["Weihnachtsmann", "Grashüpfer", "Hexenbesen", "Spiegelei", "Gemüsesuppe", "Luftkuss"],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Mikrowelle",
+      "Autowerkstatt",
+      "Schornsteinfeger",
+      "Königskrone",
+      "Hustensaft",
+      "Schluckauf"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Esstisch",
+      "Parkschein",
+      "Glockenspiel",
+      "Schatzinsel",
+      "Schulleiter",
+      "Radiowecker"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Kerzenständer",
+      "Hausnummer",
+      "Korkenzieher",
+      "Regenschirm",
+      "Honigbrot",
+      "Schneeschaufel"
+    ],
+    "open": 4
+  },
+  {
+    "terms": ["Gartenzaun", "Kaminfeuer", "Diskokugel", "Goldmünze", "Weichspüler", "Feuerspucker"],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Bilderrahmen",
+      "Strumpfhose",
+      "Reibeisen",
+      "Schneeflocke",
+      "Glühwürmchen",
+      "Fotoapparat"
+    ],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Salzstreuer",
+      "Reisekoffer",
+      "Morgengymnastik",
+      "Engelsflügel",
+      "Fremdsprache",
+      "Flugbegleiter"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Wasserhahn",
+      "Osterferien",
+      "Dudelsack",
+      "Gänseblümchen",
+      "Winterjacke",
+      "Kartoffelschäler"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Straßenbahn",
+      "Frühstücksei",
+      "Fahrstuhl",
+      "Vogelhaus",
+      "Brettspiel",
+      "Ballettschuh"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Haifisch",
+      "Feuerwache",
+      "Spülschwamm",
+      "Umzugskarton",
+      "Jugendherberge",
+      "Händedruck"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Schlüsselbund",
+      "Geburtstagskarte",
+      "Mausefalle",
+      "Klettergerüst",
+      "Puzzleteil",
+      "Koalabär"
+    ],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Fliegenpilz",
+      "Postleitzahl",
+      "Schraubstock",
+      "Eiszapfen",
+      "Wunschzettel",
+      "Topflappen"
+    ],
+    "open": 4
+  },
+  {
+    "terms": ["Kartoffelbrei", "Bilderbuch", "Achterbahn", "Sandstrand", "Supermarkt", "Fernglas"],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Tomatensuppe",
+      "Schlafanzug",
+      "Haartrockner",
+      "Gartenschere",
+      "Bademantel",
+      "Plattenspieler"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Bratpfanne",
+      "Biotonne",
+      "Kinderwagen",
+      "Briefmarke",
+      "Erdbeermarmelade",
+      "Querflöte"
+    ],
+    "open": 1
+  },
+  {
+    "terms": ["Kirchturm", "Badeanzug", "Zauberstab", "Segelboot", "Schneesturm", "Wärmflasche"],
+    "open": 2
+  },
+  {
+    "terms": ["Kleeblatt", "Lesebrille", "Bauarbeiter", "Maulwurf", "Langschläfer", "Wasserwaage"],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Tennisschläger",
+      "Radiosender",
+      "Kaulquappe",
+      "Wasserfall",
+      "Tierarzt",
+      "Blockflöte"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Pizzastück",
+      "Speisekarte",
+      "Stepptanz",
+      "Heißluftballon",
+      "Jahreszeit",
+      "Kegelbahn"
+    ],
+    "open": 0
+  },
+  {
+    "terms": ["Bratwurst", "Neujahr", "Haarbürste", "Windmühle", "Kaffeemaschine", "Platzregen"],
+    "open": 5
+  },
+  {
+    "terms": ["Eistüte", "Hitzewelle", "Hängebrücke", "Hexenhaus", "Sparschwein", "Wackelpudding"],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Schneckenhaus",
+      "Telefonbuch",
+      "Tischfußball",
+      "Sandförmchen",
+      "Kassenzettel",
+      "Waschbär"
+    ],
+    "open": 4
+  },
+  {
+    "terms": ["Kaffeekanne", "Kinosaal", "Ameisenbär", "Werkzeugkasten", "Briefträger", "Gipsbein"],
+    "open": 1
+  },
+  {
+    "terms": ["Eisbär", "Mitternacht", "Müllmann", "Kirchenglocke", "Einkaufswagen", "Zwiebelring"],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Blockhaus",
+      "Zahnspange",
+      "Motorrad",
+      "Augenbraue",
+      "Regenjacke",
+      "Bleistiftspitzer"
+    ],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Fußmatte",
+      "Kartoffelsalat",
+      "Rettungsschwimmer",
+      "Seifenspender",
+      "Tierpark",
+      "Handspiegel"
+    ],
+    "open": 2
+  },
+  {
+    "terms": ["Gewächshaus", "Sommerferien", "Nachthemd", "Handschuh", "Bauernhof", "Schatzsuche"],
+    "open": 0
+  },
+  {
+    "terms": ["Feuerwerk", "Brennholz", "Klebestift", "Basketballkorb", "Passwort", "Stinktier"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Kühlschrank",
+      "Spielzeugladen",
+      "Fensterputzer",
+      "Schatzkiste",
+      "Kaugummi",
+      "Lenkrad"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Tankstelle",
+      "Spieleabend",
+      "Sackhüpfen",
+      "Fahrradhelm",
+      "Krankenhaus",
+      "Rettungsring"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Marienkäfer",
+      "Polizeiwache",
+      "Angelrute",
+      "Nachttisch",
+      "Kreuzfahrtschiff",
+      "Laubbläser"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Fußballtor",
+      "Busfahrer",
+      "Schreibmaschine",
+      "Haarspange",
+      "Feierabend",
+      "Hampelmann"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Radiergummi",
+      "Singvogel",
+      "Rasenmäher",
+      "Schraubenzieher",
+      "Hirschkäfer",
+      "Halsschmerzen"
+    ],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Elefantenrüssel",
+      "Grundschule",
+      "Zahnseide",
+      "Putzeimer",
+      "Weihnachtsmarkt",
+      "Nagelfeile"
+    ],
+    "open": 2
+  },
+  {
+    "terms": ["Sonnenbrille", "Kniestrumpf", "Kochlöffel", "Luftschlange", "Enkelkind", "Laufrad"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Berggipfel",
+      "Fußgänger",
+      "Hüpfburg",
+      "Wolkenkratzer",
+      "Bratkartoffeln",
+      "Drachenflieger"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Vollmond",
+      "Wochenende",
+      "Schattenboxen",
+      "Fieberthermometer",
+      "Stadtpark",
+      "Notenständer"
+    ],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Weihnachtsbaum",
+      "Apfelsaft",
+      "Eckball",
+      "Sandkasten",
+      "Taschengeld",
+      "Mittagsschlaf"
+    ],
+    "open": 0
+  },
+  {
+    "terms": ["Mülleimer", "Einbahnstraße", "Walross", "Hochhaus", "Zahnarzt", "Bauchtanz"],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Weinglas",
+      "Tiefgarage",
+      "Brustschwimmen",
+      "Baumstumpf",
+      "Klassenzimmer",
+      "Riesenrad"
+    ],
+    "open": 3
+  },
+  {
+    "terms": ["Osterhase", "Märchenbuch", "Ofenhandschuh", "Zollstock", "Autobahn", "Schneeschuh"],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Raumschiff",
+      "Geldbeutel",
+      "Tischtennis",
+      "Kuckucksuhr",
+      "Bienenstich",
+      "Hochsprung"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Eichhörnchen",
+      "Hausmeister",
+      "Hustenbonbon",
+      "Schultasche",
+      "Kinderlied",
+      "Taucherbrille"
+    ],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Hosenträger",
+      "Altpapier",
+      "Bademeister",
+      "Leuchtturm",
+      "Krankenschwester",
+      "Gummitwist"
+    ],
+    "open": 0
+  },
+  {
+    "terms": [
+      "Müllauto",
+      "Friseursalon",
+      "Stechmücke",
+      "Vogelscheuche",
+      "Elternabend",
+      "Schwimmflosse"
+    ],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Suppenteller",
+      "Volksfest",
+      "Eiswürfel",
+      "Spinnennetz",
+      "Namensschild",
+      "Murmeltier"
+    ],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Kieselstein",
+      "Pausenbrot",
+      "Gegenwind",
+      "Reißverschluss",
+      "Strafzettel",
+      "Knetmasse"
+    ],
+    "open": 5
+  },
+  {
+    "terms": [
+      "Sonnenblume",
+      "Fahrradschloss",
+      "Schoßhund",
+      "Pfeffermühle",
+      "Kreditkarte",
+      "Braunbär"
+    ],
+    "open": 2
+  },
+  {
+    "terms": ["Nudelholz", "Nachtisch", "Schaumbad", "Wanduhr", "Einkaufsliste", "Segelflugzeug"],
+    "open": 4
+  },
+  {
+    "terms": [
+      "Tortenstück",
+      "Holzkohle",
+      "Schneeballschlacht",
+      "Kleiderschrank",
+      "Ferienwohnung",
+      "Wühlmaus"
+    ],
+    "open": 5
+  },
+  {
+    "terms": ["Zahnlücke", "Herbstlaub", "Strohhut", "Schnurrbart", "Hörgerät", "Rückenschwimmen"],
+    "open": 3
+  },
+  {
+    "terms": ["Dachrinne", "Schulbuch", "Topfschlagen", "Vogelnest", "Milchkuh", "Seilbahn"],
+    "open": 1
+  },
+  {
+    "terms": [
+      "Himbeere",
+      "Freizeitpark",
+      "Schlittenhund",
+      "Dachboden",
+      "Spazierstock",
+      "Bügelbrett"
+    ],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Briefumschlag",
+      "Futternapf",
+      "Pizzaschneider",
+      "Schwimmbad",
+      "Marktplatz",
+      "Geisterbahn"
+    ],
+    "open": 0
+  },
+  {
+    "terms": ["Sternenhimmel", "Kofferraum", "Tauziehen", "Spielplatz", "Skilift", "Laufband"],
+    "open": 0
+  },
+  {
+    "terms": ["Bildschirm", "Freibad", "Strickleiter", "Landkarte", "Bürgermeister", "Tretroller"],
+    "open": 2
+  },
+  {
+    "terms": [
+      "Stehlampe",
+      "Muttersprache",
+      "Wasserkocher",
+      "Blumenstrauß",
+      "Lehrerzimmer",
+      "Rasierapparat"
+    ],
+    "open": 4
+  },
+  {
+    "terms": ["Wandtafel", "Gänsehaut", "Seiltänzer", "Hühnerei", "Lieblingsessen", "Tanzfläche"],
+    "open": 3
+  },
+  {
+    "terms": [
+      "Wasserflasche",
+      "Imbissbude",
+      "Freudensprung",
+      "Wurstbrot",
+      "Urlaubsfoto",
+      "Sessellift"
+    ],
+    "open": 1
+  },
+  {
+    "terms": ["Kleiderbügel", "Parkplatz", "Pandabär", "Ehering", "Sportunterricht", "Kopfball"],
+    "open": 5
+  }
+]

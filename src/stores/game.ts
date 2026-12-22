@@ -1,0 +1,453 @@
+import { defineStore } from 'pinia'
+import { computed, ref } from 'vue'
+import { DECKS } from '@/data/terms'
+import i18n from '@/i18n'
+import type {
+  Card,
+  GameStatus,
+  Player,
+  Settings,
+  Slot,
+  StackValue,
+  Team,
+  TurnOutcome,
+  TurnPhase
+} from '@/types/game.type'
+import { presentationOf, slotAt, START_POSITION } from '@/utils/game/board'
+import { shuffledIndices } from '@/utils/game/deck'
+import { applyMoves, cardValue, movesFor } from '@/utils/game/moves'
+
+export const MIN_TEAMS = 2
+/** Four pawns in the box. */
+export const MAX_TEAMS = 4
+export const MIN_PLAYERS_PER_TEAM = 2
+/** Exactly three people play each for themselves. */
+export const SOLO_PLAYER_COUNT = 3
+const TEAM_COLOR_COUNT = 6
+const MS_PER_SECOND = 1000
+
+export const DEFAULT_SETTINGS: Settings = {
+  turnSeconds: 60,
+  memorizeSeconds: 10,
+  valueOffset: 0,
+  isSoundOn: true
+}
+
+export interface SetupProblem {
+  key: string
+  params?: Record<string, string | number>
+}
+
+interface UndoSnapshot {
+  positions: Record<string, number>
+  turn: Extract<TurnPhase, { kind: 'act' }>
+}
+
+const newId = (): string => crypto.randomUUID()
+
+const freeColor = (teams: Team[]): number => {
+  const used = new Set(teams.map((team) => team.color))
+  return Array.from({ length: TEAM_COLOR_COUNT }, (_, index) => index + 1).find(
+    (color) => !used.has(color)
+  )!
+}
+
+const makeTeam = (teams: Team[], name?: string): Team => {
+  const color = freeColor(teams)
+  return {
+    id: newId(),
+    name: name ?? i18n.global.t('setup.default_team_name', { number: teams.length + 1 }),
+    color,
+    playerIds: [],
+    position: START_POSITION,
+    presenterIndex: 0
+  }
+}
+
+const freshDecks = (): Record<StackValue, number[]> => ({
+  3: shuffledIndices(DECKS[3].length),
+  4: shuffledIndices(DECKS[4].length),
+  5: shuffledIndices(DECKS[5].length)
+})
+
+export const useGameStore = defineStore(
+  'game',
+  () => {
+    const players = ref<Player[]>([])
+    const teams = ref<Team[]>([])
+    const settings = ref<Settings>({ ...DEFAULT_SETTINGS })
+    const status = ref<GameStatus>('setup')
+    const activeTeamIndex = ref(0)
+    const turn = ref<TurnPhase>({ kind: 'chooseStack' })
+    const decks = ref<Record<StackValue, number[]>>({ 3: [], 4: [], 5: [] })
+    const winnerId = ref<string | null>(null)
+    const undoSnapshot = ref<UndoSnapshot | null>(null)
+    const turnCount = ref(0)
+
+    const playerById = computed(() => new Map(players.value.map((p) => [p.id, p])))
+    const teamById = computed(() => new Map(teams.value.map((t) => [t.id, t])))
+    const isSolo = computed(
+      () =>
+        players.value.length === SOLO_PLAYER_COUNT &&
+        teams.value.length === SOLO_PLAYER_COUNT &&
+        teams.value.every((team) => team.playerIds.length === 1)
+    )
+    const activeTeam = computed<Team | null>(() => teams.value[activeTeamIndex.value] ?? null)
+    const presenter = computed<Player | null>(() => {
+      const team = activeTeam.value
+      if (!team || team.playerIds.length === 0) return null
+      const id = team.playerIds[team.presenterIndex % team.playerIds.length]!
+      return playerById.value.get(id) ?? null
+    })
+    const currentCard = computed<Card | null>(() => {
+      if (turn.value.kind === 'chooseStack') return null
+      return DECKS[turn.value.card.stack][turn.value.card.index] ?? null
+    })
+    const currentStack = computed<StackValue | null>(() =>
+      turn.value.kind === 'chooseStack' ? null : turn.value.card.stack
+    )
+    const currentSlot = computed<Slot | null>(() =>
+      turn.value.kind === 'chooseStack' ? null : turn.value.slot
+    )
+    /** The slot the board asks for; null on the start field, where the presenter picks freely. */
+    const fieldSlot = computed<Slot | null>(() =>
+      activeTeam.value ? slotAt(activeTeam.value.position) : null
+    )
+    const currentTerm = computed<string | null>(() => {
+      if (!currentCard.value || currentSlot.value === null) return null
+      return currentCard.value.terms[currentSlot.value]
+    })
+    const currentPresentation = computed(() =>
+      currentSlot.value === null ? null : presentationOf(currentSlot.value)
+    )
+    /** Three-player games play every term as an open round. */
+    const isOpenRound = computed(
+      () =>
+        isSolo.value || (currentCard.value !== null && currentSlot.value === currentCard.value.open)
+    )
+    const currentValue = computed(() =>
+      currentStack.value === null ? 0 : cardValue(currentStack.value, settings.value.valueOffset)
+    )
+
+    const setupProblems = computed<SetupProblem[]>(() => {
+      if (isSolo.value) return []
+      const problems: SetupProblem[] = []
+      if (teams.value.length < MIN_TEAMS) problems.push({ key: 'setup.problem_teams' })
+      for (const team of teams.value) {
+        if (team.playerIds.length >= MIN_PLAYERS_PER_TEAM) continue
+        problems.push({
+          key: 'setup.problem_team_size',
+          params: { team: team.name, min: MIN_PLAYERS_PER_TEAM }
+        })
+      }
+      return problems
+    })
+    const canStart = computed(() => setupProblems.value.length === 0)
+
+    // Setup: teams and players. Player edits also work mid-game, so people can join or switch.
+
+    const addTeam = (): Team | null => {
+      if (status.value !== 'setup' || teams.value.length >= MAX_TEAMS) return null
+      const team = makeTeam(teams.value)
+      teams.value.push(team)
+      return team
+    }
+
+    const removeTeam = (teamId: string) => {
+      if (status.value !== 'setup') return
+      const team = teamById.value.get(teamId)
+      if (!team) return
+      players.value = players.value.filter((player) => !team.playerIds.includes(player.id))
+      teams.value = teams.value.filter((t) => t.id !== teamId)
+    }
+
+    const renameTeam = (teamId: string, name: string) => {
+      const team = teamById.value.get(teamId)
+      const trimmed = name.trim()
+      if (team && trimmed) team.name = trimmed
+    }
+
+    const addPlayer = (teamId: string, name: string): Player | null => {
+      const team = teamById.value.get(teamId)
+      const trimmed = name.trim()
+      if (!team || !trimmed) return null
+      const player = { id: newId(), name: trimmed }
+      players.value.push(player)
+      team.playerIds.push(player.id)
+      return player
+    }
+
+    /** Undo for `removePlayer`: puts the player back at the same place in the team. */
+    const restorePlayer = (player: Player, teamId: string, index: number) => {
+      const team = teamById.value.get(teamId)
+      if (!team || playerById.value.has(player.id)) return
+      players.value.push(player)
+      team.playerIds.splice(index, 0, player.id)
+    }
+
+    /** Undo for `removeTeam`, only while setting up. */
+    const restoreTeam = (team: Team, members: Player[], index: number) => {
+      if (status.value !== 'setup' || teams.value.length >= MAX_TEAMS) return
+      if (teamById.value.has(team.id)) return
+      teams.value.splice(index, 0, team)
+      players.value.push(...members)
+    }
+
+    const renamePlayer = (playerId: string, name: string) => {
+      const player = playerById.value.get(playerId)
+      const trimmed = name.trim()
+      if (player && trimmed) player.name = trimmed
+    }
+
+    const teamOf = (playerId: string): Team | undefined =>
+      teams.value.find((team) => team.playerIds.includes(playerId))
+
+    /** During a game a team keeps at least one player, or its turn would have no presenter. */
+    const canLeaveTeam = (playerId: string): boolean => {
+      const team = teamOf(playerId)
+      if (!team) return false
+      return status.value === 'setup' || team.playerIds.length > 1
+    }
+
+    const removePlayer = (playerId: string): boolean => {
+      const team = teamOf(playerId)
+      if (!team || !canLeaveTeam(playerId)) return false
+      team.playerIds = team.playerIds.filter((id) => id !== playerId)
+      players.value = players.value.filter((player) => player.id !== playerId)
+      return true
+    }
+
+    const movePlayer = (playerId: string, targetTeamId: string): boolean => {
+      const from = teamOf(playerId)
+      const to = teamById.value.get(targetTeamId)
+      if (!from || !to || from === to || !canLeaveTeam(playerId)) return false
+      from.playerIds = from.playerIds.filter((id) => id !== playerId)
+      to.playerIds.push(playerId)
+      return true
+    }
+
+    /** Deals all players evenly and at random onto the existing teams. */
+    const shuffleTeams = () => {
+      if (status.value !== 'setup' || teams.value.length === 0) return
+      const order = shuffledIndices(players.value.length).map((i) => players.value[i]!.id)
+      teams.value.forEach((team) => (team.playerIds = []))
+      order.forEach((id, index) => teams.value[index % teams.value.length]!.playerIds.push(id))
+    }
+
+    /** Three players: everyone gets an own pawn, as the rules' three-player variant asks. */
+    const arrangeSolo = () => {
+      if (status.value !== 'setup' || players.value.length !== SOLO_PLAYER_COUNT) return
+      const solo: Team[] = []
+      for (const player of players.value) {
+        const team = makeTeam(solo, player.name)
+        team.playerIds = [player.id]
+        solo.push(team)
+      }
+      teams.value = solo
+    }
+
+    const ensureDefaultTeams = () => {
+      while (teams.value.length < MIN_TEAMS) teams.value.push(makeTeam(teams.value))
+    }
+
+    const updateSettings = (patch: Partial<Settings>) => {
+      settings.value = { ...settings.value, ...patch }
+    }
+
+    // The game.
+
+    const startGame = (startTeamId?: string) => {
+      if (!canStart.value) return
+      for (const team of teams.value) {
+        team.position = START_POSITION
+        team.presenterIndex = 0
+      }
+      const chosen = teams.value.findIndex((team) => team.id === startTeamId)
+      activeTeamIndex.value = chosen >= 0 ? chosen : Math.floor(Math.random() * teams.value.length)
+      decks.value = freshDecks()
+      winnerId.value = null
+      undoSnapshot.value = null
+      turnCount.value = 0
+      turn.value = { kind: 'chooseStack' }
+      status.value = 'playing'
+    }
+
+    /** "Das Team, das das Spiel eröffnet, bestimmt einen Spieler als ersten Darsteller." */
+    const setPresenter = (playerId: string) => {
+      const team = activeTeam.value
+      if (!team || turn.value.kind !== 'chooseStack') return
+      const index = team.playerIds.indexOf(playerId)
+      if (index >= 0) team.presenterIndex = index
+    }
+
+    const drawCard = (stack: StackValue): number => {
+      if (decks.value[stack].length === 0) decks.value[stack] = shuffledIndices(DECKS[stack].length)
+      return decks.value[stack].pop()!
+    }
+
+    const chooseStack = (stack: StackValue) => {
+      if (status.value !== 'playing' || turn.value.kind !== 'chooseStack') return
+      turn.value = {
+        kind: 'memorize',
+        card: { stack, index: drawCard(stack) },
+        slot: fieldSlot.value
+      }
+    }
+
+    /** Only on the start field: the presenter picks one of the six terms. */
+    const chooseSlot = (slot: Slot) => {
+      if (turn.value.kind !== 'memorize' || fieldSlot.value !== null) return
+      turn.value = { ...turn.value, slot }
+    }
+
+    const startActing = () => {
+      if (turn.value.kind !== 'memorize' || turn.value.slot === null) return
+      const durationMs = settings.value.turnSeconds * MS_PER_SECOND
+      turn.value = {
+        kind: 'act',
+        card: turn.value.card,
+        slot: turn.value.slot,
+        endsAt: Date.now() + durationMs,
+        remainingMs: durationMs
+      }
+    }
+
+    const pauseTimer = () => {
+      if (turn.value.kind !== 'act' || turn.value.endsAt === null) return
+      turn.value = {
+        ...turn.value,
+        endsAt: null,
+        remainingMs: Math.max(0, turn.value.endsAt - Date.now())
+      }
+    }
+
+    const resumeTimer = () => {
+      if (turn.value.kind !== 'act' || turn.value.endsAt !== null) return
+      turn.value = { ...turn.value, endsAt: Date.now() + turn.value.remainingMs }
+    }
+
+    const resolveTurn = (outcome: TurnOutcome) => {
+      const team = activeTeam.value
+      if (turn.value.kind !== 'act' || !team) return
+      const positions = Object.fromEntries(teams.value.map((t) => [t.id, t.position]))
+      undoSnapshot.value = {
+        positions,
+        turn: { ...turn.value, endsAt: null, remainingMs: 0 }
+      }
+      const result = applyMoves(
+        positions,
+        movesFor(outcome, team.id, currentValue.value),
+        !isSolo.value
+      )
+      for (const t of teams.value) t.position = result.positions[t.id]!
+      turn.value = {
+        kind: 'result',
+        card: turn.value.card,
+        slot: turn.value.slot,
+        outcome,
+        events: result.events
+      }
+      if (!result.winnerId) return
+      winnerId.value = result.winnerId
+      status.value = 'won'
+    }
+
+    /** Takes back a mis-tapped result; the turn returns to judging with the timer at zero. */
+    const undoLastTurn = () => {
+      const snapshot = undoSnapshot.value
+      if (!snapshot || turn.value.kind !== 'result') return
+      for (const t of teams.value) t.position = snapshot.positions[t.id] ?? t.position
+      turn.value = snapshot.turn
+      winnerId.value = null
+      status.value = 'playing'
+      undoSnapshot.value = null
+    }
+
+    const nextTurn = () => {
+      const team = activeTeam.value
+      if (status.value !== 'playing' || turn.value.kind !== 'result' || !team) return
+      team.presenterIndex = (team.presenterIndex + 1) % team.playerIds.length
+      activeTeamIndex.value = (activeTeamIndex.value + 1) % teams.value.length
+      undoSnapshot.value = null
+      turnCount.value++
+      turn.value = { kind: 'chooseStack' }
+    }
+
+    /** Back to the setup screen; teams and players stay, the board resets on the next start. */
+    const endGame = () => {
+      status.value = 'setup'
+      turn.value = { kind: 'chooseStack' }
+      winnerId.value = null
+      undoSnapshot.value = null
+    }
+
+    return {
+      players,
+      teams,
+      settings,
+      status,
+      activeTeamIndex,
+      turn,
+      decks,
+      winnerId,
+      undoSnapshot,
+      turnCount,
+      playerById,
+      teamById,
+      isSolo,
+      activeTeam,
+      presenter,
+      currentCard,
+      currentStack,
+      currentSlot,
+      fieldSlot,
+      currentTerm,
+      currentPresentation,
+      isOpenRound,
+      currentValue,
+      setupProblems,
+      canStart,
+      addTeam,
+      removeTeam,
+      renameTeam,
+      addPlayer,
+      renamePlayer,
+      restorePlayer,
+      restoreTeam,
+      canLeaveTeam,
+      removePlayer,
+      movePlayer,
+      shuffleTeams,
+      arrangeSolo,
+      ensureDefaultTeams,
+      updateSettings,
+      startGame,
+      setPresenter,
+      chooseStack,
+      chooseSlot,
+      startActing,
+      pauseTimer,
+      resumeTimer,
+      resolveTurn,
+      undoLastTurn,
+      nextTurn,
+      endGame
+    }
+  },
+  {
+    persist: {
+      pick: [
+        'players',
+        'teams',
+        'settings',
+        'status',
+        'activeTeamIndex',
+        'turn',
+        'decks',
+        'winnerId',
+        'undoSnapshot',
+        'turnCount'
+      ]
+    }
+  }
+)

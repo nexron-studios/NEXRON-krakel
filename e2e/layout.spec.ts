@@ -7,7 +7,8 @@ const expectLayoutHolds = async (page: Page, isMobile: boolean) => {
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   )
-  expect(overflow, 'horizontal overflow in px').toBe(0)
+  // scrollbar-gutter: stable makes the value negative by the reserved gutter width.
+  expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(0)
   if (!isMobile) return
   const zooming = await page
     .locator('input:visible, textarea:visible, select:visible')
