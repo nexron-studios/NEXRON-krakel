@@ -86,4 +86,8 @@ describe('closesRound', () => {
   it('should never close a round without teams', () => {
     expect(closesRound(0, 0)).toBe(false)
   })
+
+  it('should never close a round for a single team', () => {
+    expect(closesRound(0, 1)).toBe(false)
+  })
 })
