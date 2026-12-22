@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlarmClock, Check, Flag, Pause, Play, SkipForward, Smartphone } from '@lucide/vue'
+import { AlarmClock, Check, Flag, Pause, Play, SkipForward } from '@lucide/vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DrawPad from '@/components/draw/DrawPad.vue'
@@ -14,7 +14,7 @@ import { useLanHost } from '@/composables/useLanHost'
 import { useTurnKey } from '@/composables/useTurnKey'
 import { useTurnTimer } from '@/composables/useTurnTimer'
 import { useGameStore } from '@/stores/game'
-import { DRAW_LAYOUT, PLAY_LAYOUT } from '@/utils/game/turnLayout'
+import { DRAW_LAYOUT, PHONE_DRAW_LAYOUT, PLAY_LAYOUT } from '@/utils/game/turnLayout'
 
 const SKIP_KEYS = ['s', 'S']
 
@@ -31,6 +31,12 @@ const skippedCount = computed(() => phase.value?.skipped.length ?? 0)
 /** Changes with every dealt term, so the pad starts empty for each one. */
 const dealtCount = computed(() => guessedCount.value + skippedCount.value)
 const isDrawing = computed(() => store.currentPresentation === 'draw')
+/** The phone's sheet leaves half the width to the clock and the buttons, so they grow. */
+const isRoomy = computed(() => !isDrawing.value || isPresenterOnPhone.value)
+const layoutClass = computed(() => {
+  if (!isDrawing.value) return PLAY_LAYOUT
+  return isPresenterOnPhone.value ? PHONE_DRAW_LAYOUT : DRAW_LAYOUT
+})
 
 const togglePause = () => (isPaused.value ? store.resumeTimer() : store.pauseTimer())
 // Once the time is up the second button ends the turn; the open term then counts as skipped.
@@ -51,10 +57,7 @@ watch(isTimeUp, (isUp) => {
 
 <!-- Rounds mode: as many terms as the team gets before the ring runs out, one tap per term. -->
 <template>
-  <div
-    class="grid min-h-0 flex-1 content-start gap-5"
-    :class="isDrawing ? DRAW_LAYOUT : PLAY_LAYOUT"
-  >
+  <div class="grid min-h-0 flex-1 content-start gap-5" :class="layoutClass">
     <div
       class="flex items-center gap-4"
       :class="isDrawing ? 'flex-wrap [grid-area:timer]' : 'flex-col'"
@@ -63,7 +66,7 @@ watch(isTimeUp, (isUp) => {
         class="flex justify-center rounded-3xl transition-colors duration-200"
         :class="[
           { 'motion-shake': isShaking, 'bg-open/10': isTimeUp },
-          isDrawing ? '' : 'w-full py-2'
+          isDrawing ? { 'w-48': isRoomy } : 'w-full py-2'
         ]"
         @animationend="isShaking = false"
       >
@@ -75,7 +78,7 @@ watch(isTimeUp, (isUp) => {
           :is-time-up="isTimeUp"
           :is-paused="isPaused"
           :is-final="isFinal"
-          :is-compact="isDrawing"
+          :is-compact="!isRoomy"
         />
       </div>
       <TurnPresentationBadge
@@ -126,13 +129,7 @@ watch(isTimeUp, (isUp) => {
     </div>
 
     <div v-if="isDrawing" class="flex min-h-0 flex-col gap-3 [grid-area:pad]">
-      <template v-if="isPresenterOnPhone">
-        <p class="flex items-center gap-2 text-base font-semibold">
-          <Smartphone class="size-5 shrink-0" aria-hidden="true" />
-          {{ t('lan.drawing_live', { name: store.presenter?.name ?? '' }) }}
-        </p>
-        <DrawPad readonly :strokes="sharedStrokes" />
-      </template>
+      <DrawPad v-if="isPresenterOnPhone" readonly :strokes="sharedStrokes" />
       <DrawPad v-else :key="dealtCount" />
     </div>
 
@@ -161,7 +158,7 @@ watch(isTimeUp, (isUp) => {
         />
       </TurnHoldReveal>
 
-      <div class="grid gap-2" :class="{ '@md:grid-cols-2': !isDrawing }">
+      <div class="grid gap-2" :class="{ '@md:grid-cols-2': isRoomy }">
         <Button
           class="motion-press h-auto min-h-16 touch-manipulation gap-3 rounded-2xl px-5 py-3 font-heading text-2xl whitespace-normal shadow-md"
           @click="clickThen($event, store.guessTerm)"

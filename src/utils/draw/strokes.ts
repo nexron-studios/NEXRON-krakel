@@ -18,13 +18,11 @@ export const DRAW_COLOR_TOKENS: Record<DrawColor, string> = {
   orange: '--team-5'
 }
 
-/** Line width in CSS pixels. Thick enough to read on a TV across the room. */
-export const DRAW_WIDTH_PX: Record<DrawWidth, number> = { s: 4, m: 8, l: 16 }
+/** Line width as a share of the pad's shorter side, so a phone draws no thicker than the TV. */
+const PEN_WIDTHS: Record<DrawWidth, number> = { s: 0.006, m: 0.012, l: 0.024 }
 
 /** The eraser is a round brush, wider than the pen at the same width so it is quick to wipe with. */
-const ERASER_WIDTH_FACTOR = 6
-
-export const eraserRadiusOf = (width: DrawWidth) => (DRAW_WIDTH_PX[width] * ERASER_WIDTH_FACTOR) / 2
+const ERASER_WIDTH_FACTOR = 12
 
 export interface Point {
   x: number
@@ -47,6 +45,14 @@ export interface PadSize {
   height: number
 }
 
+const shorterSide = (size: PadSize) => Math.min(size.width, size.height)
+
+/** Pen width in CSS pixels on a pad of `size`. */
+export const penWidthOf = (width: DrawWidth, size: PadSize) => PEN_WIDTHS[width] * shorterSide(size)
+
+export const eraserRadiusOf = (width: DrawWidth, size: PadSize) =>
+  (penWidthOf(width, size) * ERASER_WIDTH_FACTOR) / 2
+
 /** Four decimals stay below a pixel on a 4K screen and keep the LAN messages short. */
 const SHARED_PRECISION = 10_000
 
@@ -58,7 +64,7 @@ const onPad = (value: number) => rounded(Math.min(1, Math.max(0, value)))
 /** A stroke drawn in CSS pixels on a pad of `size`, made independent of that size. */
 export const toSharedStroke = (stroke: Stroke, size: PadSize): Stroke => ({
   color: stroke.color,
-  width: rounded(stroke.width / Math.min(size.width, size.height)),
+  width: rounded(stroke.width / shorterSide(size)),
   points: stroke.points.map((point) => ({
     x: onPad(point.x / size.width),
     y: onPad(point.y / size.height)
@@ -68,7 +74,7 @@ export const toSharedStroke = (stroke: Stroke, size: PadSize): Stroke => ({
 /** A shared stroke in CSS pixels of a pad of `size`. */
 export const toPixelStroke = (stroke: Stroke, size: PadSize): Stroke => ({
   color: stroke.color,
-  width: stroke.width * Math.min(size.width, size.height),
+  width: stroke.width * shorterSide(size),
   points: stroke.points.map((point) => ({ x: point.x * size.width, y: point.y * size.height }))
 })
 

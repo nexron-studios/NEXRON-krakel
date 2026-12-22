@@ -7,8 +7,8 @@ import { eraseAlong } from '@/utils/draw/eraser'
 import { paintStrokes } from '@/utils/draw/paint'
 import {
   DRAW_COLOR_TOKENS,
-  DRAW_WIDTH_PX,
   eraserRadiusOf,
+  penWidthOf,
   toPixelStroke,
   toSharedStroke,
   type Point,
@@ -51,7 +51,7 @@ const pixelStrokes = computed(() =>
 
 const eraserCursor = computed(() => {
   if (!isErasing.value || !hover.value) return null
-  const diameter = `${eraserRadiusOf(drawing.width.value) * 2}px`
+  const diameter = `${eraserRadiusOf(drawing.width.value, size.value) * 2}px`
   return {
     left: `${hover.value.x}px`,
     top: `${hover.value.y}px`,
@@ -94,7 +94,7 @@ const samplesOf = (event: PointerEvent) => {
 
 const eraseTo = (point: Point) => {
   if (!remaining.value) return
-  const radius = eraserRadiusOf(drawing.width.value)
+  const radius = eraserRadiusOf(drawing.width.value, size.value)
   remaining.value = eraseAlong(remaining.value, eraserFrom.value ?? point, point, radius)
   eraserFrom.value = point
 }
@@ -124,11 +124,16 @@ const handleDown = (event: PointerEvent) => {
   } else {
     draft.value = {
       color: resolvedColor(),
-      width: DRAW_WIDTH_PX[drawing.width.value],
+      width: penWidthOf(drawing.width.value, size.value),
       points: [point]
     }
   }
   redraw()
+}
+
+// iOS starts a text selection from a long touch even here; only touchstart can stop that.
+const handleTouchStart = (event: TouchEvent) => {
+  if (!readonly) event.preventDefault()
 }
 
 const handleMove = (event: PointerEvent) => {
@@ -180,6 +185,7 @@ useEventListener(window, 'blur', () => {
     :aria-label="t('draw.pad')"
     class="absolute inset-0 size-full select-none"
     :class="readonly ? '' : ['touch-none', isErasing ? 'cursor-none' : 'cursor-crosshair']"
+    @touchstart="handleTouchStart"
     @pointerdown="handleDown"
     @pointermove="handleMove"
     @pointerup="handleUp"

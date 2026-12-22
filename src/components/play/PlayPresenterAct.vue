@@ -102,10 +102,7 @@ watch(isTimeUp, (isUp) => {
       :is-open="turn.card?.open === turn.slot"
     />
 
-    <!-- Toolbar plus a square sheet as wide as the screen; capped so the judging stays near. -->
-    <div v-if="isDrawing" class="flex h-[calc(100vw+7rem)] max-h-[85svh] min-h-96 flex-col">
-      <DrawPad is-shared @change="sendDrawing" />
-    </div>
+    <DrawPad v-if="isDrawing" is-shared @change="sendDrawing" />
 
     <TurnJudgeButtons
       v-if="turn.activeTeam"

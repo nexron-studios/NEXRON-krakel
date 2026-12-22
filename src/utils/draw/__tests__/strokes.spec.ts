@@ -7,7 +7,8 @@ import {
   toPixelStroke,
   toSharedStroke,
   undoHistory,
-  type Stroke
+  type Stroke,
+  penWidthOf
 } from '../strokes'
 
 const line = (x: number): Stroke => ({ color: 'black', width: 4, points: [{ x, y: 0 }] })
@@ -82,5 +83,12 @@ describe('toSharedStroke', () => {
     const onTv = toPixelStroke(shared, { width: 1600, height: 800 })
 
     expect(onTv).toEqual({ color: 'black', width: 32, points: [{ x: 400, y: 200 }] })
+  })
+})
+
+describe('penWidthOf', () => {
+  it('should draw the same share of the sheet on a phone and on the TV', () => {
+    expect(penWidthOf('m', { width: 400, height: 250 })).toBeCloseTo(3)
+    expect(penWidthOf('m', { width: 1000, height: 750 })).toBeCloseTo(9)
   })
 })

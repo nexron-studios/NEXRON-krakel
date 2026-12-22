@@ -40,9 +40,7 @@ const isPresenting = (teamId: string, playerId: string): boolean =>
 const fieldsLeft = (teamId: string, fallback: number): number =>
   GOAL_POSITION - (positions[teamId] ?? fallback)
 
-/** Points in the rounds mode, the way to the goal on the board. */
-const standing = (team: Team): string => {
-  if (isRounds.value) return t('global.points', team.score)
+const wayToGoal = (team: Team): string => {
   const left = fieldsLeft(team.id, team.position)
   return left === 0 ? t('game.at_goal') : t('game.fields_left', left)
 }
@@ -78,48 +76,60 @@ const standing = (team: Team): string => {
     <article
       v-for="team in teams"
       :key="team.id"
-      class="relative flex min-w-0 flex-col gap-2 p-3 lg:gap-3 lg:p-5"
+      class="relative flex min-w-0 items-center justify-between gap-3 p-3 lg:gap-6 lg:p-5 lg:pr-8"
       :aria-current="team.id === activeTeam?.id ? 'true' : undefined"
     >
-      <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 lg:gap-x-3">
-        <span
-          :class="
-            cn(
-              'size-4 shrink-0 rounded-full shadow-sm ring-2 ring-card lg:size-6',
-              TEAM_BG_CLASS[team.color]
-            )
-          "
-          aria-hidden="true"
-        />
-        <h2 class="truncate font-heading text-lg font-bold lg:text-2xl">{{ team.name }}</h2>
-        <span
-          class="col-start-2 text-sm font-semibold text-muted-foreground tabular-nums lg:text-lg"
-        >
-          {{ standing(team) }}
-        </span>
+      <div class="flex min-w-0 flex-col gap-2 lg:gap-3">
+        <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 lg:gap-x-3">
+          <span
+            :class="
+              cn(
+                'size-4 shrink-0 rounded-full shadow-sm ring-2 ring-card lg:size-6',
+                TEAM_BG_CLASS[team.color]
+              )
+            "
+            aria-hidden="true"
+          />
+          <h2 class="truncate font-heading text-lg font-bold lg:text-2xl">{{ team.name }}</h2>
+          <span
+            v-if="!isRounds"
+            class="col-start-2 text-sm font-semibold text-muted-foreground tabular-nums lg:text-lg"
+          >
+            {{ wayToGoal(team) }}
+          </span>
+        </div>
+
+        <ul v-if="!isSolo" class="flex flex-wrap gap-1.5">
+          <li
+            v-for="playerId in team.playerIds"
+            :key="playerId"
+            :class="
+              cn(
+                'flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm lg:text-base',
+                isPresenting(team.id, playerId)
+                  ? 'bg-foreground font-bold text-background shadow-sm'
+                  : 'bg-muted text-muted-foreground'
+              )
+            "
+          >
+            <Megaphone v-if="isPresenting(team.id, playerId)" class="size-4" aria-hidden="true" />
+            <span class="truncate">{{ playerById.get(playerId)?.name }}</span>
+            <LanPhoneMark v-if="connectedPlayerIds.includes(playerId)" />
+            <span v-if="isPresenting(team.id, playerId)" class="sr-only">
+              {{ t('game.presenting') }}
+            </span>
+          </li>
+        </ul>
       </div>
 
-      <ul v-if="!isSolo" class="flex flex-wrap gap-1.5">
-        <li
-          v-for="playerId in team.playerIds"
-          :key="playerId"
-          :class="
-            cn(
-              'flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm lg:text-base',
-              isPresenting(team.id, playerId)
-                ? 'bg-foreground font-bold text-background shadow-sm'
-                : 'bg-muted text-muted-foreground'
-            )
-          "
-        >
-          <Megaphone v-if="isPresenting(team.id, playerId)" class="size-4" aria-hidden="true" />
-          <span class="truncate">{{ playerById.get(playerId)?.name }}</span>
-          <LanPhoneMark v-if="connectedPlayerIds.includes(playerId)" />
-          <span v-if="isPresenting(team.id, playerId)" class="sr-only">
-            {{ t('game.presenting') }}
-          </span>
-        </li>
-      </ul>
+      <p v-if="isRounds" class="grid shrink-0 justify-items-center tabular-nums">
+        <span class="font-heading text-4xl leading-none font-bold lg:text-7xl">
+          {{ team.score }}
+        </span>
+        <span class="text-sm font-semibold text-muted-foreground lg:text-lg">
+          {{ t('rounds.points_unit', team.score) }}
+        </span>
+      </p>
     </article>
   </section>
 </template>

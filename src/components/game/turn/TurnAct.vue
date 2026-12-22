@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pause, Play, Smartphone } from '@lucide/vue'
+import { Pause, Play } from '@lucide/vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DrawPad from '@/components/draw/DrawPad.vue'
@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button'
 import { useLanHost } from '@/composables/useLanHost'
 import { useTurnTimer } from '@/composables/useTurnTimer'
 import { useGameStore } from '@/stores/game'
-import { DRAW_LAYOUT, PLAY_LAYOUT } from '@/utils/game/turnLayout'
+import { DRAW_LAYOUT, PHONE_DRAW_LAYOUT, PLAY_LAYOUT } from '@/utils/game/turnLayout'
 
 const isShaking = ref(false)
 
@@ -24,6 +24,10 @@ const { seconds, fraction, isPaused, isTimeUp, isFinal } = useTurnTimer()
 const { isPresenterOnPhone, sharedStrokes } = useLanHost()
 
 const isDrawing = computed(() => store.currentPresentation === 'draw')
+const layoutClass = computed(() => {
+  if (!isDrawing.value) return PLAY_LAYOUT
+  return isPresenterOnPhone.value ? ['[--board-strip:5rem]', PHONE_DRAW_LAYOUT] : DRAW_LAYOUT
+})
 // Open rounds reveal for the presenter, who has the phone; the opponents' check stays on the TV.
 const isRevealOnPhone = computed(() => store.isOpenRound && isPresenterOnPhone.value)
 const revealLabel = computed(() =>
@@ -43,10 +47,7 @@ watch(isTimeUp, (isUp) => {
 </script>
 
 <template>
-  <div
-    class="grid min-h-0 flex-1 content-start gap-5"
-    :class="isDrawing ? DRAW_LAYOUT : PLAY_LAYOUT"
-  >
+  <div class="grid min-h-0 flex-1 content-start gap-5" :class="layoutClass">
     <div
       class="flex items-center gap-4"
       :class="isDrawing ? 'flex-wrap [grid-area:timer]' : 'flex-col'"
@@ -87,13 +88,7 @@ watch(isTimeUp, (isUp) => {
     </div>
 
     <div v-if="isDrawing" class="flex min-h-0 flex-col gap-3 [grid-area:pad]">
-      <template v-if="isPresenterOnPhone">
-        <p class="flex items-center gap-2 text-base font-semibold">
-          <Smartphone class="size-5 shrink-0" aria-hidden="true" />
-          {{ t('lan.drawing_live', { name: store.presenter?.name ?? '' }) }}
-        </p>
-        <DrawPad readonly :strokes="sharedStrokes" />
-      </template>
+      <DrawPad v-if="isPresenterOnPhone" readonly :strokes="sharedStrokes" />
       <DrawPad v-else />
     </div>
 

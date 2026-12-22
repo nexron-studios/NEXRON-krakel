@@ -28,7 +28,7 @@ const SWATCHES: Record<DrawColor, string> = {
   orange: 'bg-team-5'
 }
 
-const WIDTH_DOTS: Record<DrawWidth, string> = { s: 'size-1', m: 'size-2', l: 'size-3.5' }
+const WIDTH_DOTS: Record<DrawWidth, string> = { s: 'size-1', m: 'size-1.5', l: 'size-2.5' }
 
 // Touch-sized on coarse pointers; the selected item takes the accent so it reads on the sand.
 const ITEM_CLASS =

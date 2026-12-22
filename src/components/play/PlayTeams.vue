@@ -68,7 +68,15 @@ const fieldsLeft = (team: Team): number => GOAL_POSITION - team.position
             {{ t('play.on_turn') }}
           </span>
         </span>
-        <span v-if="isPlaying" class="text-sm font-semibold text-muted-foreground tabular-nums">
+        <span
+          v-if="isPlaying"
+          class="tabular-nums"
+          :class="
+            isRounds
+              ? 'font-heading text-xl font-bold'
+              : 'text-sm font-semibold text-muted-foreground'
+          "
+        >
           <template v-if="isRounds">{{ t('global.points', team.score) }}</template>
           <template v-else>
             {{

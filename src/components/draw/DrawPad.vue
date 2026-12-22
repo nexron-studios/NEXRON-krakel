@@ -18,7 +18,7 @@ const {
   readonly?: boolean
   /** Painted instead of the pad's own drawing. */
   strokes?: SharedStroke[]
-  /** A square sheet, so a drawing sent between phone and TV keeps its proportions. */
+  /** A 4:3 sheet, so a drawing sent between phone and TV keeps its proportions. */
   isShared?: boolean
 }>()
 
@@ -54,14 +54,22 @@ watch(drawing.strokes, (next) => emit('change', [...next]))
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-3">
     <DrawToolbar v-if="!readonly" :mod-key />
-    <!-- Square: the largest square that fits, measured with container units. -->
+    <!-- A 4:3 sheet on the phone as wide as the screen; on the TV the largest that fits, measured
+         with container units. The pad's own sheet fills its container. -->
     <div
-      class="relative min-h-64 flex-1"
-      :class="{ '[container-type:size] grid place-items-center': isShared || readonly }"
+      class="relative"
+      :class="{
+        'min-h-64 flex-1': !isShared,
+        'place-items-[start_center] [container-type:size] grid': readonly
+      }"
     >
       <div
         class="overflow-hidden rounded-2xl border border-border bg-pad shadow-sm"
-        :class="isShared || readonly ? 'relative size-[min(100cqw,100cqh)]' : 'absolute inset-0'"
+        :class="[
+          { 'relative aspect-4/3': isShared || readonly },
+          { 'mx-auto max-w-[80svh]': isShared, 'w-[min(100cqw,calc(100cqh*4/3))]': readonly },
+          { 'absolute inset-0': !isShared && !readonly }
+        ]"
       >
         <DrawCanvas :strokes :readonly />
       </div>

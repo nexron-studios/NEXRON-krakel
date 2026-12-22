@@ -13,6 +13,5 @@ export default {
 
   phone_connected: 'Handy verbunden',
   term_on_phone: '{name} sieht den Begriff auf dem Handy',
-  term_on_phone_hint: 'Starten und auswerten geht dort oder hier am Fernseher.',
-  drawing_live: '{name} zeichnet auf dem Handy'
+  term_on_phone_hint: 'Starten und auswerten geht dort oder hier am Fernseher.'
 }
