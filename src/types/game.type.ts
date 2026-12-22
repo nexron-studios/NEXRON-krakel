@@ -55,6 +55,8 @@ export interface Settings {
   /** House rule from the rulebook: card values raised or lowered by up to 2. */
   valueOffset: number
   isSoundOn: boolean
+  /** The theme in the background; the effects follow isSoundOn. */
+  isMusicOn: boolean
   mode: GameMode
   /** Rounds mode: every team presents once per round. */
   roundCount: number
