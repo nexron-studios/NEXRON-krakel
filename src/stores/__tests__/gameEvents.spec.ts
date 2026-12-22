@@ -1,5 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { fieldSlots } from '@/utils/game/board'
 import { useGameStore } from '../game'
 
 type Store = ReturnType<typeof useGameStore>
@@ -16,14 +17,13 @@ const setUpTwoTeams = (): Store => {
   return store
 }
 
-/** Draws a stack-3 card whose term is not red, so a guess moves exactly 3 fields. */
+const pickClosedTerm = (store: Store) =>
+  store.chooseSlot(fieldSlots(store.fieldSlot).find((slot) => slot !== store.currentCard!.open)!)
+
+/** Plays a stack-3 term that is not red, so a guess moves exactly 3 fields. */
 const actOnClosedCard = (store: Store) => {
   store.chooseStack(3)
-  if (store.fieldSlot === null) store.chooseSlot(store.currentCard!.open === 0 ? 1 : 0)
-  while (store.isOpenRound) {
-    store.repeatTurn()
-    store.chooseStack(3)
-  }
+  pickClosedTerm(store)
   store.startActing()
 }
 
@@ -59,6 +59,7 @@ describe('useGameStore event fields', () => {
     expect([store.turnEvent, store.currentValue]).toEqual(['flood', 0])
     store.chooseStack(3)
     expect(store.currentValue).toBe(6)
+    pickClosedTerm(store)
     store.startActing()
     store.resolveTurn({ kind: 'missed' })
     store.nextTurn()
