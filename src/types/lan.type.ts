@@ -53,6 +53,11 @@ export type LanCommand =
   | { kind: 'nextTurn'; playerId: string }
   | { kind: 'undo'; playerId: string }
   | { kind: 'drawing'; playerId: string; strokes: SharedStroke[] }
+  // Rounds mode
+  | { kind: 'startRound'; playerId: string }
+  | { kind: 'guessTerm'; playerId: string }
+  | { kind: 'skipTerm'; playerId: string }
+  | { kind: 'endRound'; playerId: string }
 
 /** Host → relay → every phone. `sentAt` lets a phone correct its clock for the timer. */
 export type HostToPlayers = { type: 'state'; game: GameSnapshot; sentAt: number }

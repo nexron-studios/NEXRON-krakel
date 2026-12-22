@@ -90,6 +90,10 @@ const commandOf = (value: unknown): LanCommand | null => {
     case 'resume':
     case 'nextTurn':
     case 'undo':
+    case 'startRound':
+    case 'guessTerm':
+    case 'skipTerm':
+    case 'endRound':
       return { kind: value.kind, playerId }
     default:
       return null

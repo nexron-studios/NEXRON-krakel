@@ -10,22 +10,32 @@ const team = (id: string, playerIds: string[], presenterIndex = 0): Team => ({
   color: 1,
   playerIds,
   position: 1,
-  presenterIndex
+  presenterIndex,
+  score: 0
 })
 
 const snapshot = (
   turn: TurnPhase,
-  teams = [team('red', ['ann', 'ben']), team('blue', ['cem', 'dua'])]
+  teams = [team('red', ['ann', 'ben']), team('blue', ['cem', 'dua'])],
+  mode: 'board' | 'rounds' = 'board',
+  turnCount = 0
 ): GameSnapshot => ({
   players: teams.flatMap((t) => t.playerIds).map((id) => ({ id, name: id })),
   teams,
-  settings: { turnSeconds: 60, memorizeSeconds: 10, valueOffset: 0, isSoundOn: true },
+  settings: {
+    turnSeconds: 60,
+    memorizeSeconds: 10,
+    valueOffset: 0,
+    isSoundOn: true,
+    mode,
+    roundCount: 3
+  },
   status: 'playing',
   activeTeamIndex: 0,
   turn,
   winnerId: null,
   canUndo: false,
-  turnCount: 0
+  turnCount
 })
 
 const card = DECKS[4][0]!
@@ -79,5 +89,24 @@ describe('playTurnOf', () => {
 
   it('should count a player who is in no team as an outsider', () => {
     expect(playTurnOf(snapshot({ kind: 'chooseStack' }), 'eve').role).toBe('outsider')
+  })
+
+  it('should show the dealt term of a rounds turn to the presenter with the round presentation', () => {
+    const term = { stack: 4 as const, index: 0, slot: 2 as const }
+    const turn: TurnPhase = {
+      kind: 'roundAct',
+      term,
+      guessed: [],
+      skipped: [],
+      endsAt: null,
+      remainingMs: 1000
+    }
+    const game = snapshot(turn, undefined, 'rounds', 2)
+
+    const presenter = playTurnOf(game, 'ann')
+
+    expect(presenter.term).toBe(card.terms[2])
+    expect(presenter.presentation).toBe('mime')
+    expect(presenter.isOpenRound).toBe(false)
   })
 })

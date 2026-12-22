@@ -1,0 +1,44 @@
+import { DECKS } from '@/data/terms'
+import type { Presentation, Slot, StackValue, Team, TermRef } from '@/types/game.type'
+import { slotList } from '@/types/game.type'
+import { presentationOf } from '@/utils/game/board'
+
+/** The presentation of each round, in turn: round 1 explains, round 2 mimes, round 3 draws. */
+export const ROUND_PRESENTATIONS = [
+  'explain',
+  'mime',
+  'draw'
+] as const satisfies readonly Presentation[]
+/** Speed play takes the easier stacks; the hardest terms stall a streak. */
+export const ROUND_STACKS = [3, 4] as const satisfies readonly StackValue[]
+export const ROUND_COUNT_OPTIONS = [2, 3, 4, 5, 6] as const
+export const DEFAULT_ROUND_COUNT = 3
+
+export const roundIndexOf = (turnCount: number, teamCount: number): number =>
+  teamCount === 0 ? 0 : Math.floor(turnCount / teamCount)
+
+export const roundPresentation = (roundIndex: number): Presentation =>
+  ROUND_PRESENTATIONS[roundIndex % ROUND_PRESENTATIONS.length]!
+
+export const slotsFor = (presentation: Presentation): Slot[] =>
+  slotList.filter((slot) => presentationOf(slot) === presentation)
+
+/** The game ends once every team has presented in every round. */
+export const isGameOver = (turnsDone: number, teamCount: number, roundCount: number): boolean =>
+  turnsDone >= teamCount * roundCount
+
+/** The team with the most points, or null on a tie at the top. */
+export const roundWinnerId = (teams: Team[]): string | null => {
+  const best = Math.max(...teams.map((team) => team.score))
+  const leaders = teams.filter((team) => team.score === best)
+  return leaders.length === 1 ? leaders[0]!.id : null
+}
+
+/** Teams by score, best first; equal scores keep the playing order. */
+export const ranking = (teams: Team[]): Team[] =>
+  teams
+    .map((team, order) => ({ team, order }))
+    .sort((a, b) => b.team.score - a.team.score || a.order - b.order)
+    .map(({ team }) => team)
+
+export const termOf = (ref: TermRef): string => DECKS[ref.stack][ref.index]!.terms[ref.slot]
