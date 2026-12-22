@@ -28,7 +28,7 @@
       "Schleckermaul",
       "Haifischbecken",
       "Einsicht",
-      "Marionettenspieler"
+      "Doppelgänger"
     ],
     "open": 0
   },
@@ -39,7 +39,7 @@
       "Nebenbuhler",
       "Flaschenhals",
       "Bauchgefühl",
-      "Gewichtheber"
+      "Scheidung"
     ],
     "open": 3
   },
@@ -61,7 +61,7 @@
       "Neujahrsvorsatz",
       "Strohmann",
       "Nächstenliebe",
-      "Hamsterrad"
+      "Quarantäne"
     ],
     "open": 0
   },
@@ -135,7 +135,7 @@
     "terms": [
       "Pappenstiel",
       "Hintergedanke",
-      "Speerwerfer",
+      "Schwangerschaft",
       "Ameisenstraße",
       "Scheinheiligkeit",
       "Geistesabwesenheit"
@@ -146,7 +146,7 @@
     "terms": [
       "Dachlawine",
       "Ehrensache",
-      "Bogenschütze",
+      "Erdanziehung",
       "Postkartenidylle",
       "Neinsager",
       "Speichellecker"
@@ -171,7 +171,7 @@
       "Tagedieb",
       "Goldgrube",
       "Erfahrungsschatz",
-      "Heiratsantrag"
+      "Inventur"
     ],
     "open": 3
   },
@@ -187,7 +187,14 @@
     "open": 2
   },
   {
-    "terms": ["Brotneid", "Hirngespinst", "Sportskanone", "Leithammel", "Pazifismus", "Lachyoga"],
+    "terms": [
+      "Brotneid",
+      "Hirngespinst",
+      "Sportskanone",
+      "Leithammel",
+      "Pazifismus",
+      "Wiedergeburt"
+    ],
     "open": 2
   },
   {
@@ -216,10 +223,10 @@
     "terms": [
       "Tropfsteinhöhle",
       "Wimpernschlag",
-      "Passfoto",
+      "Unsichtbarkeit",
       "Fettnäpfchen",
       "Erbsünde",
-      "Daumenlutscher"
+      "Bewerbungsgespräch"
     ],
     "open": 0
   },
@@ -263,7 +270,7 @@
       "Pausenclown",
       "Schafskälte",
       "Friedensangebot",
-      "Mückenjagd"
+      "Geldwäsche"
     ],
     "open": 0
   },
@@ -293,10 +300,10 @@
     "terms": [
       "Zuckerschlecken",
       "Gedankengang",
-      "Kontaktlinse",
+      "Alibi",
       "Ellenbogengesellschaft",
       "Holzhammermethode",
-      "Fluglotse"
+      "Versicherungsbetrug"
     ],
     "open": 2
   },
@@ -307,7 +314,7 @@
       "Alleinunterhalter",
       "Schneekönig",
       "Ehrenrunde",
-      "Stechschritt"
+      "Gehaltserhöhung"
     ],
     "open": 5
   },
@@ -366,7 +373,7 @@
       "Dornröschenschlaf",
       "Schlafzimmerblick",
       "Nesthocker",
-      "Hackentrick"
+      "Organspende"
     ],
     "open": 5
   },
@@ -418,7 +425,7 @@
     "terms": [
       "Handtuchkrieg",
       "Durchhaltevermögen",
-      "Umzugshelfer",
+      "Zwangsräumung",
       "Nasenlänge",
       "Hängepartie",
       "Kleingärtner"
@@ -443,7 +450,7 @@
       "Hausverbot",
       "Haaresbreite",
       "Brötchengeber",
-      "Schulterklopfer"
+      "Rückkopplung"
     ],
     "open": 2
   },
@@ -476,7 +483,7 @@
       "Orientierungssinn",
       "Strohfeuer",
       "Vorschusslorbeeren",
-      "Rückenkratzer"
+      "Familientreffen"
     ],
     "open": 3
   },
@@ -502,7 +509,7 @@
       "Schönheitsschlaf",
       "Überholspur",
       "Menschenwürde",
-      "Lachkrampf"
+      "Zeugenaussage"
     ],
     "open": 3
   },
@@ -529,7 +536,14 @@
     "open": 2
   },
   {
-    "terms": ["Wurmloch", "Misswirtschaft", "Lebemann", "Weltfrieden", "Scharfsinn", "Wutausbruch"],
+    "terms": [
+      "Wurmloch",
+      "Misswirtschaft",
+      "Lebemann",
+      "Weltfrieden",
+      "Scharfsinn",
+      "Hausdurchsuchung"
+    ],
     "open": 3
   },
   {
@@ -617,7 +631,7 @@
     "terms": [
       "Hundstage",
       "Wahrheitsliebe",
-      "Feuerspucker",
+      "Reizüberflutung",
       "Elfenbeinturm",
       "Zufallsbekanntschaft",
       "Kampfansage"
@@ -650,7 +664,7 @@
     "terms": [
       "Treppenwitz",
       "Glanzleistung",
-      "Kitzelattacke",
+      "Rachefeldzug",
       "Gerechtigkeit",
       "Seelenverwandtschaft",
       "Wunderheiler"
@@ -661,7 +675,7 @@
     "terms": [
       "Muttersöhnchen",
       "Hinterlist",
-      "Trotzanfall",
+      "Lauschangriff",
       "Schmetterlingseffekt",
       "Altweibersommer",
       "Steilpass"
@@ -705,7 +719,7 @@
     "terms": [
       "Musterknabe",
       "Machtkampf",
-      "Niesanfall",
+      "Phantomschmerz",
       "Fußabtreter",
       "Placeboeffekt",
       "Fluchtinstinkt"
@@ -749,7 +763,7 @@
     "terms": [
       "Zaunpfahl",
       "Schönheitsfehler",
-      "Wespenangriff",
+      "Tarnung",
       "Käseblatt",
       "Himmelreich",
       "Schlafentzug"
@@ -771,7 +785,7 @@
     "terms": [
       "Daumenschraube",
       "Denkanstoß",
-      "Croupier",
+      "Bestechung",
       "Taubenschlag",
       "Seitenhieb",
       "Rosinenpicker"
@@ -808,7 +822,7 @@
     "terms": [
       "Katzentisch",
       "Konkurrenzdenken",
-      "Barkeeper",
+      "Erpressung",
       "Schlussstrich",
       "Ansichtssache",
       "Schleichweg"
@@ -844,7 +858,7 @@
       "Schmierentheater",
       "Himmelfahrtskommando",
       "Gedankensprung",
-      "Matador"
+      "Datenklau"
     ],
     "open": 0
   },
@@ -860,7 +874,7 @@
     "terms": [
       "Schweinehund",
       "Schuldgefühl",
-      "Zeitungsleser",
+      "Wahlkampf",
       "Hoffnungsschimmer",
       "Narrenfreiheit",
       "Gerichtsvollzieher"
@@ -890,14 +904,7 @@
     "open": 2
   },
   {
-    "terms": [
-      "Beinfreiheit",
-      "Kompromiss",
-      "Fahnenschwinger",
-      "Fingerübung",
-      "Wissensdurst",
-      "Tanzwut"
-    ],
+    "terms": ["Beinfreiheit", "Kompromiss", "Testament", "Fingerübung", "Wissensdurst", "Tanzwut"],
     "open": 2
   },
   {
@@ -907,7 +914,7 @@
       "Teamgeist",
       "Pulverfass",
       "Interessenkonflikt",
-      "Tauchgang"
+      "Gegenverkehr"
     ],
     "open": 2
   },
@@ -929,7 +936,7 @@
       "Fehlzündung",
       "Hundeleben",
       "Gretchenfrage",
-      "Stoppuhr"
+      "Mittelmaß"
     ],
     "open": 4
   },
@@ -937,7 +944,7 @@
     "terms": [
       "Schuldenberg",
       "Vorurteil",
-      "Grimassenschneider",
+      "Sommerzeit",
       "Bürokratie",
       "Schattenseite",
       "Sehnsucht"
@@ -948,10 +955,10 @@
     "terms": [
       "Bauchmensch",
       "Pfennigfuchser",
-      "Rodeoreiter",
+      "Vaterschaftstest",
       "Dauerbaustelle",
       "Pressefreiheit",
-      "Zauberwürfel"
+      "Mehrheitsentscheid"
     ],
     "open": 3
   },
@@ -973,7 +980,7 @@
       "Sonntagsstaat",
       "Groschengrab",
       "Gewissenskonflikt",
-      "Leierkastenmann"
+      "Kontrollverlust"
     ],
     "open": 0
   },
@@ -984,7 +991,7 @@
       "Kurpfuscher",
       "Flaschenzug",
       "Zwickmühle",
-      "Däumchendrehen"
+      "Heldentod"
     ],
     "open": 0
   },
@@ -992,7 +999,7 @@
     "terms": [
       "Wellenlänge",
       "Extrawurst",
-      "Kugelstoßer",
+      "Zeugenschutz",
       "Wirrkopf",
       "Gratwanderung",
       "Trickbetrüger"
@@ -1014,7 +1021,7 @@
     "terms": [
       "Blechlawine",
       "Dienstweg",
-      "Zollkontrolle",
+      "Mieterhöhung",
       "Saubermann",
       "Gewissensbisse",
       "Starrsinn"
@@ -1036,7 +1043,7 @@
     "terms": [
       "Goldjunge",
       "Generationenkonflikt",
-      "Blutabnahme",
+      "Gedächtnisverlust",
       "Aushängeschild",
       "Zivilcourage",
       "Zirkusnummer"
@@ -1055,7 +1062,14 @@
     "open": 2
   },
   {
-    "terms": ["Stinkstiefel", "Philosophie", "Juckreiz", "Klinkenputzer", "Kipppunkt", "Neugier"],
+    "terms": [
+      "Stinkstiefel",
+      "Philosophie",
+      "Machtwechsel",
+      "Klinkenputzer",
+      "Kipppunkt",
+      "Neugier"
+    ],
     "open": 4
   },
   {
@@ -1161,7 +1175,7 @@
     "terms": [
       "Kielwasser",
       "Seelentröster",
-      "Krawattenknoten",
+      "Entzugserscheinung",
       "Augenweide",
       "Herdentier",
       "Spitzbube"
@@ -1308,10 +1322,10 @@
     "terms": [
       "Kopf-an-Kopf-Rennen",
       "Standpunkt",
-      "Eiskunstläufer",
+      "Selbstfindung",
       "Holzweg",
       "Ordnungsliebe",
-      "Breakdance"
+      "Ideenklau"
     ],
     "open": 1
   },
@@ -1319,7 +1333,7 @@
     "terms": [
       "Schlüsselkind",
       "Gutgläubigkeit",
-      "Moonwalk",
+      "Hungersnot",
       "Gesellenstück",
       "Gewissensfrage",
       "Gedankenkarussell"
@@ -1333,7 +1347,7 @@
       "Sammelwut",
       "Bauernopfer",
       "Schulterschluss",
-      "Polonaise"
+      "Insolvenz"
     ],
     "open": 0
   },
@@ -1352,7 +1366,7 @@
     "terms": [
       "Stallgeruch",
       "Lebenszeichen",
-      "Nassrasur",
+      "Verjüngungskur",
       "Straßenfeger",
       "Fehlschlag",
       "Selbstzweifel"
@@ -1370,7 +1384,7 @@
       "Handgemenge",
       "Paralleluniversum",
       "Seelenfrieden",
-      "Schenkelklopfer"
+      "Aberglaube"
     ],
     "open": 3
   },
@@ -1425,7 +1439,7 @@
       "Eigenlob",
       "Höhlenmalerei",
       "Männerfreundschaft",
-      "Heulkrampf"
+      "Ausgangssperre"
     ],
     "open": 2
   },
@@ -1469,7 +1483,7 @@
       "Gesangseinlage",
       "Gurkentruppe",
       "Notgroschen",
-      "Balanceakt"
+      "Stimmbruch"
     ],
     "open": 2
   },
@@ -1568,7 +1582,7 @@
       "Hochmut",
       "Strichcode",
       "Schubladendenken",
-      "Hundedressur"
+      "Verspätung"
     ],
     "open": 1
   }

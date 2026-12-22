@@ -10,6 +10,7 @@ import TurnTermCard from '@/components/game/turn/TurnTermCard.vue'
 import TurnTimerRing from '@/components/game/turn/TurnTimerRing.vue'
 import PlayClaim from '@/components/play/PlayClaim.vue'
 import PlayTurnHeader from '@/components/play/PlayTurnHeader.vue'
+import PlayWaiting from '@/components/play/PlayWaiting.vue'
 import { usePlayTimer } from '@/composables/usePlayTimer'
 import type { GameSnapshot } from '@/types/lan.type'
 import type { PlayAction } from '@/types/play.type'
@@ -32,7 +33,6 @@ const { seconds, fraction, isPaused, isTimeUp, isFinal } = usePlayTimer(
 )
 
 const phase = computed(() => game.turn.kind)
-const presenterName = computed(() => turn.presenter?.name ?? '')
 const result = computed(() => (game.turn.kind === 'result' ? game.turn : null))
 /** The term is in play: picked and not yet judged. */
 const isSlotKnown = computed(
@@ -41,27 +41,30 @@ const isSlotKnown = computed(
 const isGuessing = computed(
   () => phase.value === 'act' && (turn.role === 'teammate' || turn.role === 'openGuesser')
 )
-/** Before the clock runs there is little to show, so the screen centres who is up next. */
-const isWaiting = computed(() => phase.value === 'chooseStack' || phase.value === 'memorize')
-const statusLine = computed(() => {
-  const name = presenterName.value
-  if (phase.value === 'chooseStack') return t('play.watch.choosing', { name })
-  if (phase.value === 'memorize') return t('play.watch.memorizing', { name })
-  if (phase.value === 'act' && turn.presentation) {
-    return t(`play.watch.acting_${turn.presentation}`, { name })
-  }
+/** Before the clock runs there is little to show, so one panel says who is up. */
+const waitingStatus = computed(() => {
+  if (phase.value === 'chooseStack') return t('play.watch.choosing')
+  if (phase.value === 'memorize') return t('play.watch.memorizing')
   return null
 })
+const statusLine = computed(() =>
+  phase.value === 'act' && turn.presentation
+    ? t(`play.watch.acting_${turn.presentation}`, { name: turn.presenter?.name ?? '' })
+    : null
+)
 </script>
 
 <!-- Someone else presents: who, the timer, and for opponents the term behind a hold. -->
 <template>
-  <div
-    class="flex flex-col justify-center gap-6"
-    :class="{ 'items-center text-center': isWaiting }"
-  >
+  <div class="flex flex-col justify-center gap-6">
+    <PlayWaiting
+      v-if="waitingStatus && turn.activeTeam"
+      :team="turn.activeTeam"
+      :presenter="turn.isSolo ? undefined : turn.presenter?.name"
+      :status="waitingStatus"
+    />
     <PlayTurnHeader
-      v-if="turn.activeTeam"
+      v-else-if="turn.activeTeam"
       :color="turn.activeTeam.color"
       :title="t('turn.team_turn', { team: turn.activeTeam.name })"
       :presenter="
@@ -91,12 +94,11 @@ const statusLine = computed(() => {
         class="max-w-64"
         :fraction
         :seconds
-        :presentation="turn.presentation"
         :is-time-up="isTimeUp"
         :is-paused="isPaused"
         :is-final="isFinal"
       />
-      <p v-if="isGuessing" class="font-heading text-2xl font-semibold">
+      <p v-if="isGuessing && !isTimeUp" class="font-heading text-2xl font-semibold">
         {{ t('play.watch.guess') }}
       </p>
     </div>

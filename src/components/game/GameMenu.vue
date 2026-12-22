@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Smartphone,
   Timer,
+  Undo2,
   Volume2,
   VolumeX
 } from '@lucide/vue'
@@ -65,6 +66,10 @@ const repeatTurn = () => {
     action: { label: t('global.undo'), onClick: store.undoRepeatTurn }
   })
 }
+const takeBack = () => {
+  store.takeBackResult()
+  toast(t('game.taken_back'))
+}
 const setSound = (isSoundOn: boolean) => store.updateSettings({ isSoundOn })
 const setMusic = (isMusicOn: boolean) => store.updateSettings({ isMusicOn })
 // GameView sends everyone back to setup as soon as the status says so.
@@ -80,6 +85,16 @@ const endGame = () => store.endGame()
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end" class="w-64 p-1.5">
+      <!-- In the rounds mode a tally is corrected in the admin dialog instead. -->
+      <DropdownMenuItem
+        v-if="!store.isRounds"
+        class="gap-2.5 px-2.5 py-2 text-base"
+        :disabled="!store.canTakeBackResult"
+        @select="takeBack"
+      >
+        <Undo2 class="size-5" aria-hidden="true" />
+        {{ t('game.take_back') }}
+      </DropdownMenuItem>
       <DropdownMenuItem
         class="gap-2.5 px-2.5 py-2 text-base"
         :disabled="!store.canRepeatTurn"

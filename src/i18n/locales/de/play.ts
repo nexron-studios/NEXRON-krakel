@@ -32,8 +32,8 @@ export default {
   my_team: 'dein Team',
   on_turn: 'ist dran',
   watch: {
-    choosing: '{name} wählt einen Stapel.',
-    memorizing: '{name} prägt sich den Begriff ein.',
+    choosing: 'Wählt gerade einen Stapel',
+    memorizing: 'Prägt sich den Begriff ein',
     acting_draw: '{name} zeichnet.',
     acting_explain: '{name} erklärt.',
     acting_mime: '{name} macht Pantomime.',
@@ -55,7 +55,7 @@ export default {
   round: {
     ready_hint:
       'So viele Begriffe wie möglich in {n} Sekunden. Jeder erratene zählt einen Punkt, Überspringen kostet nur Zeit.',
-    ready_watch: '{name} macht sich bereit.',
+    ready_watch: 'Macht sich bereit',
     fix_hint: 'Falsch getippt? Am Fernseher lässt sich jeder Begriff umschalten.',
     won_hint: 'Ein neues Spiel startet am Fernseher.'
   }

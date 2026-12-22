@@ -58,11 +58,8 @@ watch(isTimeUp, (isUp) => {
   <div class="flex flex-col gap-5">
     <div class="flex flex-wrap items-center gap-4" :class="{ 'flex-col': !isDrawing }">
       <div
-        class="flex justify-center rounded-3xl transition-colors duration-200"
-        :class="[
-          { 'motion-shake': isShaking, 'bg-open/10': isTimeUp },
-          { 'w-full py-2': !isDrawing }
-        ]"
+        class="flex justify-center"
+        :class="[{ 'motion-shake': isShaking }, { 'w-full py-2': !isDrawing }]"
         @animationend="isShaking = false"
       >
         <TurnTimerRing
@@ -70,7 +67,6 @@ watch(isTimeUp, (isUp) => {
           class="max-w-56"
           :fraction
           :seconds
-          :presentation="turn.presentation"
           :is-time-up="isTimeUp"
           :is-paused="isPaused"
           :is-final="isFinal"

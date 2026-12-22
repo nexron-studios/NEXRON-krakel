@@ -87,6 +87,15 @@ interface UndoSnapshot {
   turn: Extract<TurnPhase, { kind: 'act' }>
 }
 
+/** The judged turn before the running one, so a wrong or cheated result can still be taken back. */
+interface LastTurn {
+  undo: UndoSnapshot
+  teamId: string
+  presenterId: string | null
+  /** The event that turn was played under; its value depends on it. */
+  turnEvent: Team['nextTurnEvent']
+}
+
 const newId = (): string => crypto.randomUUID()
 
 /** Keeps a pawn moved by hand on the board: never behind the start, never in the goal. */
@@ -132,6 +141,7 @@ export const useGameStore = defineStore(
     const winnerId = ref<string | null>(null)
     const undoSnapshot = ref<UndoSnapshot | null>(null)
     const repeatSnapshot = ref<RepeatSnapshot | null>(null)
+    const lastTurn = ref<LastTurn | null>(null)
     const turnCount = ref(0)
 
     const playerById = computed(() => new Map(players.value.map((p) => [p.id, p])))
@@ -370,6 +380,7 @@ export const useGameStore = defineStore(
       winnerId.value = null
       undoSnapshot.value = null
       repeatSnapshot.value = null
+      lastTurn.value = null
       turnCount.value = 0
       pickRoundPresenter()
       turn.value = firstPhase()
@@ -517,6 +528,35 @@ export const useGameStore = defineStore(
       undoSnapshot.value = null
     }
 
+    const canTakeBackResult = computed(
+      () =>
+        status.value === 'playing' &&
+        (turn.value.kind === 'result' ? undoSnapshot.value : lastTurn.value) !== null
+    )
+
+    /**
+     * Takes back the latest result even when the next team is already on: its team judges again, and
+     * the turn that was running starts over afterwards.
+     */
+    const takeBackResult = () => {
+      if (!canTakeBackResult.value) return
+      if (turn.value.kind === 'result') return undoLastTurn()
+      const last = lastTurn.value!
+      const team = teamById.value.get(last.teamId)
+      if (!team) return
+      restorePositions(last.undo)
+      team.nextTurnEvent = last.turnEvent
+      // By id: the team may have changed since. Whoever left stays gone.
+      const presenterIndex = team.playerIds.indexOf(last.presenterId ?? '')
+      if (presenterIndex >= 0) team.presenterIndex = presenterIndex
+      activeTeamIndex.value = teams.value.indexOf(team)
+      turnCount.value--
+      turn.value = last.undo.turn
+      undoSnapshot.value = null
+      repeatSnapshot.value = null
+      lastTurn.value = null
+    }
+
     const canRepeatTurn = computed(
       () => status.value === 'playing' && REPEATABLE_KINDS.includes(turn.value.kind)
     )
@@ -590,7 +630,12 @@ export const useGameStore = defineStore(
       const moved = onBoard(team.position + delta) - team.position
       team.position += moved
       // Saved positions may leave the board here and are clamped on restore, so -1 then +1 cancels out.
-      for (const saved of [undoSnapshot.value, repeatSnapshot.value, repeatSnapshot.value?.undo]) {
+      for (const saved of [
+        undoSnapshot.value,
+        repeatSnapshot.value,
+        repeatSnapshot.value?.undo,
+        lastTurn.value?.undo
+      ]) {
         if (saved) saved.positions[teamId]! += moved
       }
       dropUnofferedTerm()
@@ -600,6 +645,12 @@ export const useGameStore = defineStore(
       const team = activeTeam.value
       const isDone = turn.value.kind === 'result' || turn.value.kind === 'roundResult'
       if (status.value !== 'playing' || !isDone || !team) return
+      lastTurn.value = undoSnapshot.value && {
+        undo: undoSnapshot.value,
+        teamId: team.id,
+        presenterId: presenter.value?.id ?? null,
+        turnEvent: team.nextTurnEvent
+      }
       undoSnapshot.value = null
       repeatSnapshot.value = null
       // The event this turn used is spent; a fresh landing carries into the team's next turn.
@@ -649,6 +700,7 @@ export const useGameStore = defineStore(
       turn.value = firstPhase()
       winnerId.value = null
       undoSnapshot.value = null
+      lastTurn.value = null
     }
 
     return {
@@ -661,6 +713,7 @@ export const useGameStore = defineStore(
       decks,
       winnerId,
       undoSnapshot,
+      lastTurn,
       turnCount,
       playerById,
       teamById,
@@ -706,6 +759,8 @@ export const useGameStore = defineStore(
       isOutcomeAllowed,
       resolveTurn,
       undoLastTurn,
+      canTakeBackResult,
+      takeBackResult,
       repeatSnapshot,
       canRepeatTurn,
       repeatTurn,
@@ -747,6 +802,7 @@ export const useGameStore = defineStore(
         'decks',
         'winnerId',
         'undoSnapshot',
+        'lastTurn',
         'turnCount'
       ]
     }

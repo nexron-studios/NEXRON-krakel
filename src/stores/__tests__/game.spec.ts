@@ -109,6 +109,30 @@ describe('useGameStore', () => {
     expect(b!.position).toBe(0)
   })
 
+  it('should take back a cheated result while the next team is already playing', () => {
+    const store = setUpTwoTeams()
+    const [a, b] = store.teams
+    a!.position = 10
+    a!.nextTurnEvent = 'flood'
+    playTurn(store, 'guessed')
+    expect(a!.position).toBeGreaterThan(10)
+    store.nextTurn()
+    store.chooseStack(5)
+    store.adjustTeam(b!.id, 2)
+    store.takeBackResult()
+    expect([a!.position, b!.position]).toEqual([10, 2])
+    expect([store.turn.kind, store.activeTeam!.id, store.presenter!.name]).toEqual([
+      'act',
+      a!.id,
+      'Anna'
+    ])
+    expect([a!.nextTurnEvent, store.turnCount]).toEqual(['flood', 0])
+    expect(store.canTakeBackResult).toBe(false)
+    store.resolveTurn({ kind: 'missed' })
+    store.nextTurn()
+    expect([a!.position, store.activeTeam!.id, store.turnCount]).toEqual([10, b!.id, 1])
+  })
+
   it('should undo to the start field after a mis-tapped penalty was given back', () => {
     const store = setUpTwoTeams()
     playTurn(store, 'guessed')

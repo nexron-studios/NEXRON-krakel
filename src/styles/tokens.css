@@ -3,8 +3,9 @@
  * the reef colours coral, lagoon and sun as the game's voice. Cool and bright on purpose: friendly
  * on a TV, no sand or brown. `.dark` below swaps the same names for the night (useDarkMode).
  *
- * Each presentation type owns one colour (sun = draw, lagoon = explain, coral = mime) for its icon
- * badge and the timer ring. The six slot colours mark which term of a card a board field asks for,
+ * Each presentation type owns one colour (sun = draw, lagoon = explain, coral = mime) in the rules and
+ * the rounds scoreboard. During a turn its badge is neutral and the timer takes the primary colour, so
+ * only team, field and term bring a colour of their own. The six slot colours mark which term of a card a board field asks for,
  * and red marks the open-round term. Team colours are a separate list of six.
  */
 :root {
