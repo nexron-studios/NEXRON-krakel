@@ -13,6 +13,7 @@ export default {
   round_n: 'Runde {n}: {presentation}',
   schedule: 'Ablauf der Runden',
   standings: 'Punktestand',
+  points_unit: 'Punkt | Punkte',
   team_done: 'war dran',
   team_active: 'ist dran',
   team_waiting: 'kommt noch',

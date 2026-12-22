@@ -9,8 +9,8 @@ export const ROUND_PRESENTATIONS = [
   'mime',
   'draw'
 ] as const satisfies readonly Presentation[]
-/** Speed play takes the easier stacks; the hardest terms stall a streak. */
-export const ROUND_STACKS = [3, 4] as const satisfies readonly StackValue[]
+/** Speed play takes the easiest stack only; idioms like "Pfennigfuchser" stall a streak. */
+export const ROUND_STACKS = [3] as const satisfies readonly StackValue[]
 export const ROUND_COUNT_OPTIONS = [2, 3, 4, 5, 6] as const
 export const DEFAULT_ROUND_COUNT = 3
 

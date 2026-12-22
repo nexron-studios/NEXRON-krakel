@@ -72,9 +72,10 @@ watch(step, (current, previous) => {
 usePlayAttention(isPresenter)
 </script>
 
+<!-- Nothing here is worth copying, and a finger resting next to the pad would select it all. -->
 <template>
   <div
-    class="@container mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+    class="@container mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] select-none [-webkit-touch-callout:none] [&_input]:select-text"
   >
     <p
       v-if="game && !isConnected"
@@ -147,7 +148,7 @@ usePlayAttention(isPresenter)
 
       <div
         v-else
-        class="grid gap-10 overflow-x-clip @3xl:grid-cols-[minmax(0,1fr)_22rem] @3xl:items-start"
+        class="-mx-4 grid gap-10 overflow-x-clip px-4 @3xl:grid-cols-[minmax(0,1fr)_22rem] @3xl:items-start"
         :class="{ 'opacity-60': !isConnected }"
         :inert="!isConnected"
         :style="{ '--tab-direction': direction }"

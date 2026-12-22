@@ -126,8 +126,8 @@ watch(isTimeUp, (isUp) => {
       {{ t('rounds.act.time_up_hint') }}
     </p>
 
-    <!-- Toolbar plus a square sheet; capped so the answer buttons stay near. -->
-    <div v-if="isDrawing" class="flex h-[calc(100vw+4rem)] max-h-[70svh] min-h-80 flex-col">
+    <!-- Toolbar plus a 4:3 sheet; capped so the answer buttons stay near. -->
+    <div v-if="isDrawing" class="flex h-[calc(75vw+5.5rem)] max-h-[70svh] min-h-80 flex-col">
       <DrawPad :key="termCount" is-shared @change="sendDrawing" />
     </div>
 

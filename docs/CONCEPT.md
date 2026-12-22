@@ -40,7 +40,7 @@ the Activity rulebook; it borrows the speed round of games like Tabu and Time's 
 | The team sends whoever had the fewest turns this game, then whoever did the round's presentation least, also across games; the team can still pick someone else | `roundPresenterIndex`, `Player.presented`        |
 | Each team presents once per round; after `roundCount` rounds (2 to 6) the most points win                                                                       | `isGameOver`, `roundWinnerId`, `nextTurn`        |
 | A tie at the top has no winner; the end screen shows the tie and the ranking                                                                                    | `winnerId = null`, `GameWinnerOverlay`           |
-| Terms come from the 3 and 4 stacks, in a term slot of the round's presentation                                                                                  | `ROUND_STACKS`, `slotsFor`                       |
+| Terms come from the easiest stack (3), in a term slot of the round's presentation                                                                               | `ROUND_STACKS`, `slotsFor`                       |
 | A mis-tapped term is fixed on the tally by tapping it                                                                                                           | `toggleRoundTerm`                                |
 
 The game screen shows a scoreboard in place of the board: the round, its presentation, the plan of
