@@ -95,6 +95,46 @@ describe('rounds mode', () => {
     expect(store.teams[0]!.score).toBe(0)
   })
 
+  /** Plays the whole game and lists who of the first team presented, round by round. */
+  const presentersOfFirstTeam = (store: ReturnType<typeof useGameStore>) => {
+    const names: string[] = []
+    while (store.status === 'playing') {
+      if (store.activeTeamIndex === 0) names.push(store.presenter!.name)
+      store.startRound()
+      store.endRound()
+      store.nextTurn()
+    }
+    return names
+  }
+
+  it('should hand every presentation to someone else in a team of three', () => {
+    const store = startRoundsGame()
+    store.endGame()
+    store.addPlayer(store.teams[0]!.id, 'Eva')
+    store.updateSettings({ roundCount: 6 })
+    store.startGame(store.teams[0]!.id)
+    // Rounds: explain, mime, draw, explain, mime, draw.
+    expect(presentersOfFirstTeam(store)).toEqual(['Anna', 'Ben', 'Eva', 'Ben', 'Eva', 'Anna'])
+  })
+
+  it('should let someone else explain first in the next game', () => {
+    const store = startRoundsGame()
+    expect(presentersOfFirstTeam(store)).toEqual(['Anna', 'Ben'])
+    store.startGame(store.teams[0]!.id)
+    expect(presentersOfFirstTeam(store)).toEqual(['Ben', 'Anna'])
+  })
+
+  it('should count a repeated turn once', () => {
+    const store = startRoundsGame()
+    store.startRound()
+    store.endRound()
+    store.repeatTurn()
+    store.startRound()
+    store.endRound()
+    store.nextTurn()
+    expect(store.players[0]!.presented).toEqual({ explain: 1 })
+  })
+
   it('should end a turn before the time is up', () => {
     const store = startRoundsGame()
     store.startRound()

@@ -33,6 +33,8 @@ export type GameMode = (typeof gameModeList)[number]
 export interface Player {
   id: string
   name: string
+  /** Rounds mode: how often this person has presented each way, kept from game to game. */
+  presented?: Partial<Record<Presentation, number>>
 }
 
 export interface Team {

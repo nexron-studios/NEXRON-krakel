@@ -1,5 +1,5 @@
 import { DECKS } from '@/data/terms'
-import type { Presentation, Slot, StackValue, Team, TermRef } from '@/types/game.type'
+import type { Player, Presentation, Slot, StackValue, Team, TermRef } from '@/types/game.type'
 import { slotList } from '@/types/game.type'
 import { presentationOf } from '@/utils/game/board'
 
@@ -22,6 +22,23 @@ export const roundPresentation = (roundIndex: number): Presentation =>
 
 export const slotsFor = (presentation: Presentation): Slot[] =>
   slotList.filter((slot) => presentationOf(slot) === presentation)
+
+/**
+ * Who of the team presents next: whoever has done this presentation least, in rotation order from
+ * `presenterIndex`. Plain rotation is not enough: three people and three presentations move in
+ * step, so the same person would explain every time.
+ */
+export const roundPresenterIndex = (
+  team: Team,
+  playerById: Map<string, Player>,
+  presentation: Presentation
+): number => {
+  const timesOf = (index: number) =>
+    playerById.get(team.playerIds[index]!)?.presented?.[presentation] ?? 0
+  return team.playerIds
+    .map((_, step) => (team.presenterIndex + step) % team.playerIds.length)
+    .reduce((best, index) => (timesOf(index) < timesOf(best) ? index : best))
+}
 
 /** The game ends once every team has presented in every round. */
 export const isGameOver = (turnsDone: number, teamCount: number, roundCount: number): boolean =>

@@ -21,6 +21,7 @@ import {
   isGameOver,
   roundIndexOf,
   roundPresentation,
+  roundPresenterIndex,
   roundWinnerId,
   termOf
 } from '@/utils/game/rounds'
@@ -316,6 +317,14 @@ export const useGameStore = defineStore(
     const firstPhase = (): TurnPhase =>
       isRounds.value ? { kind: 'roundReady' } : { kind: 'chooseStack' }
 
+    /** Rounds mode: the team on turn sends whoever has done the round's presentation least. */
+    const pickRoundPresenter = () => {
+      const team = activeTeam.value
+      if (!isRounds.value || !team) return
+      const presentation = roundPresentation(roundIndex.value)
+      team.presenterIndex = roundPresenterIndex(team, playerById.value, presentation)
+    }
+
     const startGame = (startTeamId?: string) => {
       if (!canStart.value) return
       for (const team of teams.value) {
@@ -330,6 +339,7 @@ export const useGameStore = defineStore(
       undoSnapshot.value = null
       repeatSnapshot.value = null
       turnCount.value = 0
+      pickRoundPresenter()
       turn.value = firstPhase()
       status.value = 'playing'
     }
@@ -526,6 +536,12 @@ export const useGameStore = defineStore(
       if (status.value !== 'playing' || !isDone || !team) return
       undoSnapshot.value = null
       repeatSnapshot.value = null
+      // Counted only here, so a repeated turn does not count twice.
+      if (isRounds.value && presenter.value) {
+        const presentation = roundPresentation(roundIndex.value)
+        const times = presenter.value.presented?.[presentation] ?? 0
+        presenter.value.presented = { ...presenter.value.presented, [presentation]: times + 1 }
+      }
       turnCount.value++
       // The last tally stays behind the final ranking, so the turn does not move on to a team.
       if (
@@ -538,6 +554,7 @@ export const useGameStore = defineStore(
       }
       team.presenterIndex = (team.presenterIndex + 1) % team.playerIds.length
       activeTeamIndex.value = (activeTeamIndex.value + 1) % teams.value.length
+      pickRoundPresenter()
       turn.value = firstPhase()
     }
 
