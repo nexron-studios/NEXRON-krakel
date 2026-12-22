@@ -9,7 +9,7 @@ export default {
   no_network_title: 'Kein Netzwerk gefunden',
   no_network_hint: 'Verbinde diesen PC mit dem WLAN, in dem auch die Handys sind.',
   no_relay_title: 'Handys können gerade nicht beitreten',
-  no_relay_hint: 'Startet Krake mit npm run dev, dann geht es.',
+  no_relay_hint: 'Startet Krakel mit npm run dev, dann geht es.',
 
   phone_connected: 'Handy verbunden',
   term_on_phone: '{name} sieht den Begriff auf dem Handy',
