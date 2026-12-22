@@ -26,8 +26,9 @@ const startOptions = computed(() => [
 
 const startGame = () => {
   store.startGame(store.teamById.has(startTeamId.value) ? startTeamId.value : undefined)
+  if (store.status !== 'playing') return
   play(SOUNDS.start)
-  if (store.status === 'playing') void router.push({ name: 'game' })
+  void router.push({ name: 'game' })
 }
 </script>
 
