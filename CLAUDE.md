@@ -18,5 +18,6 @@ a TV. Concept and the rule-to-code map: `docs/CONCEPT.md`. Research: `docs/resea
 - **One light theme.** Played on a TV in a lit room, where a dark UI washes out.
 - **The card terms are written by us**, never copied from the real game.
 - **Hard offset "sticker" shadows are the theme**, so the design gate ignores
-  `hard-offset-shadow` (`.impeccable/config.json`). The cream ground stays a slop warning on
-  purpose: a light sand reads best on a TV in a lit room.
+  `hard-offset-shadow` (`.impeccable/config.json`).
+- **Palette "Lagune":** light sea-blue ground, white cards, navy ink. The first sand-and-violet
+  palette was rejected as unfriendly (Jonas, 22.12.2026); no sand, beige or brown grounds.
