@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Play, Timer } from '@lucide/vue'
+import { Play } from '@lucide/vue'
 import { onKeyStroke } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -7,6 +7,7 @@ import TurnHoldReveal from '@/components/game/turn/TurnHoldReveal.vue'
 import TurnKbd from '@/components/game/turn/TurnKbd.vue'
 import TurnOpenBanner from '@/components/game/turn/TurnOpenBanner.vue'
 import TurnPhoneNotice from '@/components/game/turn/TurnPhoneNotice.vue'
+import TurnPickTimer from '@/components/game/turn/TurnPickTimer.vue'
 import TurnPresentationBadge from '@/components/game/turn/TurnPresentationBadge.vue'
 import TurnPresentationRules from '@/components/game/turn/TurnPresentationRules.vue'
 import TurnTermPicker from '@/components/game/turn/TurnTermPicker.vue'
@@ -22,7 +23,8 @@ const isHeld = ref(false)
 
 const store = useGameStore()
 const { t } = useI18n()
-const remaining = useSecondsUntil(store.turn.kind === 'memorize' ? store.turn.endsAt : 0)
+const endsAt = store.turn.kind === 'memorize' ? store.turn.endsAt : 0
+const remaining = useSecondsUntil(endsAt)
 const { isPresenterOnPhone } = useLanHost()
 
 const slots = computed(() => fieldSlots(store.fieldSlot))
@@ -67,6 +69,11 @@ watch(
 
 <template>
   <div class="flex flex-col gap-6">
+    <TurnPickTimer
+      :ends-at
+      :total-seconds="store.settings.memorizeSeconds"
+      :presentation="store.currentPresentation"
+    />
     <TurnOpenBanner v-if="canStart && store.isOpenRound" :is-solo="store.isSolo" />
 
     <div v-if="store.currentPresentation" class="grid gap-3">
@@ -90,30 +97,18 @@ watch(
       />
     </TurnHoldReveal>
 
-    <div class="grid gap-3">
-      <p class="flex items-center gap-2 text-base tabular-nums">
-        <Timer class="size-5 shrink-0" aria-hidden="true" />
-        {{
-          t(
-            canStart ? 'turn.memorize.countdown' : 'turn.memorize.pick_first',
-            { n: remaining },
-            remaining
-          )
-        }}
-      </p>
-      <Button
-        class="motion-press h-16 w-full touch-manipulation gap-3 rounded-2xl font-heading text-2xl shadow-md"
-        :disabled="!canStart"
-        @click="store.startActing()"
+    <Button
+      class="motion-press h-16 w-full touch-manipulation gap-3 rounded-2xl font-heading text-2xl shadow-md"
+      :disabled="!canStart"
+      @click="store.startActing()"
+    >
+      <Play class="size-6" aria-hidden="true" />
+      {{ t('turn.memorize.go') }}
+      <TurnKbd
+        class="border-primary-foreground/30 bg-primary-foreground/15 text-primary-foreground"
       >
-        <Play class="size-6" aria-hidden="true" />
-        {{ t('turn.memorize.go') }}
-        <TurnKbd
-          class="border-primary-foreground/30 bg-primary-foreground/15 text-primary-foreground"
-        >
-          {{ t('turn.key_enter') }}
-        </TurnKbd>
-      </Button>
-    </div>
+        {{ t('turn.key_enter') }}
+      </TurnKbd>
+    </Button>
   </div>
 </template>

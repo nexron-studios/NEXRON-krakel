@@ -60,6 +60,7 @@ const result = computed(() => (game.turn.kind === 'result' ? game.turn : null))
       v-else-if="game.turn.kind === 'memorize'"
       :turn
       :ends-at="game.turn.endsAt"
+      :total-seconds="game.settings.memorizeSeconds"
       :clock-offset-ms
       @act="(action) => emit('act', action)"
     />
