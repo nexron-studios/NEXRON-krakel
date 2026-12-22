@@ -23,7 +23,7 @@ const snapshot = (
   players: teams.flatMap((t) => t.playerIds).map((id) => ({ id, name: id })),
   teams,
   settings: {
-    turnSeconds: 60,
+    turnSeconds: { draw: 60, explain: 60, mime: 60 },
     memorizeSeconds: 10,
     valueOffset: 0,
     isSoundOn: true,
@@ -47,7 +47,8 @@ const acting = (slot: number): TurnPhase =>
     card: { stack: 4, index: 0 },
     slot,
     endsAt: null,
-    remainingMs: 1000
+    remainingMs: 1000,
+    durationMs: 1000
   }) as TurnPhase
 
 describe('playTurnOf', () => {
@@ -101,7 +102,8 @@ describe('playTurnOf', () => {
       guessed: [],
       skipped: [],
       endsAt: null,
-      remainingMs: 1000
+      remainingMs: 1000,
+      durationMs: 1000
     }
     const game = snapshot(turn, undefined, 'rounds', 2)
 

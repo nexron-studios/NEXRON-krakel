@@ -18,11 +18,12 @@ export interface PlayTurn {
   isSolo: boolean
   card: Card | null
   slot: Slot | null
-  /** The slot the board asks for; null on the start field, where the presenter picks freely. */
+  /** The colour of the active team's field, null on the start; `fieldSlots` has its terms. */
   fieldSlot: Slot | null
   term: string | null
   termAccess: TermAccess
   presentation: Presentation | null
+  turnSeconds: number
   isOpenRound: boolean
   /** Fields a guessed term is worth. */
   value: number
@@ -75,6 +76,8 @@ export const playTurnOf = (game: GameSnapshot, playerId: string): PlayTurn => {
   const slot = 'slot' in turn ? turn.slot : null
   const isOpenRound = !isRounds && (isSolo || (card !== null && slot === card.open))
   const boardTerm = card && slot !== null ? card.terms[slot] : null
+  const boardPresentation = slot === null ? null : presentationOf(slot)
+  const presentation = isRounds ? roundPresentation(roundIndex) : boardPresentation
   const role = roleOf(playerId, myTeam, activeTeam, presenter, isOpenRound)
   return {
     activeTeam,
@@ -87,11 +90,8 @@ export const playTurnOf = (game: GameSnapshot, playerId: string): PlayTurn => {
     fieldSlot: activeTeam ? slotAt(activeTeam.position) : null,
     term: turn.kind === 'roundAct' ? termOf(turn.term) : boardTerm,
     termAccess: TERM_ACCESS[role],
-    presentation: isRounds
-      ? roundPresentation(roundIndex)
-      : slot === null
-        ? null
-        : presentationOf(slot),
+    presentation,
+    turnSeconds: presentation === null ? 0 : game.settings.turnSeconds[presentation],
     isOpenRound,
     value: 'card' in turn ? cardValue(turn.card.stack, game.settings.valueOffset) : 0,
     isRounds,

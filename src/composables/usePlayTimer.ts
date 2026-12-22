@@ -4,7 +4,6 @@ import { FINAL_SECONDS } from '@/composables/useTurnTimer'
 import type { TurnPhase } from '@/types/game.type'
 import { fractionLeft, remainingMsAt, secondsLeft } from '@/utils/game/turnTimer'
 
-const MS_PER_SECOND = 1000
 /** Whole seconds are shown; four reads a second keep the step on time without burning battery. */
 const TICK_MS = 250
 
@@ -16,7 +15,6 @@ const timedOf = (phase: TurnPhase): TimedPhase | null =>
 /** The TV's sand timer on the phone, counted against the TV's clock. */
 export const usePlayTimer = (
   turn: MaybeRefOrGetter<TurnPhase>,
-  turnSeconds: MaybeRefOrGetter<number>,
   clockOffsetMs: MaybeRefOrGetter<number>
 ) => {
   const now = useNow({ scheduler: (tick) => useIntervalFn(tick, TICK_MS) })
@@ -28,7 +26,7 @@ export const usePlayTimer = (
   })
   const seconds = computed(() => secondsLeft(remainingMs.value))
   const fraction = computed(() =>
-    fractionLeft(remainingMs.value, toValue(turnSeconds) * MS_PER_SECOND)
+    fractionLeft(remainingMs.value, timedOf(toValue(turn))?.durationMs ?? 0)
   )
   const isPaused = computed(() => timedOf(toValue(turn))?.endsAt === null)
   const isTimeUp = computed(() => timedOf(toValue(turn)) !== null && remainingMs.value === 0)

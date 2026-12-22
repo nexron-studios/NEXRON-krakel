@@ -1,4 +1,4 @@
-import type { Presentation, Slot } from '@/types/game.type'
+import { type Presentation, presentationList, type Slot, slotList } from '@/types/game.type'
 
 /**
  * The 48 fields between start and goal, each the slot (colour) of the term to play. The real
@@ -14,10 +14,20 @@ export const START_POSITION = 0
 export const GOAL_POSITION = BOARD.length + 1
 
 /** Slots 0 and 3 are drawn, 1 and 4 explained, 2 and 5 mimed, as on the rulebook's sample card. */
-export const presentationOf = (slot: Slot): Presentation => {
-  const presentations: readonly Presentation[] = ['draw', 'explain', 'mime']
-  return presentations[slot % 3]!
-}
+export const presentationOf = (slot: Slot): Presentation =>
+  presentationList[slot % presentationList.length]!
 
-/** The slot of a board position, or null on the start field (free choice) and the goal. */
+/** The slot (colour) of a board position, or null on the start field and the goal. */
 export const slotAt = (position: number): Slot | null => BOARD[position - 1] ?? null
+
+/** House rule: a field offers its own presentation and the next one; the start field all three. */
+export const fieldPresentations = (fieldSlot: Slot | null): readonly Presentation[] =>
+  fieldSlot === null
+    ? presentationList
+    : [presentationOf(fieldSlot), presentationOf(((fieldSlot + 1) % slotList.length) as Slot)]
+
+/** The terms of a card the presenter may pick from on a field, grouped by presentation. */
+export const fieldSlots = (fieldSlot: Slot | null): Slot[] =>
+  fieldPresentations(fieldSlot).flatMap((presentation) =>
+    slotList.filter((slot) => presentationOf(slot) === presentation)
+  )
