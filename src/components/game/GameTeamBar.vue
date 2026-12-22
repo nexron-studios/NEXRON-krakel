@@ -4,6 +4,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import TurnEventChip from '@/components/game/turn/TurnEventChip.vue'
 import LanPhoneMark from '@/components/lan/LanPhoneMark.vue'
 import { useLanHost } from '@/composables/useLanHost'
 import { cn } from '@/lib/utils'
@@ -91,12 +92,13 @@ const wayToGoal = (team: Team): string => {
             aria-hidden="true"
           />
           <h2 class="truncate font-heading text-lg font-bold lg:text-2xl">{{ team.name }}</h2>
-          <span
+          <div
             v-if="!isRounds"
-            class="col-start-2 text-sm font-semibold text-muted-foreground tabular-nums lg:text-lg"
+            class="col-start-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-muted-foreground tabular-nums lg:text-lg"
           >
             {{ wayToGoal(team) }}
-          </span>
+            <TurnEventChip v-if="team.nextTurnEvent" :event="team.nextTurnEvent" />
+          </div>
         </div>
 
         <ul v-if="!isSolo" class="flex flex-wrap gap-1.5">

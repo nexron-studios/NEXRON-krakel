@@ -1,4 +1,5 @@
 import draw from '@/i18n/locales/de/draw'
+import events from '@/i18n/locales/de/events'
 import game from '@/i18n/locales/de/game'
 import global from '@/i18n/locales/de/global'
 import lan from '@/i18n/locales/de/lan'
@@ -22,6 +23,7 @@ export default {
   game,
   turn,
   rounds,
+  events,
   draw,
   lan,
   play

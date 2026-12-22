@@ -1,4 +1,4 @@
-import type { TurnOutcome, TurnPhase } from '@/types/game.type'
+import type { EventKind, TurnOutcome, TurnPhase } from '@/types/game.type'
 import type { Sound, SoundVoice } from '@/types/sound.type'
 
 // Toy-box sounds: xylophone, slide whistle, boing, party horn, kazoo. All synthesized, no files.
@@ -236,6 +236,18 @@ export const SOUNDS = {
       vibrato: { rate: 7, depth: 25 }
     }
   ],
+  /** A pawn lands on an event field: a splash, then bubbles rising. */
+  splash: [
+    { wave: 'noise', frequency: 1800, to: 400, start: 0, duration: 0.25, volume: 0.45 },
+    ...[0.18, 0.27, 0.33, 0.42, 0.5].map((start, index) => ({
+      wave: 'sine' as const,
+      frequency: 380 + index * 90,
+      to: 900 + index * 160,
+      start,
+      duration: 0.07,
+      volume: 0.2
+    }))
+  ],
   /** Someone reached the goal: drumroll, trumpet, cymbal. */
   fanfare: [
     ...Array.from({ length: DRUMROLL_HITS }, (_, index) => ({
@@ -290,6 +302,10 @@ export const soundForOutcome = (outcome: TurnOutcome): Sound => {
     }
   }
 }
+
+/** The outcome of a board turn, and the splash after it when the pawn landed on an event field. */
+export const soundForTurnResult = (outcome: TurnOutcome, landed: EventKind | null): Sound =>
+  landed === null ? soundForOutcome(outcome) : followedBy(soundForOutcome(outcome), SOUNDS.splash)
 
 type RoundAct = Extract<TurnPhase, { kind: 'roundAct' }>
 

@@ -30,6 +30,7 @@ with six terms each. Activity is a trademark of Piatnik; Krake is not affiliated
 | ⏳ **Sand timer**                      | 60 seconds by default, with sound, pause and a 10-second memorize phase.                                               |
 | 💾 **Saved**                           | The game survives a reload; a mis-tapped result can be undone.                                                         |
 | 📱 **Phones**                          | Players join over the home Wi-Fi; the presenter sees the term and draws on their phone.                                |
+| 🌊 **Event fields**                    | Eight fields with a current, a whirlpool, a shark, a flood, an ebb or a message in a bottle.                           |
 | 🏁 **Rounds mode**                     | As many terms as you can in the time, one point each; explain, mime, then draw.                                        |
 
 ## Play

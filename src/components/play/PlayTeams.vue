@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import TurnEventChip from '@/components/game/turn/TurnEventChip.vue'
 import type { Player, Team } from '@/types/game.type'
 import { GOAL_POSITION } from '@/utils/game/board'
 import { TEAM_BG_CLASS, TEAM_RING_CLASS } from '@/utils/game/colorClass'
@@ -85,6 +86,11 @@ const fieldsLeft = (team: Team): number => GOAL_POSITION - team.position
           </template>
         </span>
         <span v-else />
+        <TurnEventChip
+          v-if="isPlaying && !isRounds && team.nextTurnEvent"
+          :event="team.nextTurnEvent"
+          class="col-start-2 col-end-4"
+        />
         <p class="col-start-2 col-end-4 text-sm break-words text-muted-foreground">
           {{ team.playerIds.map(memberName).join(', ') || t('play.join.nobody_yet') }}
         </p>

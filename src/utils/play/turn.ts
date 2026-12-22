@@ -1,8 +1,9 @@
 import { DECKS } from '@/data/terms'
-import type { Card, Player, Presentation, Slot, Team } from '@/types/game.type'
+import type { Card, NextTurnEvent, Player, Presentation, Slot, Team } from '@/types/game.type'
 import type { GameSnapshot } from '@/types/lan.type'
 import type { PlayRole, TermAccess } from '@/types/play.type'
 import { presentationOf, slotAt } from '@/utils/game/board'
+import { turnEventOf, valueFactorOf } from '@/utils/game/events'
 import { cardValue } from '@/utils/game/moves'
 import { roundIndexOf, roundPresentation, termOf } from '@/utils/game/rounds'
 
@@ -24,6 +25,8 @@ export interface PlayTurn {
   termAccess: TermAccess
   presentation: Presentation | null
   isOpenRound: boolean
+  /** The event the active team carries into this turn. */
+  turnEvent: NextTurnEvent | null
   /** Fields a guessed term is worth. */
   value: number
   isRounds: boolean
@@ -73,7 +76,9 @@ export const playTurnOf = (game: GameSnapshot, playerId: string): PlayTurn => {
   const turn = game.turn
   const card = 'card' in turn ? (DECKS[turn.card.stack][turn.card.index] ?? null) : null
   const slot = 'slot' in turn ? turn.slot : null
-  const isOpenRound = !isRounds && (isSolo || (card !== null && slot === card.open))
+  const turnEvent = turnEventOf(activeTeam, isRounds)
+  const isOpenRound =
+    !isRounds && (isSolo || turnEvent === 'bottle' || (card !== null && slot === card.open))
   const boardTerm = card && slot !== null ? card.terms[slot] : null
   const role = roleOf(playerId, myTeam, activeTeam, presenter, isOpenRound)
   return {
@@ -93,7 +98,11 @@ export const playTurnOf = (game: GameSnapshot, playerId: string): PlayTurn => {
         ? null
         : presentationOf(slot),
     isOpenRound,
-    value: 'card' in turn ? cardValue(turn.card.stack, game.settings.valueOffset) : 0,
+    turnEvent,
+    value:
+      'card' in turn
+        ? cardValue(turn.card.stack, game.settings.valueOffset) * valueFactorOf(turnEvent)
+        : 0,
     isRounds,
     roundIndex
   }

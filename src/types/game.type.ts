@@ -51,7 +51,18 @@ export interface Team {
   presenterIndex: number
   /** Points in the rounds mode. */
   score: number
+  /** Board mode: an event from the last landing that changes this team's next turn. */
+  nextTurnEvent?: NextTurnEvent | null
 }
+
+/**
+ * Event fields on the board (our addition, not in the Activity rules): Strömung, Strudel,
+ * Flaschenpost, Flut, Ebbe, Hai.
+ */
+export const eventKindList = ['current', 'whirlpool', 'bottle', 'flood', 'ebb', 'shark'] as const
+export type EventKind = (typeof eventKindList)[number]
+/** Events that change the team's next turn: open round for all, double value, half the time. */
+export type NextTurnEvent = Extract<EventKind, 'bottle' | 'flood' | 'ebb'>
 
 export interface Settings {
   turnSeconds: number
@@ -81,17 +92,35 @@ export interface MoveEvent {
   teamId: string
   from: number
   to: number
-  /** `knocked` = sent one field back by a team landing on its field. */
-  kind: 'move' | 'knocked'
+  /** `knocked` = sent one field back by a team landing on its field; `event` = moved by an event field. */
+  kind: 'move' | 'knocked' | 'event'
 }
 
 export type TurnPhase =
   | { kind: 'chooseStack' }
   /** `slot` is null while the team stands on the start field and has not picked a term yet. */
   | { kind: 'memorize'; card: CardRef; slot: Slot | null }
-  /** `endsAt` is null while paused; `remainingMs` then holds the time left. */
-  | { kind: 'act'; card: CardRef; slot: Slot; endsAt: number | null; remainingMs: number }
-  | { kind: 'result'; card: CardRef; slot: Slot; outcome: TurnOutcome; events: MoveEvent[] }
+  /**
+   * `endsAt` is null while paused; `remainingMs` then holds the time left. `totalMs` is the
+   * length of this turn when an event changed it (games saved before events lack it).
+   */
+  | {
+      kind: 'act'
+      card: CardRef
+      slot: Slot
+      endsAt: number | null
+      remainingMs: number
+      totalMs?: number
+    }
+  | {
+      kind: 'result'
+      card: CardRef
+      slot: Slot
+      outcome: TurnOutcome
+      events: MoveEvent[]
+      /** The event field the active team landed on this turn. */
+      landed?: EventKind | null
+    }
   // Rounds mode: get ready, then as many terms as possible in the time, then the tally.
   | { kind: 'roundReady' }
   | {

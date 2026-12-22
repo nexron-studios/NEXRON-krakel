@@ -5,7 +5,11 @@ import TurnKbd from '@/components/game/turn/TurnKbd.vue'
 import { type StackValue, stackValueList } from '@/types/game.type'
 import { cardValue } from '@/utils/game/moves'
 
-const { valueOffset } = defineProps<{ valueOffset: number }>()
+const { valueOffset, valueFactor = 1 } = defineProps<{
+  valueOffset: number
+  /** A flood doubles what the cards are worth this turn. */
+  valueFactor?: number
+}>()
 
 const emit = defineEmits<{
   choose: [stack: StackValue]
@@ -16,7 +20,7 @@ const { t } = useI18n()
 const stacks = computed(() =>
   stackValueList.map((stack) => ({
     stack,
-    value: cardValue(stack, valueOffset),
+    value: cardValue(stack, valueOffset) * valueFactor,
     difficulty: t(`turn.difficulty.${stack}`)
   }))
 )

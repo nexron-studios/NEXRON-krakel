@@ -10,6 +10,8 @@ import { useGameStore } from '@/stores/game'
 import type { Slot } from '@/types/game.type'
 import { GOAL_POSITION, presentationOf, slotAt } from '@/utils/game/board'
 import { CELL_COUNT, cellOf, rowCount } from '@/utils/game/boardGrid'
+import { eventIcon } from '@/utils/game/eventIcon'
+import { eventAt } from '@/utils/game/events'
 import { SLOT_CLASS, TEAM_RING_CLASS } from '@/utils/game/colorClass'
 import { presentationIcon } from '@/utils/game/presentationIcon'
 
@@ -37,11 +39,13 @@ const cells = computed(() =>
   Array.from({ length: CELL_COUNT }, (_, position) => {
     const slot = slotAt(position)
     const isGoal = position === GOAL_POSITION
+    const event = eventAt(position)
     return {
       position,
       slot,
       icon: slot !== null ? presentationIcon[presentationOf(slot)] : isGoal ? Trophy : Flag,
       labelKey: slot !== null ? null : isGoal ? 'game.goal' : 'game.start',
+      eventIcon: event === null ? null : eventIcon[event],
       ...cellOf(position, columns.value)
     }
   })
@@ -140,6 +144,12 @@ const cellClass = (slot: Slot | null, position: number): string => {
               class="absolute top-[10%] left-[10%] size-[28%]"
               :stroke-width="2.5"
             />
+            <span
+              v-if="cell.eventIcon"
+              class="absolute right-[8%] bottom-[8%] grid size-[46%] place-items-center rounded-full bg-card text-foreground shadow-sm"
+            >
+              <component :is="cell.eventIcon" class="size-[62%]" :stroke-width="2.5" />
+            </span>
             <span
               v-if="cell.labelKey"
               class="absolute inset-x-0 bottom-[8%] text-center font-heading text-xs font-bold lg:text-base"

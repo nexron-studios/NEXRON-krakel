@@ -2,9 +2,8 @@ import { useIntervalFn, useNow } from '@vueuse/core'
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import { FINAL_SECONDS } from '@/composables/useTurnTimer'
 import type { TurnPhase } from '@/types/game.type'
-import { fractionLeft, remainingMsAt, secondsLeft } from '@/utils/game/turnTimer'
+import { fractionLeft, remainingMsAt, secondsLeft, totalMsOf } from '@/utils/game/turnTimer'
 
-const MS_PER_SECOND = 1000
 /** Whole seconds are shown; four reads a second keep the step on time without burning battery. */
 const TICK_MS = 250
 
@@ -27,9 +26,10 @@ export const usePlayTimer = (
     return remainingMsAt(phase, now.value.getTime() + toValue(clockOffsetMs))
   })
   const seconds = computed(() => secondsLeft(remainingMs.value))
-  const fraction = computed(() =>
-    fractionLeft(remainingMs.value, toValue(turnSeconds) * MS_PER_SECOND)
-  )
+  const fraction = computed(() => {
+    const phase = timedOf(toValue(turn))
+    return phase ? fractionLeft(remainingMs.value, totalMsOf(phase, toValue(turnSeconds))) : 0
+  })
   const isPaused = computed(() => timedOf(toValue(turn))?.endsAt === null)
   const isTimeUp = computed(() => timedOf(toValue(turn)) !== null && remainingMs.value === 0)
   const isFinal = computed(() => !isTimeUp.value && seconds.value <= FINAL_SECONDS)

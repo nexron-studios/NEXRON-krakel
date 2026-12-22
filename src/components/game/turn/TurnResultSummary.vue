@@ -2,6 +2,7 @@
 import { ArrowRight, Ban, Check, Undo2, X } from '@lucide/vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import TurnEventCard from '@/components/game/turn/TurnEventCard.vue'
 import TurnKbd from '@/components/game/turn/TurnKbd.vue'
 import TurnTermCard from '@/components/game/turn/TurnTermCard.vue'
 import { Button } from '@/components/ui/button'
@@ -37,10 +38,16 @@ const verdict = computed(() => {
 })
 const verdictIcon = computed(() => ({ guessed: Check, missed: X, foul: Ban })[verdict.value])
 const teamName = (id: string) => teams.find((team) => team.id === id)?.name ?? ''
+const turnMoves = computed(() => result.events.filter((event) => event.kind !== 'event'))
+/** The shark swaps the active team first, then the leader; the event card names the leader. */
+const sharkLeader = computed(() => {
+  const swapped = result.events.filter((event) => event.kind === 'event')[1]
+  return swapped ? teamName(swapped.teamId) : null
+})
 /** One short sentence per pawn that moved; nobody moving says the team stays. */
 const lines = computed(() => {
-  if (result.events.length === 0) return [t('turn.result.stays', { team: activeTeamName })]
-  return result.events.map((event) => {
+  if (turnMoves.value.length === 0) return [t('turn.result.stays', { team: activeTeamName })]
+  return turnMoves.value.map((event) => {
     const team = teamName(event.teamId)
     if (event.kind === 'knocked') return t('turn.result.knocked', { team })
     const n = event.to - event.from
@@ -87,6 +94,14 @@ const lines = computed(() => {
         {{ line }}
       </li>
     </ul>
+
+    <TurnEventCard
+      v-if="result.landed"
+      :landed="result.landed"
+      :team="activeTeamName"
+      :leader="sharkLeader"
+      :style="{ '--stagger-index': lines.length }"
+    />
 
     <div v-if="canUndo || canGoOn" class="grid gap-3 @md:flex @md:items-center">
       <Button

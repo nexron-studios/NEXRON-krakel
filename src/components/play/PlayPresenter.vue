@@ -2,6 +2,7 @@
 import { EyeOff } from '@lucide/vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import TurnEventBanner from '@/components/game/turn/TurnEventBanner.vue'
 import TurnFieldInfo from '@/components/game/turn/TurnFieldInfo.vue'
 import TurnResultSummary from '@/components/game/turn/TurnResultSummary.vue'
 import TurnStackButtons from '@/components/game/turn/TurnStackButtons.vue'
@@ -10,6 +11,7 @@ import PlayPresenterMemorize from '@/components/play/PlayPresenterMemorize.vue'
 import PlayTurnHeader from '@/components/play/PlayTurnHeader.vue'
 import type { GameSnapshot } from '@/types/lan.type'
 import type { PlayAction } from '@/types/play.type'
+import { valueFactorOf } from '@/utils/game/events'
 import type { PlayTurn } from '@/utils/play/turn'
 
 const { game, turn } = defineProps<{
@@ -38,6 +40,7 @@ const result = computed(() => (game.turn.kind === 'result' ? game.turn : null))
 
     <div v-if="game.turn.kind === 'chooseStack'" class="flex flex-col gap-8">
       <TurnFieldInfo :field-slot="turn.fieldSlot" />
+      <TurnEventBanner v-if="turn.turnEvent" :event="turn.turnEvent" />
       <div class="grid gap-3">
         <p class="flex items-start gap-2.5 text-base">
           <EyeOff class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
@@ -47,6 +50,7 @@ const result = computed(() => (game.turn.kind === 'result' ? game.turn : null))
         <TurnStackButtons
           class="@container"
           :value-offset="game.settings.valueOffset"
+          :value-factor="valueFactorOf(turn.turnEvent)"
           @choose="(stack) => emit('act', { kind: 'chooseStack', stack })"
         />
       </div>
