@@ -10,7 +10,7 @@ const { t } = useI18n()
 <!-- One term in its card colour, large enough to read from the sofa. -->
 <template>
   <span
-    class="@container grid w-full justify-items-center gap-2 rounded-xl px-4 py-5"
+    class="@container grid h-full w-full content-center justify-items-center gap-2 rounded-xl px-4 py-5"
     :style="{ backgroundColor: `var(--slot-${slot})`, color: `var(--slot-${slot}-ink)` }"
   >
     <span v-if="isOpen" class="rounded-full bg-open px-3 py-1 text-sm font-bold text-open-ink">

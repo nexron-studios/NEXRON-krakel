@@ -148,7 +148,7 @@ usePlayAttention(isPresenter)
 
       <div
         v-else
-        class="-mx-4 grid gap-10 overflow-x-clip px-4 @3xl:grid-cols-[minmax(0,1fr)_22rem] @3xl:items-start"
+        class="-mx-4 grid flex-1 grid-rows-[1fr_auto] gap-10 overflow-x-clip px-4 @3xl:grid-cols-[minmax(0,1fr)_22rem] @3xl:grid-rows-none @3xl:items-start"
         :class="{ 'opacity-60': !isConnected }"
         :inert="!isConnected"
         :style="{ '--tab-direction': direction }"

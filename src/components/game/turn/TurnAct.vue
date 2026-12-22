@@ -94,7 +94,17 @@ watch(isTimeUp, (isUp) => {
 
     <div class="flex flex-col gap-5" :class="{ '[grid-area:rest]': isDrawing }">
       <TurnOpenBanner v-if="store.isOpenRound" :is-solo="store.isSolo" />
-      <TurnPhoneNotice v-if="isRevealOnPhone" is-compact />
+      <!-- Once the time is up there is nothing left to hide: the whole room sees the term. -->
+      <div v-if="isTimeUp && store.currentTerm && store.currentSlot !== null" class="grid gap-2">
+        <p class="text-sm font-bold text-muted-foreground">{{ t('turn.result.term_was') }}</p>
+        <TurnTermCard
+          class="motion-fade-in"
+          :term="store.currentTerm"
+          :slot="store.currentSlot"
+          :is-open="store.currentCard?.open === store.currentSlot"
+        />
+      </div>
+      <TurnPhoneNotice v-else-if="isRevealOnPhone" is-compact />
       <TurnHoldReveal v-else :label="revealLabel" :hint="revealHint" is-compact>
         <TurnTermCard
           v-if="store.currentTerm && store.currentSlot !== null"
