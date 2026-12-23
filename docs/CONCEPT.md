@@ -1,7 +1,7 @@
-# Krake: concept
+# Krakel: concept
 
 A party guessing game for one screen: a PC mirrored to the TV, played by teams in the room. The
-rules follow **Activity Original (Piatnik, rulebook no. 602825, © 2002, 2015)** with one house rule (four terms per field). The
+rules follow **Activity Original (Piatnik, rulebook no. 602825, © 2002, 2015)** with our own additions (marked below). The
 terms are our own, written in the style of the original. Research: `docs/research-*.md`.
 
 ## Rules as implemented
@@ -29,7 +29,7 @@ it an open round.
 
 ## Event fields
 
-Our addition to the board (Jonas, 22.12.2026), not in the rulebook. Eight fields carry an event
+Our addition to the board (22.12.2026), not in the rulebook. Eight fields carry an event
 (`utils/game/events.ts` `EVENT_FIELDS`: 5, 10, 15, 20, 25, 30, 36, 42), never start or goal. It
 fires when the active team's pawn moved this turn and stops on the field (`landOnEvent`, called in
 `resolveTurn`): current +2, whirlpool -2, shark swaps with the team furthest ahead (nothing if the
@@ -71,7 +71,7 @@ them); in an open round nobody but the presenter looks.
 ## Screens
 
 - **Setup** (`/`): teams with name and colour, players with names, add, rename, move between
-  teams, remove, shuffle teams, three-player mode, settings (timer, memorize time, value offset,
+  teams, remove, shuffle teams, three-player mode, settings (time per presentation, pick time, value offset,
   sound), who starts, start button. Also reachable mid-game as a dialog to add or move people.
 - **Game** (`/game`): team bar with positions, the board as a winding track with the pawns, the
   turn panel: whose turn and who presents, pick a stack, hold to see the term, timer, drawing pad

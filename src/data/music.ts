@@ -1,6 +1,6 @@
 import type { Sound, SoundVoice } from '@/types/sound.type'
 
-// The Krake theme: a bouncy toy-box loop in C major. Eight bars, a hook (bars 1 to 4) and its
+// The Krakel theme: a bouncy toy-box loop in C major. Eight bars, a hook (bars 1 to 4) and its
 // answer (bars 5 to 8). Every second pass the hook rests and only the groove plays, so the loop
 // breathes instead of nagging. Written in MIDI notes, one entry per eighth note; null is a rest.
 
