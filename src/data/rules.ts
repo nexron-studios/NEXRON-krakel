@@ -151,15 +151,20 @@ export const MORE_SECTIONS: RuleSection[] = [
     title: 'Ereignisfelder',
     icon: Anchor,
     intro:
-      'Die gibt es bei Activity nicht, sie sind eine Erfindung von Krakel. Acht Felder tragen ein Ereignis. Es wirkt, wenn eure Figur in eurem Zug dort stehen bleibt.',
+      'Die gibt es bei Activity nicht, sie sind eine Erfindung von Krakel. Sechzehn Felder tragen ein Ereignis: Grüner Kreis hilft euch, rote Raute schadet euch. Es wirkt, wenn eure Figur in eurem Zug dort stehen bleibt.',
     points: [
-      'Strömung: Ihr treibt zwei Felder vor.',
-      'Strudel: Ihr müsst zwei Felder zurück.',
-      'Flaschenpost: Euer nächster Begriff ist eine offene Runde.',
-      'Flut: Beim nächsten Zug zählt euer Kartenwert doppelt.',
-      'Ebbe: Beim nächsten Zug habt ihr nur die halbe Zeit.',
-      'Hai: Ihr tauscht den Platz mit dem Team, das vorn liegt. Liegt ihr selbst vorn, passiert nichts.',
-      'Wer geschlagen wird und dabei auf einem Ereignisfeld landet, löst nichts aus. Ein Ereignis löst kein zweites aus, und ins Ziel trägt euch keins.'
+      'Gut, Strömung: Ihr treibt zwei Felder vor.',
+      'Gut, Rückenwind: Ihr segelt vier Felder vor.',
+      'Gut, Flaschenpost: Euer nächster Begriff ist eine offene Runde.',
+      'Gut, Flut: Beim nächsten Zug zählt euer Kartenwert doppelt.',
+      'Gut, Windstille: Beim nächsten Zug habt ihr die anderthalbfache Zeit.',
+      'Gut, Hai: Ihr tauscht den Platz mit dem Team, das vorn liegt. Liegt ihr selbst vorn, passiert nichts.',
+      'Schlecht, Strudel: Ihr müsst zwei Felder zurück.',
+      'Schlecht, Sturm: Ihr müsst vier Felder zurück.',
+      'Schlecht, Ebbe: Beim nächsten Zug habt ihr nur die halbe Zeit.',
+      'Schlecht, Anker: Beim nächsten Zug zählt euer Kartenwert nur halb, aufgerundet.',
+      'Pro Zug wirkt höchstens ein Ereignis. Landet ihr nach einem Rückwurf gleich wieder auf demselben Feld, bleibt es diesmal ruhig. Andere Felder wirken ganz normal.',
+      'Wer geschlagen wird und dabei auf einem Ereignisfeld landet, löst nichts aus, und ins Ziel trägt euch kein Ereignis.'
     ]
   },
   {

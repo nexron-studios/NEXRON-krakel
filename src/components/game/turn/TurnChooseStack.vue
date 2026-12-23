@@ -8,7 +8,6 @@ import TurnStackButtons from '@/components/game/turn/TurnStackButtons.vue'
 import { useTurnKey } from '@/composables/useTurnKey'
 import { useGameStore } from '@/stores/game'
 import { type StackValue, stackValueList } from '@/types/game.type'
-import { valueFactorOf } from '@/utils/game/events'
 
 const store = useGameStore()
 const { t } = useI18n()
@@ -34,7 +33,7 @@ useTurnKey(stackValueList.map(String), (event) =>
       <h3 class="font-heading text-xl font-semibold">{{ t('turn.stack_heading') }}</h3>
       <TurnStackButtons
         :value-offset="store.settings.valueOffset"
-        :value-factor="valueFactorOf(store.turnEvent)"
+        :event="store.turnEvent"
         @choose="store.chooseStack"
       />
     </div>

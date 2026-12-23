@@ -3,7 +3,7 @@ import type { Card, NextTurnEvent, Player, Presentation, Slot, Team } from '@/ty
 import type { GameSnapshot } from '@/types/lan.type'
 import type { PlayRole, TermAccess } from '@/types/play.type'
 import { presentationOf, slotAt } from '@/utils/game/board'
-import { turnEventOf, valueFactorOf } from '@/utils/game/events'
+import { turnEventOf, valueUnderEvent } from '@/utils/game/events'
 import { cardValue } from '@/utils/game/moves'
 import { roundIndexOf, roundPresentation, termOf } from '@/utils/game/rounds'
 
@@ -101,7 +101,7 @@ export const playTurnOf = (game: GameSnapshot, playerId: string): PlayTurn => {
     turnEvent,
     value:
       'card' in turn
-        ? cardValue(turn.card.stack, game.settings.valueOffset) * valueFactorOf(turnEvent)
+        ? valueUnderEvent(cardValue(turn.card.stack, game.settings.valueOffset), turnEvent)
         : 0,
     isRounds,
     roundIndex

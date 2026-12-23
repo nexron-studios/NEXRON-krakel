@@ -11,8 +11,8 @@ import type { Slot } from '@/types/game.type'
 import { fieldPresentations, GOAL_POSITION, slotAt } from '@/utils/game/board'
 import { CELL_COUNT, cellOf, rowCount } from '@/utils/game/boardGrid'
 import { eventIcon } from '@/utils/game/eventIcon'
-import { eventAt } from '@/utils/game/events'
-import { SLOT_CLASS, TEAM_RING_CLASS } from '@/utils/game/colorClass'
+import { EVENT_TONE, eventAt } from '@/utils/game/events'
+import { EVENT_TONE_CLASS, SLOT_CLASS, TEAM_RING_CLASS } from '@/utils/game/colorClass'
 import { presentationIcon } from '@/utils/game/presentationIcon'
 
 const { positions, knockedTeamIds } = defineProps<{
@@ -157,9 +157,23 @@ const cellClass = (slot: Slot | null, position: number): string => {
             </span>
             <span
               v-if="cell.event && !occupied.has(cell.position)"
-              class="absolute bottom-[9%] left-1/2 grid size-[50%] -translate-x-1/2 place-items-center rounded-full bg-card text-foreground shadow-sm"
+              class="absolute bottom-[8%] left-1/2 grid size-[54%] -translate-x-1/2 place-items-center"
             >
-              <component :is="eventIcon[cell.event]" class="size-[62%]" :stroke-width="2.5" />
+              <!-- Round is good, a diamond is bad: the shape tells them apart without the colour. -->
+              <span
+                class="absolute border-2 border-card shadow-sm lg:border-3"
+                :class="[
+                  EVENT_TONE_CLASS[EVENT_TONE[cell.event]],
+                  EVENT_TONE[cell.event] === 'good'
+                    ? 'inset-0 rounded-full'
+                    : 'inset-[9%] rotate-45 rounded-[18%]'
+                ]"
+              />
+              <component
+                :is="eventIcon[cell.event]"
+                class="relative size-[56%] text-event-good-ink"
+                :stroke-width="2.5"
+              />
             </span>
             <span
               v-if="cell.labelKey"

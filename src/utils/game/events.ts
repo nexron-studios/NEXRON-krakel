@@ -1,41 +1,66 @@
-import type { EventKind, MoveEvent, NextTurnEvent, Team } from '@/types/game.type'
+import type { EventKind, EventTone, MoveEvent, NextTurnEvent, Team } from '@/types/game.type'
 import { GOAL_POSITION, START_POSITION } from '@/utils/game/board'
 
 /**
- * Event fields, our addition to the Activity board (22.12.2026). Spread over the track,
- * never on start or goal, and far enough from the goal that a current cannot carry a pawn in.
+ * Event fields, our addition to the Activity board (22.12.2026, doubled 23.12.2026). Good and bad
+ * take turns along the track; the first move from the start never reaches one. No event move ends on another event field, so a push never looks like
+ * it should set off a second event.
  */
 export const EVENT_FIELDS: Readonly<Record<number, EventKind>> = {
-  5: 'current',
-  10: 'bottle',
+  7: 'current',
+  10: 'ebb',
+  12: 'bottle',
   15: 'whirlpool',
-  20: 'flood',
-  25: 'shark',
-  30: 'ebb',
+  17: 'flood',
+  20: 'storm',
+  22: 'calm',
+  24: 'anchor',
+  26: 'shark',
+  29: 'whirlpool',
+  31: 'wind',
+  33: 'ebb',
   36: 'current',
-  42: 'whirlpool'
+  39: 'storm',
+  41: 'flood',
+  44: 'anchor'
 }
 
-export const CURRENT_STEPS = 2
-export const WHIRLPOOL_STEPS = 2
-const FLOOD_FACTOR = 2
-const EBB_FACTOR = 0.5
+export const EVENT_TONE: Record<EventKind, EventTone> = {
+  current: 'good',
+  wind: 'good',
+  bottle: 'good',
+  flood: 'good',
+  calm: 'good',
+  shark: 'good',
+  whirlpool: 'bad',
+  storm: 'bad',
+  ebb: 'bad',
+  anchor: 'bad'
+}
+
+/** Fields an event moves the pawn that landed on it; the others act differently. */
+export const EVENT_STEPS = { current: 2, wind: 4, whirlpool: -2, storm: -4 } as const
 
 export const eventAt = (position: number): EventKind | null => EVENT_FIELDS[position] ?? null
 
 /** Whether an event acts on the team's next turn instead of moving pawns right away. */
 export const isNextTurnEvent = (kind: EventKind): kind is NextTurnEvent =>
-  kind === 'bottle' || kind === 'flood' || kind === 'ebb'
+  kind === 'bottle' || kind === 'flood' || kind === 'anchor' || kind === 'calm' || kind === 'ebb'
 
 /** The event the active team carries into its turn; the rounds mode has no board. */
 export const turnEventOf = (team: Team | null, isRounds: boolean): NextTurnEvent | null =>
   isRounds ? null : (team?.nextTurnEvent ?? null)
 
-export const valueFactorOf = (event: NextTurnEvent | null): number =>
-  event === 'flood' ? FLOOD_FACTOR : 1
+/** What a card is worth under an event: a flood doubles it, an anchor halves it, rounded up. */
+export const valueUnderEvent = (value: number, event: NextTurnEvent | null): number => {
+  if (event === 'flood') return value * 2
+  return event === 'anchor' ? Math.ceil(value / 2) : value
+}
 
-export const timeFactorOf = (event: NextTurnEvent | null): number =>
-  event === 'ebb' ? EBB_FACTOR : 1
+export const timeFactorOf = (event: NextTurnEvent | null): number => {
+  if (event === 'calm') return 1.5
+  return event === 'ebb' ? 0.5 : 1
+}
 
 export interface Landing {
   positions: Record<string, number>
@@ -44,7 +69,7 @@ export interface Landing {
   landed: EventKind | null
 }
 
-/** Event moves stay on the board: a current never wins the game, a whirlpool never passes start. */
+/** Event moves stay on the board: wind never wins the game, a storm never passes the start. */
 const onTrack = (position: number): number =>
   Math.min(GOAL_POSITION - 1, Math.max(START_POSITION, position))
 
@@ -68,31 +93,30 @@ const leaderAhead = (positions: Record<string, number>, teamId: string): string 
 /**
  * What happens when the active team ends its move on an event field. Only a pawn that moved this
  * turn lands; standing still or being knocked onto a field triggers nothing, and events never chain.
+ * `spentField` acted on this team last and stays quiet, or a storm could catch it again and again.
  * Once a pawn is in the goal the game is over, so nothing lands (in an open round the guesser can
  * win before the active team moves).
  */
 export const landOnEvent = (
   positions: Record<string, number>,
   moves: readonly MoveEvent[],
-  teamId: string
+  teamId: string,
+  spentField: number | null = null
 ): Landing => {
   const next = { ...positions }
   const hasMoved = moves.some((move) => move.teamId === teamId && move.kind === 'move')
   const isOver = Object.values(next).some((position) => position >= GOAL_POSITION)
-  const landed = hasMoved && !isOver ? eventAt(next[teamId]!) : null
-  if (landed === null) return { positions: next, events: [], landed }
   const own = next[teamId]!
+  const landed = hasMoved && !isOver && own !== spentField ? eventAt(own) : null
+  if (landed === null) return { positions: next, events: [], landed }
   switch (landed) {
     case 'current':
-      return {
-        positions: next,
-        events: [moveTo(next, teamId, onTrack(own + CURRENT_STEPS))],
-        landed
-      }
+    case 'wind':
     case 'whirlpool':
+    case 'storm':
       return {
         positions: next,
-        events: [moveTo(next, teamId, onTrack(own - WHIRLPOOL_STEPS))],
+        events: [moveTo(next, teamId, onTrack(own + EVENT_STEPS[landed]))],
         landed
       }
     case 'shark': {
@@ -107,6 +131,8 @@ export const landOnEvent = (
     }
     case 'bottle':
     case 'flood':
+    case 'anchor':
+    case 'calm':
     case 'ebb':
       return { positions: next, events: [], landed }
     default: {

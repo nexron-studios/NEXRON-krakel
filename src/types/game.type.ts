@@ -53,16 +53,31 @@ export interface Team {
   score: number
   /** Board mode: an event from the last landing that changes this team's next turn. */
   nextTurnEvent?: NextTurnEvent | null
+  /** Board mode: the event field that acted on this team last; it does not act twice in a row. */
+  spentField?: number | null
 }
 
 /**
  * Event fields on the board (our addition, not in the Activity rules): Strömung, Strudel,
- * Flaschenpost, Flut, Ebbe, Hai.
+ * Flaschenpost, Flut, Ebbe, Hai, Rückenwind, Sturm, Windstille, Anker.
  */
-export const eventKindList = ['current', 'whirlpool', 'bottle', 'flood', 'ebb', 'shark'] as const
+export const eventKindList = [
+  'current',
+  'wind',
+  'bottle',
+  'flood',
+  'calm',
+  'shark',
+  'whirlpool',
+  'storm',
+  'ebb',
+  'anchor'
+] as const
 export type EventKind = (typeof eventKindList)[number]
-/** Events that change the team's next turn: open round for all, double value, half the time. */
-export type NextTurnEvent = Extract<EventKind, 'bottle' | 'flood' | 'ebb'>
+/** Whether an event helps or hurts the team that lands on it. */
+export type EventTone = 'good' | 'bad'
+/** Events that change the team's next turn: open round, double or half value, more or less time. */
+export type NextTurnEvent = Extract<EventKind, 'bottle' | 'flood' | 'anchor' | 'calm' | 'ebb'>
 
 export interface Settings {
   /** Each presentation has its own clock. */
