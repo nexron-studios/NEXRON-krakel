@@ -659,8 +659,12 @@ export const useGameStore = defineStore(
       if (turn.value.kind === 'result') {
         const landed = turn.value.landed ?? null
         team.nextTurnEvent = landed !== null && isNextTurnEvent(landed) ? landed : null
-        const ownMove = turn.value.events.find((e) => e.teamId === team.id && e.kind === 'move')
-        if (landed !== null) team.spentField = ownMove?.to
+        const { events } = turn.value
+        // A shark that found nobody ahead did nothing, so it is not spent.
+        const hasActed = team.nextTurnEvent !== null || events.some((e) => e.kind === 'event')
+        if (hasActed) {
+          team.spentField = events.find((e) => e.teamId === team.id && e.kind === 'move')?.to
+        }
       }
       // Counted only here, so a repeated turn does not count twice.
       if (turn.value.kind === 'roundResult') {

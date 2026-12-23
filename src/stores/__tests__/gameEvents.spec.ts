@@ -111,6 +111,16 @@ describe('useGameStore event fields', () => {
     expect(store.turn.kind === 'result' && store.turn.landed).toBeNull()
   })
 
+  it('should keep a shark ready that had nobody to swap with', () => {
+    const store = setUpTwoTeams()
+    landTeamAOn(store, 26)
+    expect(store.teams[0]!.position).toBe(26)
+    passTeamB(store)
+    store.teams[1]!.position = 40
+    landTeamAOn(store, 26)
+    expect(store.teams.map((team) => team.position)).toEqual([40, 26])
+  })
+
   it('should let the storm act again once its result was taken back', () => {
     const store = setUpTwoTeams()
     landTeamAOn(store, 20)
