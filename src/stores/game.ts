@@ -27,7 +27,7 @@ import {
   landOnEvent,
   timeFactorOf,
   turnEventOf,
-  valueFactorOf
+  valueUnderEvent
 } from '@/utils/game/events'
 import { applyMoves, cardValue, movesFor } from '@/utils/game/moves'
 import {
@@ -95,6 +95,7 @@ interface LastTurn {
   presenterId: string | null
   /** The event that turn was played under; its value depends on it. */
   turnEvent: Team['nextTurnEvent']
+  spentField: Team['spentField']
 }
 
 const newId = (): string => crypto.randomUUID()
@@ -179,7 +180,7 @@ export const useGameStore = defineStore(
       if (isRounds.value) return roundPresentation(roundIndex.value)
       return currentSlot.value === null ? null : presentationOf(currentSlot.value)
     })
-    /** The event the active team landed on last time: open round, double value or half time. */
+    /** The event the active team landed on last time and carries into this turn. */
     const turnEvent = computed(() => turnEventOf(activeTeam.value, isRounds.value))
     const currentTurnSeconds = computed(() =>
       currentPresentation.value === null ? 0 : settings.value.turnSeconds[currentPresentation.value]
@@ -195,7 +196,10 @@ export const useGameStore = defineStore(
     const currentValue = computed(() =>
       currentStack.value === null
         ? 0
-        : cardValue(currentStack.value, settings.value.valueOffset) * valueFactorOf(turnEvent.value)
+        : valueUnderEvent(
+            cardValue(currentStack.value, settings.value.valueOffset),
+            turnEvent.value
+          )
     )
 
     const setupProblems = computed<SetupProblem[]>(() => {
@@ -368,6 +372,7 @@ export const useGameStore = defineStore(
         team.presenterIndex = 0
         team.score = 0
         team.nextTurnEvent = null
+        team.spentField = null
       }
       for (const player of players.value) player.turns = 0
       const chosen = teams.value.findIndex((team) => team.id === startTeamId)
@@ -492,7 +497,7 @@ export const useGameStore = defineStore(
         movesFor(outcome, team.id, currentValue.value),
         !isSolo.value
       )
-      const landing = landOnEvent(result.positions, result.events, team.id)
+      const landing = landOnEvent(result.positions, result.events, team.id, team.spentField)
       for (const t of teams.value) t.position = landing.positions[t.id]!
       turn.value = {
         kind: 'result',
@@ -541,6 +546,7 @@ export const useGameStore = defineStore(
       if (!team) return
       restorePositions(last.undo)
       team.nextTurnEvent = last.turnEvent
+      team.spentField = last.spentField
       // By id: the team may have changed since. Whoever left stays gone.
       const presenterIndex = team.playerIds.indexOf(last.presenterId ?? '')
       if (presenterIndex >= 0) team.presenterIndex = presenterIndex
@@ -644,7 +650,8 @@ export const useGameStore = defineStore(
         undo: undoSnapshot.value,
         teamId: team.id,
         presenterId: presenter.value?.id ?? null,
-        turnEvent: team.nextTurnEvent
+        turnEvent: team.nextTurnEvent,
+        spentField: team.spentField
       }
       undoSnapshot.value = null
       repeatSnapshot.value = null
@@ -652,6 +659,12 @@ export const useGameStore = defineStore(
       if (turn.value.kind === 'result') {
         const landed = turn.value.landed ?? null
         team.nextTurnEvent = landed !== null && isNextTurnEvent(landed) ? landed : null
+        const { events } = turn.value
+        // A shark that found nobody ahead did nothing, so it is not spent.
+        const hasActed = team.nextTurnEvent !== null || events.some((e) => e.kind === 'event')
+        if (hasActed) {
+          team.spentField = events.find((e) => e.teamId === team.id && e.kind === 'move')?.to
+        }
       }
       // Counted only here, so a repeated turn does not count twice.
       if (turn.value.kind === 'roundResult') {

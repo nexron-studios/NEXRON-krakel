@@ -56,6 +56,12 @@
   --open: oklch(0.55 0.21 27);
   --open-ink: oklch(0.99 0.005 25);
 
+  /* Event fields: good and bad for the team, the same on the board, the cards and the chips. */
+  --event-good: oklch(0.5 0.13 155);
+  --event-good-ink: oklch(0.99 0.01 155);
+  --event-bad: oklch(0.5 0.19 20);
+  --event-bad-ink: oklch(0.99 0.005 20);
+
   /* Team colours, picked in order on the setup screen. */
   --team-1: oklch(0.62 0.2 30);
   --team-2: oklch(0.58 0.13 220);
@@ -173,6 +179,10 @@
   --color-slot-5-ink: var(--slot-5-ink);
   --color-open: var(--open);
   --color-open-ink: var(--open-ink);
+  --color-event-good: var(--event-good);
+  --color-event-good-ink: var(--event-good-ink);
+  --color-event-bad: var(--event-bad);
+  --color-event-bad-ink: var(--event-bad-ink);
   --color-team-1: var(--team-1);
   --color-team-2: var(--team-2);
   --color-team-3: var(--team-3);

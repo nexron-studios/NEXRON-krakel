@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { type StackValue, stackValueList } from '@/types/game.type'
+import { type NextTurnEvent, type StackValue, stackValueList } from '@/types/game.type'
+import { valueUnderEvent } from '@/utils/game/events'
 import { cardValue } from '@/utils/game/moves'
 
-const { valueOffset, valueFactor = 1 } = defineProps<{
+const { valueOffset, event = null } = defineProps<{
   valueOffset: number
-  /** A flood doubles what the cards are worth this turn. */
-  valueFactor?: number
+  /** A flood or an anchor changes what the cards are worth this turn. */
+  event?: NextTurnEvent | null
 }>()
 
 const emit = defineEmits<{
@@ -19,7 +20,7 @@ const { t } = useI18n()
 const stacks = computed(() =>
   stackValueList.map((stack) => ({
     stack,
-    value: cardValue(stack, valueOffset) * valueFactor,
+    value: valueUnderEvent(cardValue(stack, valueOffset), event),
     difficulty: t(`turn.difficulty.${stack}`)
   }))
 )
