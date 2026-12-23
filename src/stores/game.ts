@@ -788,7 +788,9 @@ export const useGameStore = defineStore(
         for (const team of store.teams) team.score ??= 0
         // Decks outlive an update: a stack that got smaller must not deal cards it no longer has.
         for (const stack of stackValueList) {
-          store.decks[stack] = store.decks[stack].filter((index) => index < DECKS[stack].length)
+          store.decks[stack] = store.decks[stack].filter(
+            (index: number) => index < DECKS[stack].length
+          )
         }
       },
       pick: [
