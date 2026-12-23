@@ -7,6 +7,8 @@ const PORT = 4173
 export default defineConfig({
   testDir: 'e2e',
   forbidOnly: !!process.env.CI,
+  // Every page but /play connects as the TV and throws the last one out: parallel tests end each other's game.
+  workers: 1,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://localhost:${PORT}`, serviceWorkers: 'block' },
   projects: [

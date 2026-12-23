@@ -122,12 +122,6 @@ const makeTeam = (teams: Team[], name?: string): Team => {
   }
 }
 
-const freshDecks = (): Record<StackValue, number[]> => ({
-  3: shuffledIndices(DECKS[3].length),
-  4: shuffledIndices(DECKS[4].length),
-  5: shuffledIndices(DECKS[5].length)
-})
-
 export const useGameStore = defineStore(
   'game',
   () => {
@@ -137,6 +131,7 @@ export const useGameStore = defineStore(
     const status = ref<GameStatus>('setup')
     const activeTeamIndex = ref(0)
     const turn = ref<TurnPhase>({ kind: 'chooseStack' })
+    /** Cards not drawn yet. They carry over to the next game, so no card returns before its stack is through. */
     const decks = ref<Record<StackValue, number[]>>({ 3: [], 4: [], 5: [] })
     const winnerId = ref<string | null>(null)
     const undoSnapshot = ref<UndoSnapshot | null>(null)
@@ -376,7 +371,6 @@ export const useGameStore = defineStore(
       for (const player of players.value) player.turns = 0
       const chosen = teams.value.findIndex((team) => team.id === startTeamId)
       activeTeamIndex.value = chosen >= 0 ? chosen : Math.floor(Math.random() * teams.value.length)
-      decks.value = freshDecks()
       winnerId.value = null
       undoSnapshot.value = null
       repeatSnapshot.value = null
