@@ -73,6 +73,8 @@
   /* Drawing pad */
   --pad: oklch(1 0 0);
   --pad-ink: oklch(0.2 0.03 262);
+  /* The primary on paper; the paper stays light at night, so this does not turn light with it. */
+  --pad-accent: oklch(0.5 0.21 275);
   /* Pen colours no team uses; deep enough to read on the white pad. */
   --pad-yellow: oklch(0.82 0.17 90);
   --pad-brown: oklch(0.47 0.09 55);
@@ -191,6 +193,7 @@
   --color-team-6: var(--team-6);
   --color-pad: var(--pad);
   --color-pad-ink: var(--pad-ink);
+  --color-pad-accent: var(--pad-accent);
   --color-pad-yellow: var(--pad-yellow);
   --color-pad-brown: var(--pad-brown);
 

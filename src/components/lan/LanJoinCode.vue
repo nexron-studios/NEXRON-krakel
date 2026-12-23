@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ShieldCheck, Unplug, WifiOff } from '@lucide/vue'
-import { computedAsync, useFetch } from '@vueuse/core'
-import QRCode from 'qrcode'
+import { useFetch } from '@vueuse/core'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import KrkEmpty from '@/components/common/KrkEmpty.vue'
+import LanQrCode from '@/components/lan/LanQrCode.vue'
 import { Skeleton } from '@/components/ui/skeleton'
 import { LAN_INFO_PATH, type LanInfo } from '@/types/lan.type'
 
@@ -17,18 +17,13 @@ const joinUrls = computed<string[] | null>(() => {
   return Array.isArray(urls) ? urls.filter((url): url is string => typeof url === 'string') : null
 })
 const firstUrl = computed(() => joinUrls.value?.[0] ?? null)
-// The library builds the SVG from our own URL, so v-html carries no outside markup.
-const qrSvg = computedAsync(
-  () => (firstUrl.value ? QRCode.toString(firstUrl.value, { type: 'svg', margin: 0 }) : ''),
-  ''
-)
 </script>
 
 <!-- The QR code and address phones open to join, with what to do when it cannot work. -->
 <template>
   <div class="@container">
-    <div v-if="isFetching" class="grid gap-5 @md:grid-cols-[12rem_minmax(0,1fr)]">
-      <Skeleton class="aspect-square w-48 rounded-2xl" />
+    <div v-if="isFetching" class="grid gap-5 @md:grid-cols-[15rem_minmax(0,1fr)]">
+      <Skeleton class="aspect-square w-60 rounded-2xl" />
       <div class="grid content-start gap-3">
         <Skeleton class="h-5 w-full" />
         <Skeleton class="h-5 w-3/4" />
@@ -51,13 +46,14 @@ const qrSvg = computedAsync(
       :hint="t('lan.no_network_hint')"
     />
 
-    <div v-else class="motion-fade-in grid gap-5 @md:grid-cols-[12rem_minmax(0,1fr)]">
+    <div v-else class="motion-fade-in grid gap-5 @md:grid-cols-[15rem_minmax(0,1fr)]">
       <div
         role="img"
         :aria-label="t('lan.qr_label', { url: firstUrl })"
-        class="aspect-square w-48 rounded-2xl bg-pad p-3 text-pad-ink shadow-sm [&>svg]:size-full"
-        v-html="qrSvg"
-      />
+        class="aspect-square w-60 rounded-2xl bg-pad p-5 text-pad-ink shadow-md"
+      >
+        <LanQrCode :url="firstUrl" class="size-full" />
+      </div>
       <div class="flex max-w-prose min-w-0 flex-col gap-3">
         <p class="text-base text-pretty">{{ t('lan.join_hint') }}</p>
         <div class="grid gap-1.5">
