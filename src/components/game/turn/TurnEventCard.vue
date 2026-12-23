@@ -2,7 +2,9 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { EventKind } from '@/types/game.type'
+import { EVENT_TONE_CLASS } from '@/utils/game/colorClass'
 import { eventIcon } from '@/utils/game/eventIcon'
+import { EVENT_TONE } from '@/utils/game/events'
 
 const {
   landed,
@@ -29,10 +31,11 @@ const text = computed(() => {
 <template>
   <div
     role="status"
-    class="motion-stagger flex items-center gap-4 rounded-2xl bg-accent p-4 text-accent-foreground shadow-md @md:p-5"
+    class="motion-stagger flex items-center gap-4 rounded-2xl p-4 shadow-md @md:p-5"
+    :class="EVENT_TONE_CLASS[EVENT_TONE[landed]]"
   >
     <span
-      class="motion-pop grid size-14 shrink-0 place-items-center rounded-xl bg-card text-accent-foreground shadow-sm @md:size-16"
+      class="motion-pop grid size-14 shrink-0 place-items-center rounded-xl bg-card text-foreground shadow-sm @md:size-16"
     >
       <component :is="eventIcon[landed]" class="size-8 @md:size-9" aria-hidden="true" />
     </span>

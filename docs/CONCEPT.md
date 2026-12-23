@@ -29,15 +29,26 @@ it an open round.
 
 ## Event fields
 
-Our addition to the board (22.12.2026), not in the rulebook. Eight fields carry an event
-(`utils/game/events.ts` `EVENT_FIELDS`: 5, 10, 15, 20, 25, 30, 36, 42), never start or goal. It
-fires when the active team's pawn moved this turn and stops on the field (`landOnEvent`, called in
-`resolveTurn`): current +2, whirlpool -2, shark swaps with the team furthest ahead (nothing if the
-team leads). Bottle, flood and ebb act on the team's next turn (`Team.nextTurnEvent`, set and used
-up in `nextTurn`): open round, card value x2 (fixed open-round steps stay), half the turn time
-(`totalMs` on the act phase). Knocked pawns trigger nothing, events never chain, event moves never
-knock, never reach the goal and never pass start. The landing lives on the result phase
-(`landed`), so undo and repeat need no extra state.
+Our addition to the board (22.12.2026, doubled on 23.12.2026), not in the rulebook. Sixteen fields
+carry an event (`utils/game/events.ts` `EVENT_FIELDS`), good and bad in turn, never start or goal.
+`EVENT_TONE` says which is which; the board shows good as a green circle and bad as a red diamond.
+An event fires when the active team's pawn moved this turn and stops on the field (`landOnEvent`,
+called in `resolveTurn`).
+
+| Good                                                           | Bad                               |
+| -------------------------------------------------------------- | --------------------------------- |
+| current +2, wind +4                                            | whirlpool -2, storm -4            |
+| flood: next card value x2                                      | anchor: next card value half (up) |
+| calm: next turn 1.5x the time                                  | ebb: next turn half the time      |
+| bottle: next term is an open round                             |                                   |
+| shark: swap with the team furthest ahead (nothing if you lead) |                                   |
+
+Next-turn events sit in `Team.nextTurnEvent`, set and used up in `nextTurn`; fixed open-round steps
+ignore the card value. Knocked pawns trigger nothing, events never chain, and no event move ends on
+another event field. The field that acted on a team last (`Team.spentField`) does not act on it
+again until another one has, so nobody is caught by the same storm twice. Event moves never knock,
+never reach the goal and never pass start. The landing lives on the result phase (`landed`), so undo
+and repeat need no extra state.
 
 ## Rounds mode
 

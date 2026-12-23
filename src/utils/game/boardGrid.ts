@@ -24,7 +24,7 @@ export interface PawnFrame {
 }
 
 /** Event moves this short walk field by field; longer ones jump. */
-const MAX_EVENT_WALK = 3
+const MAX_EVENT_WALK = 4
 
 /**
  * Replays the events of a result field by field, so pawns walk instead of jumping. `start` is

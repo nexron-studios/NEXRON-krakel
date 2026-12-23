@@ -11,7 +11,6 @@ import PlayPresenterMemorize from '@/components/play/PlayPresenterMemorize.vue'
 import PlayTurnHeader from '@/components/play/PlayTurnHeader.vue'
 import type { GameSnapshot } from '@/types/lan.type'
 import type { PlayAction } from '@/types/play.type'
-import { valueFactorOf } from '@/utils/game/events'
 import type { PlayTurn } from '@/utils/play/turn'
 
 const { game, turn } = defineProps<{
@@ -50,7 +49,7 @@ const result = computed(() => (game.turn.kind === 'result' ? game.turn : null))
         <TurnStackButtons
           class="@container"
           :value-offset="game.settings.valueOffset"
-          :value-factor="valueFactorOf(turn.turnEvent)"
+          :event="turn.turnEvent"
           @choose="(stack) => emit('act', { kind: 'chooseStack', stack })"
         />
       </div>

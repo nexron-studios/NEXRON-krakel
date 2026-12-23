@@ -1,4 +1,4 @@
-import type { Slot } from '@/types/game.type'
+import type { EventTone, Slot } from '@/types/game.type'
 
 // Whole class names, so Tailwind finds them in the source.
 
@@ -10,6 +10,12 @@ export const SLOT_CLASS: Record<Slot, string> = {
   3: 'bg-slot-3 text-slot-3-ink',
   4: 'bg-slot-4 text-slot-4-ink',
   5: 'bg-slot-5 text-slot-5-ink'
+}
+
+/** Fill and ink of an event: green helps the team, red hurts it. */
+export const EVENT_TONE_CLASS: Record<EventTone, string> = {
+  good: 'bg-event-good text-event-good-ink',
+  bad: 'bg-event-bad text-event-bad-ink'
 }
 
 /** Team colour 1 to 6 as fill, ring and text. */
