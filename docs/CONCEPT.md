@@ -27,6 +27,20 @@ Open points the rulebook leaves open, and what we do: tie at the goal in one tur
 that guessed (it moves first); who starts is random unless chosen; picking the red term makes
 it an open round.
 
+## Which term belongs in which stack
+
+Set after the game nights of 22 and 23.12.2026; check a new term against it before adding it. The
+slot matters as much as the value: a hard term still has to be playable the way its slot asks for.
+
+| Stack | Draw (slots 0, 3)                      | Explain (slots 1, 4)                   | Mime (slots 2, 5)                                      |
+| ----- | -------------------------------------- | -------------------------------------- | ------------------------------------------------------ |
+| 3     | one everyday object                    | an everyday word                       | one gesture                                            |
+| 4     | a compound with a picture              | a familiar idea without an obvious cue | an activity or a figure with a typical pose            |
+| 5     | a figurative word that can be sketched | a word people know but rarely define   | a scene in several steps, never a mere feeling or idea |
+
+Too easy for 5: anything one cue gives away (Einstein, "Grundgesetz"). Unplayable as mime: abstract
+nouns and character types (Prokrastination, Mittelmaß, Pechvogel).
+
 ## Event fields
 
 Our addition to the board (22.12.2026, doubled on 23.12.2026), not in the rulebook. Sixteen fields
