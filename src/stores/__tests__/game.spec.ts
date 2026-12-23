@@ -39,6 +39,19 @@ describe('useGameStore', () => {
     ])
   })
 
+  it('should not repeat a card in later games before the whole stack was drawn', () => {
+    const store = setUpTwoTeams()
+    const drawn: number[] = []
+    for (let game = 0; game < 150; game++) {
+      store.endGame()
+      store.startGame()
+      store.chooseStack(5)
+      if (store.turn.kind === 'memorize') drawn.push(store.turn.card.index)
+    }
+    expect(drawn).toHaveLength(150)
+    expect(new Set(drawn).size).toBe(150)
+  })
+
   it('should let the presenter pick the term freely on the start field', () => {
     const store = setUpTwoTeams()
     store.chooseStack(4)
