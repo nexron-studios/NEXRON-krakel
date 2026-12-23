@@ -13,6 +13,7 @@ import type {
   TurnOutcome,
   TurnPhase
 } from '@/types/game.type'
+import { stackValueList } from '@/types/game.type'
 import {
   fieldSlots,
   GOAL_POSITION,
@@ -785,6 +786,10 @@ export const useGameStore = defineStore(
           }
         }
         for (const team of store.teams) team.score ??= 0
+        // Decks outlive an update: a stack that got smaller must not deal cards it no longer has.
+        for (const stack of stackValueList) {
+          store.decks[stack] = store.decks[stack].filter((index) => index < DECKS[stack].length)
+        }
       },
       pick: [
         'players',
