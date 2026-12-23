@@ -28,7 +28,9 @@ jobs:
       - run: npm run build
       - name: Design gate (Impeccable)
         run: |
-          npx vite preview --port 4173 --strictPort &
+          # Stopped at the end of the step: Playwright starts its own server on the same port.
+          node node_modules/vite/bin/vite.js preview --port 4173 --strictPort &
+          trap 'kill %1' EXIT
           curl -sf --retry 30 --retry-delay 1 --retry-connrefused http://localhost:4173 >/dev/null
           node .github/design-gate.mjs src http://localhost:4173/ http://localhost:4173/rules
       - name: Layout at every width (Playwright)

@@ -19,7 +19,7 @@ const FADE_OUT_MS = 600
 const TIMED_KINDS = ['act', 'roundAct']
 
 /**
- * The Krake theme in the background of the TV. Starts with the first tap or key, because browsers
+ * The Krakel theme in the background of the TV. Starts with the first tap or key, because browsers
  * block sound before a gesture; ducks while a turn timer runs and stays silent on the winner screen,
  * so the fanfare stands alone. A hidden tab pauses it: throttled timers would chop the groove.
  */

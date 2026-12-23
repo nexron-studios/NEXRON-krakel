@@ -26,8 +26,8 @@ describe('applyLanCommand', () => {
     const store = useGameStore()
     store.ensureDefaultTeams()
     const teamId = store.teams[1]!.id
-    applyLanCommand(store, { kind: 'join', playerId: 'p1', name: 'Jonas', teamId }, vi.fn())
-    expect(store.players).toEqual([{ id: 'p1', name: 'Jonas', turns: 0 }])
+    applyLanCommand(store, { kind: 'join', playerId: 'p1', name: 'Ada', teamId }, vi.fn())
+    expect(store.players).toEqual([{ id: 'p1', name: 'Ada', turns: 0 }])
     expect(store.teams[1]!.playerIds).toEqual(['p1'])
   })
 

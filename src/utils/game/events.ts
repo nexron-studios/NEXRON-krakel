@@ -2,7 +2,7 @@ import type { EventKind, MoveEvent, NextTurnEvent, Team } from '@/types/game.typ
 import { GOAL_POSITION, START_POSITION } from '@/utils/game/board'
 
 /**
- * Event fields, our addition to the Activity board (Jonas, 22.12.2026). Spread over the track,
+ * Event fields, our addition to the Activity board (22.12.2026). Spread over the track,
  * never on start or goal, and far enough from the goal that a current cannot carry a pawn in.
  */
 export const EVENT_FIELDS: Readonly<Record<number, EventKind>> = {
